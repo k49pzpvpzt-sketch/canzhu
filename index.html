@@ -149,7 +149,7 @@ p{margin:12px 0}
       <b>升級</b><span>技能練到 10 級：一般技能配對應能力融合；專屬武器自動覺醒</span>
       <b>道具</b><span>14 種掉落道具：回血、經驗、增益、攻擊，還有專屬武器的秘寶卷軸</span>
       <b>抽卡</b><span>每局結束拿到燭淚，可以抽各地圖的限定武器，帶進對應的地圖用一場</span>
-      <b>目標</b><span>10:00 和 20:00 各出現一隻王，打倒第二隻就算通關，之後可以選擇繼續撐下去；怪物會隨時間越來越強、越來越多</span>
+      <b>目標</b><span>7:30 和 15:00 各出現一隻王，打倒第二隻就算通關，之後可以選擇繼續撐下去；怪物會隨時間越來越強、越來越多</span>
     </div>
     <button class="go" id="startB">點燃蠟燭</button>
     <button class="alt" id="gachaB">抽卡</button>
@@ -392,8 +392,9 @@ Object.assign(SONG,{
    if(b===8)INS.noise(o,t,.25,.03,6000);
    const ERB=['a---9-7-9---7-6-','5-6-7-9-a---c---','a-9-7-6-5-3-5-6-','7-------6-5-3---'];
    if(bar>=1){const p=phr(ERB[bar%4],b);if(p)INS.erhu(o,mf(deg(sc,60,p.d-5)),t,p.n*s,.036)}}}});
+for(const k in SONG)SONG[k].bpm=Math.round(SONG[k].bpm*(/B$/.test(k)?1.05:1.16));
 const BGM={timer:null,g:null,map:null,st:0,next:0,f:null,lp:0};
-function bgmKey(){const m=G.map;if(G.boss&&!G.boss.dead)return m+'B';if(G.t<300)return m;return Math.floor((G.t-300)/180)%2?m:m+'2'}
+function bgmKey(){const m=G.map;if(G.boss&&!G.boss.dead)return m+'B';if(G.t<225)return m;return Math.floor((G.t-225)/135)%2?m:m+'2'}
 function bgmStop(){if(BGM.timer){clearInterval(BGM.timer);BGM.timer=null}if(BGM.g&&AC){try{const g=BGM.g;g.gain.setTargetAtTime(.0001,AC.currentTime,.3);setTimeout(()=>g.disconnect(),1500)}catch(e){}}BGM.g=null}
 function bgmStart(map){bgmStop();if(!AC||muted||!musicOn||!SONG[map])return;BGM.map=map;BGM.g=AC.createGain();BGM.g.gain.setValueAtTime(.0001,AC.currentTime);BGM.g.gain.linearRampToValueAtTime(.55,AC.currentTime+(map.length>4&&/[2B]$/.test(map)?.8:2));BGM.dk=undefined;BGM.f=AC.createBiquadFilter();BGM.f.type='lowpass';BGM.f.frequency.value=18000;BGM.lp=0;BGM.g.connect(BGM.f);BGM.f.connect(AC.destination);BGM.st=0;BGM.next=AC.currentTime+.15;BGM.timer=setInterval(bgmTick,40)}
 function bgmTick(){if(!AC||!BGM.g)return;if(mode==='title'||mode==='over'){bgmStop();return}
@@ -543,17 +544,17 @@ const TRAPN={crypt:{spike:['尖刺陷阱','地面閃紅光後冒出尖刺'],fire
 const SNACK={chicken:['雞排',40,'外酥內嫩，回復 40'],boba:['珍珠奶茶',25,'回復 25，並加速 4 秒'],lurou:['滷肉飯',35,'回復 35'],tofu:['臭豆腐',30,'回復 30，臭味薰傷身邊的怪物'],pineapple:['鳳梨酥',20,'回復 20，並無敵 3 秒'],oyster:['蚵仔煎',35,'回復 35']};
 const SNK=Object.keys(SNACK),TWI=['slipper','selfie','kaogu','award','kuai','amulet','cooker'],twPick=()=>TWI[Math.floor(Math.random()*TWI.length)];
 const CNS={mantou:['饅頭',25,'回復 25'],noodle:['泡麵',30,'回復 30']},CNI=['code','tangping','printmoney','panda','tankman'],cnPick=()=>CNI[Math.floor(Math.random()*CNI.length)];
-const FZO=[[0,'關閉'],[480,'8:00'],[720,'12:00'],[960,'16:00']];
-const WMAX=10,PMAX=5,SLOTS=6,BOSS_T=[600,1200],TC=360,TS=.62,CD_T=1800;
+const FZO=[[0,'關閉'],[360,'6:00'],[540,'9:00'],[720,'12:00']];
+const WMAX=10,PMAX=5,SLOTS=6,BOSS_T=[450,900],TC=360,TS=.83,CD_T=1800;
 
 /* ---------- state ---------- */
 let P,G,E,B,EB,GEM,PU,FX,NUM,TR=[],mode='title';
 let selMap=store.get('candleMap','crypt');if(!MAPS[selMap])selMap='crypt';
-let fzSet=store.get('candleFz',480);if(!FZO.some(o=>o[0]===fzSet))fzSet=480;
+let fzSet=store.get('candleFz',360);if(!FZO.some(o=>o[0]===fzSet))fzSet=360;
 function reset(cls,map){map=MAPS[map]?map:'crypt';if(!MAPS[map].roster.includes(cls))cls=MAPS[map].roster[0];
-  P={cls,x:0,y:0,r:12,hp:100,max:100,spd:150,mag:70,dmg:1,cd:1,reg:0,inv:0,face:1,dx:1,dy:0,mv:0,lvl:1,xp:0,next:7,area:1,armor:1,luck:1,heal:1,light:1,crit:0,dur:1,leech:0,xpm:1,ult:0,uc:1,rev:0,slowT:0,stuckT:0,still:0};
+  P={cls,x:0,y:0,r:12,hp:100,max:100,spd:170,mag:70,dmg:1,cd:1,reg:0,inv:0,face:1,dx:1,dy:0,mv:0,lvl:1,xp:0,next:5,area:1,armor:1,luck:1,heal:1,light:1,crit:0,dur:1,leech:0,xpm:1,ult:0,uc:1,rev:0,slowT:0,stuckT:0,still:0};
   CLS[cls].mod(P);
-  G={map,t:0,acc:0,kills:0,dealt:0,items:0,chests:0,fused:0,ults:0,w:{[CLS[cls].w]:1},p:{},evo:{},wt:{},buf:{haste:0,shield:0,rage:0,wisdom:0,kuai:0},pend:0,bossI:0,boss:null,swarm:60,elite:40,eliteI:0,frz:0,shake:0,win:false,end:0,anim:0,trapTk:0,opened:new Set(),fzT:fzSet,fz:false,
+  G={map,t:0,acc:0,kills:0,dealt:0,items:0,chests:0,fused:0,ults:0,w:{[CLS[cls].w]:1},p:{},evo:{},wt:{},buf:{haste:0,shield:0,rage:0,wisdom:0,kuai:0},pend:0,bossI:0,boss:null,swarm:45,elite:28,eliteI:0,frz:0,shake:0,win:false,end:0,anim:0,trapTk:0,opened:new Set(),fzT:fzSet,fz:false,
     cut:null,acc2:1,fence:null,bear:null,mz:[],ntc:null,stamp:null,ev:null,evI:0,evL:1,cm:{hp:1,sp:1,dmg:1,rate:1,xp:1,heal:1,bhp:1,tears:0},curse:{},brk:0,maxed:false,angel:0,meteor:0,barrage:0,clones:0,smoke:0,cannonU:0,petal:0,uacc:0,rain:0,flash:0,typh:0,typhN:70,wa:0,moto:0,boba:0,cram:0,mates:0,allin:0,lazyU:0,paperU:0,cOff:new Map(),panda:0,pAng:0};
   E=[];B=[];EB=[];GEM=[];PU=[];FX=[];NUM=[];TR=[];
 }
@@ -586,14 +587,14 @@ const POOL={
  cn:[[60,{virus:6,pink:3}],[180,{virus:4,pink:3,dabai:2,cg:1}],[360,{virus:3,pink:2,dabai:3,cg:2,tank:1}],[1e9,{virus:3,pink:2,dabai:2,cg:2,tank:2}]]};
 function pick(t){const st=POOL[G.map].find(q=>t<q[0])[1];let sum=0;for(const k in st)sum+=st[k];let r=Math.random()*sum;for(const k in st){r-=st[k];if(r<=0)return k}return Object.keys(st)[0]}
 function spawn(type,x,y){const d=ET[type],a=Math.random()*TAU,D=spawnD();const T=G.t*TS,m=d.boss?1+T/900:1+T/90+(T/360)**2;
-  const e={type,x:x??P.x+Math.cos(a)*D,y:y??P.y+Math.sin(a)*D,hp:d.hp*m,mhp:d.hp*m,sp:d.sp*(d.boss?1:rnd(.9,1.1)*(1+Math.min(.3,T/2400))),dmg:d.dmg*(d.boss?1.3:1+Math.min(T,750)/500),r:d.r,xp:d.xp,fl:0,oh:0,sl:0,ph:Math.random()*6,bt:2.5,st:0,boss:d.boss||0,elite:d.el?1:0,sk:d.sk||'',ct:rnd(1,3),tele:0,dashT:0,dvx:0,dvy:0,hst:0,mx:1,my:0};
+  const e={type,x:x??P.x+Math.cos(a)*D,y:y??P.y+Math.sin(a)*D,hp:d.hp*m,mhp:d.hp*m,sp:d.sp*1.15*(d.boss?1:rnd(.9,1.1)*(1+Math.min(.3,T/2400))),dmg:d.dmg*(d.boss?1.3:1+Math.min(T,750)/500),r:d.r,xp:d.xp,fl:0,oh:0,sl:0,ph:Math.random()*6,bt:2.5,st:0,boss:d.boss||0,elite:d.el?1:0,sk:d.sk||'',ct:rnd(1,3),tele:0,dashT:0,dvx:0,dvy:0,hst:0,mx:1,my:0};
   if(G.cm){const k=d.boss?G.cm.bhp:G.cm.hp*(1+(G.brk||0)*.025);e.hp*=k;e.mhp*=k;e.sp*=d.boss?1:G.cm.sp;e.dmg*=G.cm.dmg}
   if(type==='skel'&&G.t>90&&Math.random()<.18)e.sk='bone';
   if(type==='ghoul'&&G.t>120&&Math.random()<.3)e.sk='lunge';
   E.push(e);return e}
 function banner(t){const b=$('banner');b.textContent=t;b.style.opacity=1;clearTimeout(banner.h);banner.h=setTimeout(()=>b.style.opacity=0,2200)}
 function toast(t){const b=$('toast');b.textContent=t;b.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>b.style.opacity=0,2800)}
-function eshot(x,y,a,sp,c,dmg,k='orb',r=5){EB.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:k==='tornado'?6:5,c,dmg,k,r})}
+function eshot(x,y,a,sp,c,dmg,k='orb',r=5){sp*=1.12;EB.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:k==='tornado'?6:5,c,dmg,k,r})}
 function ring(e,n,sp,c,k='orb'){for(let i=0;i<n;i++)eshot(e.x,e.y,i/n*TAU+e.st*.2,sp,c,14,k)}
 function tele(x,y,r,l,onEnd){FX.push({k:'tc',x,y,r,l,L0:l,onEnd})}
 function teleL(x,y,a,len,l,onEnd){FX.push({k:'tl',x,y,a,len,l,L0:l,onEnd})}
@@ -643,7 +644,7 @@ function take(u){if(u.fake){FX.push({k:'ex',x:u.x,y:u.y,R:100,l:.4,c:'#ff6a2a'})
     else{const h=(u.h||30)*P.heal;P.hp=Math.min(P.max,P.hp+h);toast(`聖餅：回復 ${h} 生命`)}sfx(520,.3,'sine',.05,2)}
   else if(u.k==='slipper'){const n=16*fm;for(let i=0;i<n;i++){const a=i/n*TAU,sp=460+(i%2)*80;B.push({k:'slip',x:P.x,y:P.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,dmg:45+P.lvl*4,pierce:4,l:1.2,sz:10,hit:new Set()})}toast('藍白拖：甩出去！'+favT);sfx(400,.2,'square',.05,.5)}
   else if(u.k==='selfie'){let n=0;for(const e of E){if(e.dead||!inView(e))continue;n++;hit(e,50*fm+P.lvl*3);if(!e.boss)e.stun=3*fm}G.flash=.3;toast(`自拍棒：喀嚓！${n} 隻怪物被閃暈了${favT}`);sfx(2000,.15,'square',.05,.3)}
-  else if(u.k==='kaogu'){for(let i=0;i<fm;i++){P.lvl++;P.next=Math.floor(4+P.lvl*3.2+P.lvl*P.lvl*.18);G.pend++}toast(`考古題：猜中考題，升 ${fm} 級`);sfx(700,.4,'triangle',.05,1.8)}
+  else if(u.k==='kaogu'){for(let i=0;i<fm;i++){P.lvl++;P.next=Math.floor(3+P.lvl*3+P.lvl*P.lvl*.17);G.pend++}toast(`考古題：猜中考題，升 ${fm} 級`);sfx(700,.4,'triangle',.05,1.8)}
   else if(u.k==='award'){P.dmg+=.06*fm;toast(`獎狀：傷害永久 +${6*fm}%`);chime()}
   else if(u.k==='kuai'){G.buf.kuai=15*fm*P.dur;toast('綠色乖乖：機器乖乖的，技能冷卻 −40%'+favT);sfx(660,.3,'triangle',.05,1.6)}
   else if(u.k==='amulet'){P.rev=1;toast('平安符：倒下時會復活一次');chime()}
@@ -889,9 +890,9 @@ function update(dt){
   if(G.map==='cn'){cellsAround(P.x,P.y,700,(cx,cy)=>{const c=chestAt(cx,cy);if(!c)return;const dx=c.x-P.x,dy=c.y-P.y,d=Math.hypot(dx,dy)||1;if(d<240&&d>P.r+16){let o=G.cOff.get(c.k);if(!o){o={x:0,y:0,m:0};G.cOff.set(c.k,o);toast('寶箱跟外資一樣開始撤離了！')}const sp=110*dt;o.x+=dx/d*sp;o.y+=dy/d*sp;o.m+=sp;if(o.m>700){G.opened.add(c.k);toast('寶箱撤資成功，離開了阿共國')}}});
     for(const u of PU)if(u.k==='chest'){const dx=u.x-P.x,dy=u.y-P.y,d=Math.hypot(dx,dy)||1;if(d<200&&d>P.r+16){u.x+=dx/d*95*dt;u.y+=dy/d*95*dt;u.fm=(u.fm||0)+95*dt;if(u.fm>600){u.gone=1;toast('寶箱撤資成功')}}}PU=PU.filter(u=>!u.gone)}
   cellsAround(P.x,P.y,G.map==='cn'?800:60,(cx,cy)=>{const c=chestAt(cx,cy);if(c&&(c.x-P.x)**2+(c.y-P.y)**2<(P.r+18)**2){G.opened.add(c.k);for(let i=0;i<6;i++)drop(c.x+rnd(-30,30),c.y+rnd(-30,30),3);openChest(c.gold?3:Math.random()<.3?2:1,c.gold)}});
-  if(E.length<380){G.acc+=dt*Math.min(24,.9+G.t*TS/22)*(G.cm?G.cm.rate:1)*(1+Math.min(.6,(G.brk||0)*.02))*(G.boss?.6:1)*(G.fz?1.6:1)*(G.typh>0?.75:1);while(G.acc>=4){const n=Math.min(Math.floor(G.acc),4+Math.floor(Math.random()*5));G.acc-=n;const a=Math.random()*TAU,D=spawnD(),tp=pick(G.t*TS),cx=P.x+Math.cos(a)*D,cy=P.y+Math.sin(a)*D;for(let i=0;i<n;i++)spawn(Math.random()<.75?tp:pick(G.t*TS),cx+rnd(-60,60),cy+rnd(-60,60))}}
+  if(E.length<380){G.acc+=dt*Math.min(24,2+G.t*TS/20)*(G.cm?G.cm.rate:1)*(1+Math.min(.6,(G.brk||0)*.02))*(G.boss?.6:1)*(G.fz?1.6:1)*(G.typh>0?.75:1);while(G.acc>=4){const n=Math.min(Math.floor(G.acc),4+Math.floor(Math.random()*5));G.acc-=n;const a=Math.random()*TAU,D=spawnD(),tp=pick(G.t*TS),cx=P.x+Math.cos(a)*D,cy=P.y+Math.sin(a)*D;for(let i=0;i<n;i++)spawn(Math.random()<.75?tp:pick(G.t*TS),cx+rnd(-60,60),cy+rnd(-60,60))}}
   if(G.t>=G.swarm){G.swarm+=100;const D=spawnD()*.9,n=20+Math.floor(G.t*TS/30);for(let i=0;i<n;i++){const a=i/n*TAU;spawn(M.swarm,P.x+Math.cos(a)*D,P.y+Math.sin(a)*D)}warn('swarm',M.sw,'四面八方都有，往缺口衝')}
-  if(G.t>=G.elite){G.elite+=Math.max(22,40-G.t*TS/30);const tp=M.elites[G.eliteI++%M.elites.length];const e=spawn(G.map==='crypt'?(G.t*TS<240?'ghoul':'wraith'):tp);
+  if(G.t>=G.elite){G.elite+=Math.max(18,32-G.t*TS/30);const tp=M.elites[G.eliteI++%M.elites.length];const e=spawn(G.map==='crypt'?(G.t*TS<240?'ghoul':'wraith'):tp);
     if(G.map==='crypt'){e.elite=1;e.hp*=9;e.mhp=e.hp;e.r*=1.4;e.dmg*=1.5;e.sk=e.type==='ghoul'?'slam':'blink';warn('elite','精英怪出現：'+MOBN[e.type][0],'打倒牠會掉遺物箱')}else if(G.map==='tw')warn('elite',`${ET[tp].name}來巡堂了`,'教務處報告：請同學注意');else if(G.map==='cn'){if(tp==='xiong'){const pa=spawn('xjz',e.x+34,e.y);pa.kid=e;e.par=pa}if(tp==='dama')e.aura=150;warn('elite',`${ET[tp].name}出現了`,ET[tp].w)}else warn('elite',`都市傳說出現：${ET[tp].name}`,'夜路走多了，總會碰到')}
   build();
   const D=spawnD(),sm=G.fz?1.25:1,dm=G.fz?1.4:1;
@@ -949,7 +950,7 @@ function update(dt){
   E=E.filter(e=>!e.dead);
   G.shake=Math.max(0,G.shake-dt);
   if(P.xp>=P.next){FX.push({k:'ex',x:P.x,y:P.y,R:150,l:.5,c:'#5fd4c4'});for(let i=0;i<14;i++){const a=i/14*TAU;FX.push({k:'p',x:P.x,y:P.y,vx:Math.cos(a)*200,vy:Math.sin(a)*200,l:.5,c:'#bff5ee',sz:4})}hitSnd('lvl')}
-  while(P.xp>=P.next){P.xp-=P.next;P.lvl++;P.next=Math.floor(4+P.lvl*3.2+P.lvl*P.lvl*.18);G.pend++}
+  while(P.xp>=P.next){P.xp-=P.next;P.lvl++;P.next=Math.floor(3+P.lvl*3+P.lvl*P.lvl*.17);G.pend++}
   if(P.hp>0&&P.hp<P.max*.3){G.hb=(G.hb||0)-dt;if(G.hb<=0){G.hb=P.hp<P.max*.15?.6:.85;hitSnd('beat')}}
   if(G.pend>0)openLevel();
   if(P.hp<=0){if(P.rev){P.rev=0;P.hp=P.max*.5;G.buf.shield=Math.max(G.buf.shield,3);banner('平安符保佑');burstFx('#ffd27a');chime()}else{P.hp=0;finish(false)}}
@@ -982,7 +983,7 @@ function curseOpt(){if(P.lvl<8||Math.random()>(G.maxed?.55:.3))return null;const
 
 
 /* ---------- mid-run events (5:00 and 15:00) ---------- */
-const EVT_T=[300,900];
+const EVT_T=[225,675];
 const EVS={crypt:['dark','toll'],sun:['proc','fire'],tw:['bread','exam'],cn:['lock','power']};
 const EVN={dark:['燭火將熄','去點亮三座祭壇，不然會越來越暗'],toll:['喪鐘','鐘響時要站在光圈裡'],proc:['狐之嫁入','狐狸的迎親隊伍要經過，從缺口鑽過去'],fire:['夏祭花火','花火會炸到怪，也會炸到你'],
  bread:['福利社搶麵包','下課了！把麵包搶回來'],exam:['段考','考卷發下來了'],lock:['封城','封控區越縮越小，待在圈內'],power:['拉閘限電','停電了，撐到恢復供電']};
@@ -1114,13 +1115,13 @@ function openCodex(from){codexBack=from;const li=(b,s,sm,ic)=>`<li${ic?' class="
   <h3>技能融合</h3><p class="lore">一般技能升到 10 級、同時帶著對應的能力，下次升級或打開遺物箱時就能融合。</p><ul class="cx">${Object.keys(FUSE).map(k=>li(FUSE[k].n,`${WEP[k].n} 10 級 ＋ ${PAS[FUSE[k].p].n}`,FUSE[k].d,'g:'+FUSE[k].n[0])).join('')}</ul>
   <h3>掉落道具</h3><ul class="cx">${Object.keys(IT).map(k=>li(IT[k].n,IT[k].tw?'台灣學校限定':IT[k].cn?'阿共國限定':'',IT[k].d,'i:'+k)).join('')}</ul>
   <h3>回復小吃</h3><p class="lore">在台灣學校，回復道具會變成小吃；在阿共國則是饅頭和泡麵。</p><ul class="cx">${SNK.map(k=>li(SNACK[k][0],'',SNACK[k][2],'s:'+k)).join('')}${Object.keys(CNS).map(k=>li(CNS[k][0],'阿共國回復道具',CNS[k][2],'s:'+k)).join('')}</ul>
-  <h3>怪物</h3><p class="lore">每張地圖的小怪、精英怪和王。</p>${Object.keys(MAPS).map(m=>`<h3>${MAPS[m].n}</h3><ul class="cx">${mobList(m).map(k=>li(ET[k].name||MOBN[k][0],ET[k].boss?(ET[k].boss===2?'20:00 最後大王':'10:00 王'):ET[k].el||(m==='crypt'&&MAPS.crypt.elites.includes(k))?'精英怪':k===MAPS[m].swarm?'小怪・會成群出現':'小怪',ET[k].d||(MOBN[k]||['',''])[1],'e:'+k+':'+m)).join('')}</ul>`).join('')}
+  <h3>怪物</h3><p class="lore">每張地圖的小怪、精英怪和王。</p>${Object.keys(MAPS).map(m=>`<h3>${MAPS[m].n}</h3><ul class="cx">${mobList(m).map(k=>li(ET[k].name||MOBN[k][0],ET[k].boss?(ET[k].boss===2?'15:00 最後大王':'7:30 王'):ET[k].el||(m==='crypt'&&MAPS.crypt.elites.includes(k))?'精英怪':k===MAPS[m].swarm?'小怪・會成群出現':'小怪',ET[k].d||(MOBN[k]||['',''])[1],'e:'+k+':'+m)).join('')}</ul>`).join('')}
   <h3>地圖與陷阱</h3><ul class="cx">${Object.keys(MAPS).map(m=>li(MAPS[m].n,'王：'+MAPS[m].bosses.map(b=>ET[b].name).join('、'),MAPS[m].d+' 陷阱：'+Object.values(TRAPN[m]).map(t=>t[0]+'（'+t[1]+'）').join('；'),'m:'+m)).join('')}
   ${li('都市傳說','日之國精英怪','裂嘴女會衝刺、花子會瞬移並放出靈球、テケテケ跑得極快、人面犬會嚎叫加速同伴並召喚鬼火。打倒必掉遺物箱，常掉秘寶卷軸。','e:kuchisake:sun')}
   ${li('教職員','台灣學校精英怪','虎姑婆導師會丟粉筆、放出「罰」字讓你變慢；地中海老師的頭會反光，先瞄準再射出雷射；保全隊長吹哨叫來保全，還會拿手電筒衝過來。打倒必掉遺物箱，常掉台灣限定道具。','e:tiger:tw')}
   ${li('颱風','台灣學校事件','每隔一段時間颱風來襲 15 秒，風會把你和怪物一起吹著走。沒有停課。','g:颱')}
   ${li('地上的遺物箱','','散落在各處，畫面邊緣的金色箭頭會指出附近的寶箱。黃金遺物箱一次給 3 次升級。','i:chest')}</ul>
-  <h3>阿共國</h3><p class="lore">表面金碧輝煌，資源貧瘠：經驗打七折、一般道具很少掉。寶箱會像外資一樣逃跑，打開還可能是爛尾寶箱，或「倒退三十年」被沒收技能等級。</p><ul class="cx">${['pengci','dama','boli','xiong','xjz','zhubo'].map(k=>li(ET[k].name,k==='xjz'?'跟著熊孩子出現':'精英怪',ET[k].d,'e:'+k+':cn')).join('')}${li('獻忠','10:00 王',ET.zxz.d+'每次衝撞完都會發「警情通報」，衝過的地方被打上馬賽克，名字還會變成 404。','e:zxz:cn')}${li('習包子','20:00 最後大王','總加速師：每出一輪招，整場遊戲就加速一點，打倒他才會恢復。清零封控會把你封在原地，再派大白進來。看到黃色小熊會失控衝過去，撞到後暈眩、受到的傷害 +50%。血量太低時會「修憲連任」回血一次。','e:xi:cn')}${store.get('cdSeen',false)?li('成都超人','隱藏・30:00','從成都飛來、一身白色緊身衣配米色披風的超人。拍灰、嗆人、放一陣狂風，然後一拳結束你的這一局，什麼都擋不住。通關阿共國之後，他會跟著你跑遍每一張地圖。','cd')+li('紫色勳章','隱藏道具','成都超人那陣狂風掉下來的東西。毫無用處，但很有紀念價值。','md'):li('？？？','隱藏・30:00',store.get('cdUnlock',false)?'某個從成都起飛的東西開始跟著你了。在任何地圖撐到 30 分鐘就會見到。':'在阿共國撐到 30 分鐘就會知道。','g:？')}${li('趙家人','阿共國限定 NPC','體制內的二代，一開始就跟著你。會丟「紅頭文件」打怪；每隔一陣子打一通電話，把附近的小怪都「請去喝茶」，但要抽成 15% 經驗；你快死的時候還會幫你走後門回血（75 秒一次）。精英怪和王他不敢碰。','zj')}${li('擋車的人','阿共國道具','紀念 1989 年 6 月在長安街上獨自擋在坦克車隊前的無名男子。','i:tankman')}</ul>
+  <h3>阿共國</h3><p class="lore">表面金碧輝煌，資源貧瘠：經驗打七折、一般道具很少掉。寶箱會像外資一樣逃跑，打開還可能是爛尾寶箱，或「倒退三十年」被沒收技能等級。</p><ul class="cx">${['pengci','dama','boli','xiong','xjz','zhubo'].map(k=>li(ET[k].name,k==='xjz'?'跟著熊孩子出現':'精英怪',ET[k].d,'e:'+k+':cn')).join('')}${li('獻忠','7:30 王',ET.zxz.d+'每次衝撞完都會發「警情通報」，衝過的地方被打上馬賽克，名字還會變成 404。','e:zxz:cn')}${li('習包子','15:00 最後大王','總加速師：每出一輪招，整場遊戲就加速一點，打倒他才會恢復。清零封控會把你封在原地，再派大白進來。看到黃色小熊會失控衝過去，撞到後暈眩、受到的傷害 +50%。血量太低時會「修憲連任」回血一次。','e:xi:cn')}${store.get('cdSeen',false)?li('成都超人','隱藏・30:00','從成都飛來、一身白色緊身衣配米色披風的超人。拍灰、嗆人、放一陣狂風，然後一拳結束你的這一局，什麼都擋不住。通關阿共國之後，他會跟著你跑遍每一張地圖。','cd')+li('紫色勳章','隱藏道具','成都超人那陣狂風掉下來的東西。毫無用處，但很有紀念價值。','md'):li('？？？','隱藏・30:00',store.get('cdUnlock',false)?'某個從成都起飛的東西開始跟著你了。在任何地圖撐到 30 分鐘就會見到。':'在阿共國撐到 30 分鐘就會知道。','g:？')}${li('趙家人','阿共國限定 NPC','體制內的二代，一開始就跟著你。會丟「紅頭文件」打怪；每隔一陣子打一通電話，把附近的小怪都「請去喝茶」，但要抽成 15% 經驗；你快死的時候還會幫你走後門回血（75 秒一次）。精英怪和王他不敢碰。','zj')}${li('擋車的人','阿共國道具','紀念 1989 年 6 月在長安街上獨自擋在坦克車隊前的無名男子。','i:tankman')}</ul>
   <h3>能力一覽</h3><ul class="cx">${Object.keys(PAS).map(k=>li(PAS[k].n,'',PAS[k].d+'（最高 5 級）','g:'+PAS[k].n[0])).join('')}</ul>`;
   show('codex');icoPaint();$('codexClose').focus()}
 
@@ -1282,7 +1283,7 @@ function finish(win){if(mode==='over')return;win=win||!!G.won;mode='over';bgmSto
   $('overL').textContent=win?`${CLS[P.cls].n}在${M.n}打倒了${ET[M.bosses[1]].name}。${better?'這是這張地圖最好的一次。':''}`:`${CLS[P.cls].n}在${M.n}的 ${fmt(G.t)} 倒下。${better?'但這是這張地圖撐得最久的一次。':'再來一次吧。'}`;
   if(G.cdKill)$('overL').textContent=`${CLS[P.cls].n}在${M.n}撐到了 ${fmt(G.t)}，然後成都超人從天而降。他拍了拍肩上的灰，說你在成都只算是一個……蘿莉。${win?'（這局仍然算通關。）':''}獲得：紫色勳章（毫無用處）。`;
   $('overS').innerHTML=[[fmt(G.t),'存活時間'],[P.lvl,'等級'],[G.kills,'擊殺'],[Math.round(G.dealt).toLocaleString(),'總傷害'],[G.chests,'打開的遺物箱'],[G.fused,'融合與覺醒'],[G.ults,'施放奧義'],[G.items,'撿到的道具']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
-  const earn=Math.floor(G.t/60)*2+Math.floor(G.kills/150)+(win?20:0)+(G.cdKill?30:0)+(G.cm?Math.min(30,G.cm.tears):0);if(earn>0){store.set('candleTears',tears()+earn);$('overL').textContent+=`　獲得燭淚 +${earn}（共 ${tears()}），可以去抽卡。`}
+  const earn=Math.floor(G.t/45)*2+Math.floor(G.kills/150)+(win?20:0)+(G.cdKill?30:0)+(G.cm?Math.min(30,G.cm.tears):0);if(earn>0){store.set('candleTears',tears()+earn);$('overL').textContent+=`　獲得燭淚 +${earn}（共 ${tears()}），可以去抽卡。`}
   show('over');sfx(win?660:120,.8,win?'triangle':'sawtooth',.06,win?1.5:.3);setTimeout(()=>$('againB').focus(),50);bestLine()}
 function bestLine(){const bs=store.get('candleBests',{}),s=Object.keys(MAPS).filter(m=>bs[m]).map(m=>{const b=bs[m],c=CLS[b.cls]?CLS[b.cls].n:'';return `${MAPS[m].n}：${b.win?fmt(b.t)+' 通關':'撐到 '+fmt(b.t)}（${c}，Lv ${b.lvl}）`});
   $('bestT').textContent=s.length?'最佳紀錄　'+s.join('　'):'第一次來？蠟燭只有一根，別浪費。'}
