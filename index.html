@@ -100,6 +100,7 @@ p{margin:12px 0}
 .cx{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .cx li{background:#0005;border:1px solid var(--edge);border-radius:12px;padding:8px 12px}
 .cx b{font:900 16px "Noto Serif TC",serif;margin-right:8px}.cx span{font-size:13px;color:var(--gold)}.cx small{display:block;color:var(--mute);font-size:14px}
+.cx li.pic{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center}.cx canvas.ic{width:56px;height:56px;border-radius:10px;background:#1a1420;border:1px solid var(--edge)}
 .codex-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .credit{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
 [hidden]{display:none!important}
@@ -859,20 +860,55 @@ function kit(){const dots=l=>'●'.repeat(l)+'○'.repeat(5-l);
 let codexBack='title';
 const SCR=['title','maps','classes','levelup','paused','over','codex','won'];
 function show(id){for(const s of SCR)$(s).hidden=s!==id;$('hud').hidden=['title','maps','classes'].includes(id)||(id==='codex'&&codexBack==='title')}
-function openCodex(from){codexBack=from;const li=(b,s,sm)=>`<li><b>${b}</b>${s?`<span>${s}</span>`:''}<small>${sm}</small></li>`;
-  $('codexBody').innerHTML=`<h3>職業奧義</h3><p class="lore">擊殺怪物會累積奧義，精英怪和王給得特別多。集滿後按空白鍵或右下角按鈕施放。</p><ul class="cx">${Object.keys(CLS).map(k=>li(CLS[k].u,CLS[k].n+(CLS[k].jp?'・日之國限定':CLS[k].tw?'・台灣學校限定':CLS[k].cn?'・阿共國限定':''),CLS[k].ud+(CLS[k].fav?`（愛用：${IT[CLS[k].fav[0]].n}、${(SNACK[CLS[k].fav[1]]||CNS[CLS[k].fav[1]])[0]}）`:''))).join('')}</ul>
-  <h3>專屬武器覺醒</h3><p class="lore">專屬武器只能從秘寶卷軸取得（日之國、台灣學校、阿共國的角色一開始就帶著一把）。升到 10 級自動覺醒，不需要搭配能力。</p><ul class="cx">${Object.keys(WEP).filter(k=>WEP[k].ex).map(k=>li(WEP[k].aw,WEP[k].n+' 10 級',WEP[k].ad)).join('')}</ul>
-  <h3>技能融合</h3><p class="lore">一般技能升到 10 級、同時帶著對應的能力，下次升級或打開遺物箱時就能融合。</p><ul class="cx">${Object.keys(FUSE).map(k=>li(FUSE[k].n,`${WEP[k].n} 10 級 ＋ ${PAS[FUSE[k].p].n}`,FUSE[k].d)).join('')}</ul>
-  <h3>掉落道具</h3><ul class="cx">${Object.keys(IT).map(k=>li(IT[k].n,IT[k].tw?'台灣學校限定':IT[k].cn?'阿共國限定':'',IT[k].d)).join('')}</ul>
-  <h3>台灣小吃</h3><p class="lore">在台灣學校，回復道具會變成小吃。</p><ul class="cx">${SNK.map(k=>li(SNACK[k][0],'',SNACK[k][2])).join('')}</ul>
-  <h3>地圖與陷阱</h3><ul class="cx">${Object.keys(MAPS).map(m=>li(MAPS[m].n,'王：'+MAPS[m].bosses.map(b=>ET[b].name).join('、'),MAPS[m].d+' 陷阱：'+Object.values(TRAPN[m]).map(t=>t[0]+'（'+t[1]+'）').join('；'))).join('')}
-  ${li('都市傳說','日之國精英怪','裂嘴女會衝刺、花子會瞬移並放出靈球、テケテケ跑得極快、人面犬會嚎叫加速同伴並召喚鬼火。打倒必掉遺物箱，常掉秘寶卷軸。')}
-  ${li('教職員','台灣學校精英怪','虎姑婆導師會丟粉筆、放出「罰」字讓你變慢；地中海老師的頭會反光，先瞄準再射出雷射；保全隊長吹哨叫來保全，還會拿手電筒衝過來。打倒必掉遺物箱，常掉台灣限定道具。')}
-  ${li('颱風','台灣學校事件','每隔一段時間颱風來襲 15 秒，風會把你和怪物一起吹著走。沒有停課。')}
-  ${li('地上的遺物箱','','散落在各處，畫面邊緣的金色箭頭會指出附近的寶箱。黃金遺物箱一次給 3 次升級。')}</ul>
-  <h3>阿共國</h3><p class="lore">表面金碧輝煌，資源貧瘠：經驗打七折、一般道具很少掉。寶箱會像外資一樣逃跑，打開還可能是爛尾寶箱，或「倒退三十年」被沒收技能等級。</p><ul class="cx">${['qin','lisf','wei','hewd','miao'].map(k=>li(ET[k].name,'落馬高官・精英怪',ET[k].d)).join('')}${li('張獻忠','10:00 王','明末流寇，傳說留下「七殺碑」。射出「殺」字彈幕、衝鋒，還會叫城管助陣。')}${li('習邁乎','20:00 最後大王','清零封控、一帶一路的債務彈、印鈔彈幕；會反腐清洗身邊的人來回血。血量太低時會「修憲連任」回血一次。')}${store.get('cdSeen',false)?li('成都超人','隱藏・30:00','從成都飛來的披風超人。拍灰、嗆人、放一陣狂風，然後一拳結束你的這一局，什麼都擋不住。通關阿共國之後，他會跟著你跑遍每一張地圖。')+li('紫色勳章','隱藏道具','成都超人那陣狂風掉下來的東西。毫無用處，但很有紀念價值。'):li('？？？','隱藏・30:00',store.get('cdUnlock',false)?'某個從成都起飛的東西開始跟著你了。在任何地圖撐到 30 分鐘就會見到。':'在阿共國撐到 30 分鐘就會知道。')}${li('趙家人','阿共國限定 NPC','體制內的二代，一開始就跟著你。會丟「紅頭文件」打怪；每隔一陣子打一通電話，把附近的小怪都「請去喝茶」，但要抽成 15% 經驗；你快死的時候還會幫你走後門回血（75 秒一次）。精英怪和王他不敢碰。')}${li('擋車的人','阿共國道具','紀念 1989 年 6 月在長安街上獨自擋在坦克車隊前的無名男子。')}</ul>
-  <h3>能力一覽</h3><ul class="cx">${Object.keys(PAS).map(k=>li(PAS[k].n,'',PAS[k].d+'（最高 5 級）')).join('')}</ul>`;
-  show('codex');$('codexClose').focus()}
+function openCodex(from){codexBack=from;const li=(b,s,sm,ic)=>`<li${ic?' class="pic"':''}>${ic?`<canvas class="ic" width="96" height="96" data-ic="${ic}" aria-hidden="true"></canvas>`:''}<div><b>${b}</b>${s?`<span>${s}</span>`:''}<small>${sm}</small></div></li>`;
+  $('codexBody').innerHTML=`<h3>職業奧義</h3><p class="lore">擊殺怪物會累積奧義，精英怪和王給得特別多。集滿後按空白鍵或右下角按鈕施放。</p><ul class="cx">${Object.keys(CLS).map(k=>li(CLS[k].u,CLS[k].n+(CLS[k].jp?'・日之國限定':CLS[k].tw?'・台灣學校限定':CLS[k].cn?'・阿共國限定':''),CLS[k].ud+(CLS[k].fav?`（愛用：${IT[CLS[k].fav[0]].n}、${(SNACK[CLS[k].fav[1]]||CNS[CLS[k].fav[1]])[0]}）`:''),'c:'+k)).join('')}</ul>
+  <h3>專屬武器覺醒</h3><p class="lore">專屬武器只能從秘寶卷軸取得（日之國、台灣學校、阿共國的角色一開始就帶著一把）。升到 10 級自動覺醒，不需要搭配能力。</p><ul class="cx">${Object.keys(WEP).filter(k=>WEP[k].ex).map(k=>li(WEP[k].aw,WEP[k].n+' 10 級',WEP[k].ad,(o=>o?'c:'+o:'g:'+WEP[k].aw[0])(Object.keys(CLS).find(c=>CLS[c].w===k)))).join('')}</ul>
+  <h3>技能融合</h3><p class="lore">一般技能升到 10 級、同時帶著對應的能力，下次升級或打開遺物箱時就能融合。</p><ul class="cx">${Object.keys(FUSE).map(k=>li(FUSE[k].n,`${WEP[k].n} 10 級 ＋ ${PAS[FUSE[k].p].n}`,FUSE[k].d,'g:'+FUSE[k].n[0])).join('')}</ul>
+  <h3>掉落道具</h3><ul class="cx">${Object.keys(IT).map(k=>li(IT[k].n,IT[k].tw?'台灣學校限定':IT[k].cn?'阿共國限定':'',IT[k].d,'i:'+k)).join('')}</ul>
+  <h3>回復小吃</h3><p class="lore">在台灣學校，回復道具會變成小吃；在阿共國則是饅頭和泡麵。</p><ul class="cx">${SNK.map(k=>li(SNACK[k][0],'',SNACK[k][2],'s:'+k)).join('')}${Object.keys(CNS).map(k=>li(CNS[k][0],'阿共國回復道具',CNS[k][2],'s:'+k)).join('')}</ul>
+  <h3>怪物</h3><p class="lore">每張地圖的小怪、精英怪和王。</p>${Object.keys(MAPS).map(m=>`<h3>${MAPS[m].n}</h3><ul class="cx">${mobList(m).map(k=>li(ET[k].name||MOBN[k][0],ET[k].boss?(ET[k].boss===2?'20:00 最後大王':'10:00 王'):ET[k].el||(m==='crypt'&&MAPS.crypt.elites.includes(k))?'精英怪':k===MAPS[m].swarm?'小怪・會成群出現':'小怪',ET[k].d||(MOBN[k]||['',''])[1],'e:'+k+':'+m)).join('')}</ul>`).join('')}
+  <h3>地圖與陷阱</h3><ul class="cx">${Object.keys(MAPS).map(m=>li(MAPS[m].n,'王：'+MAPS[m].bosses.map(b=>ET[b].name).join('、'),MAPS[m].d+' 陷阱：'+Object.values(TRAPN[m]).map(t=>t[0]+'（'+t[1]+'）').join('；'),'m:'+m)).join('')}
+  ${li('都市傳說','日之國精英怪','裂嘴女會衝刺、花子會瞬移並放出靈球、テケテケ跑得極快、人面犬會嚎叫加速同伴並召喚鬼火。打倒必掉遺物箱，常掉秘寶卷軸。','e:kuchisake:sun')}
+  ${li('教職員','台灣學校精英怪','虎姑婆導師會丟粉筆、放出「罰」字讓你變慢；地中海老師的頭會反光，先瞄準再射出雷射；保全隊長吹哨叫來保全，還會拿手電筒衝過來。打倒必掉遺物箱，常掉台灣限定道具。','e:tiger:tw')}
+  ${li('颱風','台灣學校事件','每隔一段時間颱風來襲 15 秒，風會把你和怪物一起吹著走。沒有停課。','g:颱')}
+  ${li('地上的遺物箱','','散落在各處，畫面邊緣的金色箭頭會指出附近的寶箱。黃金遺物箱一次給 3 次升級。','i:chest')}</ul>
+  <h3>阿共國</h3><p class="lore">表面金碧輝煌，資源貧瘠：經驗打七折、一般道具很少掉。寶箱會像外資一樣逃跑，打開還可能是爛尾寶箱，或「倒退三十年」被沒收技能等級。</p><ul class="cx">${['qin','lisf','wei','hewd','miao'].map(k=>li(ET[k].name,'落馬高官・精英怪',ET[k].d,'e:'+k+':cn')).join('')}${li('張獻忠','10:00 王','明末流寇，傳說留下「七殺碑」。射出「殺」字彈幕、衝鋒，還會叫城管助陣。','e:zxz:cn')}${li('習邁乎','20:00 最後大王','清零封控、一帶一路的債務彈、印鈔彈幕；會反腐清洗身邊的人來回血。血量太低時會「修憲連任」回血一次。','e:xi:cn')}${store.get('cdSeen',false)?li('成都超人','隱藏・30:00','從成都飛來的披風超人。拍灰、嗆人、放一陣狂風，然後一拳結束你的這一局，什麼都擋不住。通關阿共國之後，他會跟著你跑遍每一張地圖。','cd')+li('紫色勳章','隱藏道具','成都超人那陣狂風掉下來的東西。毫無用處，但很有紀念價值。','md'):li('？？？','隱藏・30:00',store.get('cdUnlock',false)?'某個從成都起飛的東西開始跟著你了。在任何地圖撐到 30 分鐘就會見到。':'在阿共國撐到 30 分鐘就會知道。','g:？')}${li('趙家人','阿共國限定 NPC','體制內的二代，一開始就跟著你。會丟「紅頭文件」打怪；每隔一陣子打一通電話，把附近的小怪都「請去喝茶」，但要抽成 15% 經驗；你快死的時候還會幫你走後門回血（75 秒一次）。精英怪和王他不敢碰。','zj')}${li('擋車的人','阿共國道具','紀念 1989 年 6 月在長安街上獨自擋在坦克車隊前的無名男子。','i:tankman')}</ul>
+  <h3>能力一覽</h3><ul class="cx">${Object.keys(PAS).map(k=>li(PAS[k].n,'',PAS[k].d+'（最高 5 級）','g:'+PAS[k].n[0])).join('')}</ul>`;
+  show('codex');icoPaint();$('codexClose').focus()}
+
+/* ---------- codex pictures ---------- */
+const MOBN={skel:['骷髏','最基本的雜兵，撐久了有些會開始丟骨頭。'],bat:['蝙蝠','又快又脆，常常一整群圍過來。'],ghoul:['食屍鬼','又肉又痛，地窖的精英怪會變大，還會砸地。'],wraith:['怨靈','飄得很快；精英版會瞬移到你身邊。'],imp:['小惡魔','會丟火球。'],zombie:['殭屍','走得慢，但很耐打。'],
+ kappa:['河童','會吐水彈。'],onibi:['鬼火','飄來飄去的小火球。'],ittan:['一反木綿','會飛的布，一整群捲過來。'],kasa:['唐傘小僧','一跳一跳地撲過來。'],chochin:['提燈妖','會噴火。'],rokuro:['轆轤首','脖子一伸就衝過來。'],nurikabe:['塗壁','一面會走路的牆，非常耐打。'],
+ paper:['考卷','滿天飛的考卷，數量很多。'],guard:['保全','手電筒一閃會讓你看不清楚。'],roach:['蟑螂','跑超快，會成群出現。'],mosq:['蚊子','最快的小怪，血很少。'],janitor:['校工','很耐打，會跟著校長一起出現。'],kyo:['教官','會用手電筒閃你。'],
+ virus:['武漢肺炎病毒','數量最多，會大爆發一整圈圍住你。'],pink:['小粉紅','會丟「辱華」字彈。'],dabai:['大白','防疫人員，會噴消毒水。'],cg:['城管','會突然撲過來。'],tank:['坦克','很慢很硬，會開砲。']};
+function mobList(m){const set=[];const add=k=>{if(ET[k]&&!set.includes(k))set.push(k)};for(const q of POOL[m])for(const k in q[1])add(k);add(MAPS[m].swarm);MAPS[m].elites.forEach(add);MAPS[m].bosses.forEach(add);return set}
+function icoGlyph(c,ch){const g=c.createRadialGradient(48,44,6,48,48,40);g.addColorStop(0,'#5a3a6a');g.addColorStop(1,'#1a1420');c.fillStyle=g;c.beginPath();c.arc(48,48,34,0,7);c.fill();c.strokeStyle='#ffd27a88';c.lineWidth=2;c.stroke();c.fillStyle='#ffd27a';c.font='900 34px "Noto Serif TC",serif';c.textAlign='center';c.textBaseline='middle';c.fillText(ch,48,50);c.textBaseline='alphabetic'}
+function icoPaint(){const cs=[...$('codexBody').querySelectorAll('canvas.ic')];if(!cs.length)return;
+  const sG=G,sP=P,sFX=FX,px=(o)=>new Proxy(o,{get:(t,k)=>k in t?t[k]:0});
+  const gs={frz:0,anim:1,t:0,map:'crypt',buf:{},w:{},evo:{},p:{},zj:{x:0,y:8,shots:[],sayT:0}};G=px(gs);P=px({x:0,y:200,face:1,dx:1,dy:0,cls:'keeper',hp:1,max:1,r:12});FX=[];
+  for(const el of cs){const [kind,key,mp]=el.dataset.ic.split(':'),c=el.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,96,96);
+    try{
+      if(kind==='g'){icoGlyph(c,key);continue}
+      if(kind==='c'){c.translate(48,58);c.scale(2.3,2.3);drawPlayer(c,0,0,0,key,1,false,false);continue}
+      if(kind==='m'){c.fillStyle=PAT[key];c.fillRect(0,0,96,96);c.save();c.scale(.8,.8);
+        if(key==='crypt'){drawDeco(c,key,.05,30,60);drawDeco(c,key,.25,90,90);drawPlayer(c,60,70,0,'keeper',-1,false,false)}
+        else if(key==='tw'){drawTW(c,.04,90,100);drawTW(c,.15,30,60);drawPlayer(c,60,80,0,'b89',-1,false,false)}
+        else if(key==='cn'){drawCN(c,.04,30,100);drawCN(c,.15,90,50);drawPlayer(c,62,82,0,'tangp',1,false,false)}
+        else{drawDeco(c,key,.05,30,70);drawDeco(c,key,.28,95,55);drawPlayer(c,62,84,0,'samurai',1,false,false)}
+        c.restore();const g=c.createRadialGradient(48,48,10,48,48,70);g.addColorStop(0,'#0000');g.addColorStop(1,`rgba(${MAPS[key].dark},.8)`);c.fillStyle=g;c.fillRect(0,0,96,96);continue}
+      if(kind==='cd'){drawCDman(c,48,90,1.05,'smile',1,0);continue}
+      if(kind==='md'){c.translate(48,52);c.scale(3,3);c.fillStyle='#6a2aa8';c.fillRect(-2,-11,4,7);c.fillStyle='#9b4fe0';c.beginPath();c.ellipse(0,0,6,8,0,0,7);c.fill();c.fillStyle='#d8b4ff';c.beginPath();c.arc(-2,-3,2,0,7);c.fill();continue}
+      /* the rest draw with the main canvas context, then get copied */
+      ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,96,96);ctx.translate(48,50);
+      if(kind==='e'){const d=ET[key];gs.map=mp||'crypt';const sc=Math.min(2.4,34/(d.r+8));ctx.translate(0,d.boss?6:0);ctx.scale(sc,sc);
+        drawEnemy(px({type:key,x:0,y:0,r:d.r,ph:.6,fl:0,tele:0,hid:0,hp:d.hp,mhp:d.hp,boss:d.boss||0,elite:d.el||(mp==='crypt'&&MAPS.crypt.elites.includes(key))?1:0,sk:d.sk||'',st:0,bt:1,mx:1,my:0,dvx:0,dvy:0}),1,0,0)}
+      else if(kind==='i'){gs.map=IT[key]&&IT[key].tw?'tw':IT[key]&&IT[key].cn?'cn':'crypt';ctx.scale(2.6,2.6);drawItem({k:key,x:0,y:0,l:0},0)}
+      else if(kind==='s'){ctx.scale(2.6,2.6);drawSnack(key,0,0,0)}
+      else if(kind==='zj'){ctx.translate(0,22);ctx.scale(1.55,1.55);drawZJ(0)}
+      ctx.restore();FL=false;c.drawImage(cv,0,0,96,96,0,0,96,96);
+      const px2=c.getImageData(0,0,96,96).data;let n=0;for(let i=3;i<px2.length;i+=16)if(px2[i]>20)n++;if(n<8){c.clearRect(0,0,96,96);icoGlyph(c,(ET[key]&&(ET[key].name||(MOBN[key]||[''])[0])||(IT[key]||{n:'？'}).n||'？')[0])}
+    }catch(e){try{ctx.restore()}catch(_){}c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,96,96);icoGlyph(c,'？')}}
+  G=sG;P=sP;FX=sFX;FL=false}
 function drawDeco(c,map,h,dx,dy){
   if(map==='crypt'){
     if(h<.08){c.fillStyle='#2a2230';c.beginPath();c.moveTo(dx-12,dy+14);c.lineTo(dx-12,dy-6);c.arc(dx,dy-6,12,Math.PI,0);c.lineTo(dx+12,dy+14);c.fill();c.fillStyle='#ffffff0d';c.fillRect(dx-12,dy-6,3,20);c.fillStyle='#120d16';c.fillRect(dx-1.5,dy-10,3,14);c.fillRect(dx-6,dy-6,12,3)}
