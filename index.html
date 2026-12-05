@@ -361,7 +361,7 @@ const ET={
  tiger:{hp:320,sp:60,dmg:18,r:16,xp:15,el:1,sk:'chalk',name:'虎姑婆導師'},bald:{hp:290,sp:55,dmg:16,r:15,xp:15,el:1,sk:'glare',name:'地中海老師'},gcap:{hp:340,sp:78,dmg:18,r:16,xp:15,el:1,sk:'whistle',name:'保全隊長'},
  dangren:{hp:2700,sp:55,dmg:22,r:34,boss:1,name:'當人魔王'},principal:{hp:7400,sp:44,dmg:28,r:40,boss:2,name:'校長'},
  zombie:{hp:55,sp:35,dmg:15,r:15,xp:3},imp:{hp:16,sp:75,dmg:8,r:10,xp:2,sk:'fire'},rokuro:{hp:28,sp:60,dmg:12,r:12,xp:2,sk:'lunge'},nurikabe:{hp:90,sp:30,dmg:16,r:20,xp:4},kyo:{hp:35,sp:58,dmg:12,r:13,xp:2,sk:'flash'},mosq:{hp:5,sp:130,dmg:4,r:7,xp:1,wave:1},
- virus:{hp:7,sp:105,dmg:6,r:10,xp:1,wave:1},dabai:{hp:30,sp:50,dmg:11,r:14,xp:2,sk:'spray'},pink:{hp:12,sp:80,dmg:7,r:11,xp:1,sk:'insult'},tank:{hp:110,sp:28,dmg:20,r:20,xp:5,sk:'shell'},cg:{hp:26,sp:62,dmg:12,r:12,xp:2,sk:'lunge'},
+ virus:{hp:7,sp:86,dmg:6,r:10,xp:1,wave:1},dabai:{hp:30,sp:50,dmg:11,r:14,xp:2,sk:'spray'},pink:{hp:12,sp:68,dmg:7,r:11,xp:1,sk:'insult'},tank:{hp:110,sp:28,dmg:20,r:20,xp:5,sk:'shell'},cg:{hp:26,sp:62,dmg:12,r:12,xp:2,sk:'lunge'},
  qin:{hp:300,sp:70,dmg:16,r:15,xp:15,el:1,sk:'vanish',name:'秦剛',d:'前外交部長，2023 年突然從公眾視野消失。會瞬間消失，再從你身邊冒出來。'},lisf:{hp:320,sp:60,dmg:18,r:15,xp:15,el:1,sk:'missile',name:'李尚福',d:'前國防部長，被免職後開除黨籍。會發射追蹤飛彈。'},
  wei:{hp:330,sp:58,dmg:18,r:15,xp:15,el:1,sk:'rocket',name:'魏鳳和',d:'前國防部長，被開除黨籍。先標出彈道再齊射火箭。'},hewd:{hp:360,sp:55,dmg:20,r:16,xp:15,el:1,sk:'tankcall',name:'何衛東',d:'前中央軍委副主席，被開除黨籍。會調來坦克。'},miao:{hp:300,sp:62,dmg:16,r:15,xp:15,el:1,sk:'study',name:'苗華',d:'前軍委政治工作部主任，被開除黨籍。放出「學習」字彈，被打中會變慢。'},
  zxz:{hp:3000,sp:60,dmg:24,r:34,boss:1,name:'張獻忠'},xi:{hp:7000,sp:42,dmg:30,r:44,boss:2,name:'習邁乎'},
@@ -516,9 +516,9 @@ function kill(e){e.dead=true;G.kills++;if(P.leech)P.hp=Math.min(P.max,P.hp+P.lee
   drop(e.x,e.y,e.xp*(e.elite&&!ET[e.type].el?6:1));
   if(e.elite){PU.push({k:'chest',x:e.x,y:e.y,n:Math.random()<.3?2:1});if(Math.random()<.35)PU.push({k:'relic',x:e.x+20,y:e.y});if(G.map==='tw'&&Math.random()<.6)PU.push({k:twPick(),x:e.x-20,y:e.y});if(G.map==='cn'&&Math.random()<.5)PU.push({k:cnPick(),x:e.x-20,y:e.y});return}
   const r=Math.random();let acc=0;
-  for(const k in IT){if((IT[k].tw&&G.map!=='tw')||(IT[k].cn&&G.map!=='cn'))continue;acc+=IT[k].p*P.luck*(G.map==='cn'&&!IT[k].cn?.35:1);if(r<acc){if(PU.length<50||k==='chest'||k==='relic'){const u={k,x:e.x,y:e.y,n:1,l:40};if(k==='heal'&&G.map==='tw')u.v=SNK[Math.floor(Math.random()*SNK.length)];else if(k==='heal'&&G.map==='cn')u.v=Math.random()<.5?'mantou':'noodle';PU.push(u)}break}}}
+  for(const k in IT){if((IT[k].tw&&G.map!=='tw')||(IT[k].cn&&G.map!=='cn'))continue;acc+=IT[k].p*P.luck*(G.map==='cn'&&!IT[k].cn?.6:1);if(r<acc){if(PU.length<50||k==='chest'||k==='relic'){const u={k,x:e.x,y:e.y,n:1,l:40};if(k==='heal'&&G.map==='tw')u.v=SNK[Math.floor(Math.random()*SNK.length)];else if(k==='heal'&&G.map==='cn')u.v=Math.random()<.5?'mantou':'noodle';PU.push(u)}break}}}
 function pcol(e){return e.elite?'#ff4a5e':({bat:'#6b3d78',ghoul:'#7d8a63',wraith:'#a9d8e0',kappa:'#5a9a5a',onibi:'#8fd0ff',ittan:'#efeae0',kasa:'#9a4a8a',chochin:'#ffb347',virus:'#5a9a4a',dabai:'#f4f6f8',pink:'#ff8ab0',tank:'#4a5a3a',mosq:'#2a2a2a',zombie:'#7a9a6a',janitor:'#4a6a8a',guard:'#2a3a5a',paper:'#f4efe8',roach:'#6a3a1a'})[e.type]||'#e3dccb'}
-function drop(x,y,v){if(G.map==='cn')v*=.7;if(GEM.length>350){GEM[Math.floor(Math.random()*GEM.length)].v+=v;return}GEM.push({x,y,v,m:0})}
+function drop(x,y,v){if(G.map==='cn')v*=.85;if(GEM.length>350){GEM[Math.floor(Math.random()*GEM.length)].v+=v;return}GEM.push({x,y,v,m:0})}
 function nearest(x,y,max=1e9,skip){let b=null,bd=max*max;for(const e of E){if(e.dead||(skip&&skip.has(e)))continue;const d=(e.x-x)**2+(e.y-y)**2;if(d<bd){bd=d;b=e}}return b}
 function boomP(f){query(f.x,f.y,f.R,e=>{const dx=e.x-f.x,dy=e.y-f.y,d=Math.hypot(dx,dy)||1;hit(e,f.dmg,dx/d*14,dy/d*14)});FX.push({k:'ex',x:f.x,y:f.y,R:f.R,l:.35,c:f.c||'#ffb347'});
   if(f.fire)FX.push({k:'w',fire:1,x:f.x,y:f.y,r:f.R*.7,dps:f.dmg*.4,l:2.5*P.dur,L0:2.5*P.dur,tk:0});G.shake=Math.max(G.shake,.12);sfx(90,.25,'sawtooth',.04,.4)}
@@ -567,7 +567,7 @@ function rollback(){const msg=[];
     if(G.w[k]<=0){if(ks.length>1){delete G.w[k];msg.push(`${WEP[k].n} 被沒收`)}else{G.w[k]=1;msg.push(`${WEP[k].n} 退回 1 級`)}}else msg.push(`${WEP[k].n} ${b}→${G.w[k]} 級`)}
   kit();banner('倒退三十年！');toast(msg.join('、'));G.shake=.4;FX.push({k:'h',l:.4});sfx(70,.9,'sawtooth',.08,.3)}
 function openChest(n,gold){G.chests++;const got=[];
-  if(G.map==='cn'){const q=Math.random();if(q<(gold?.5:.35)){rollback();return}if(q<(gold?.65:.5)){banner('爛尾寶箱');toast('打開只有一張欠條，說好的資源呢？');sfx(120,.4,'sawtooth',.05,.5);return}}
+  if(G.map==='cn'){const q=Math.random();if(q<(gold?.3:.2)){rollback();return}if(q<(gold?.45:.38)){banner('爛尾寶箱');toast('打開只有一張欠條，說好的資源呢？');sfx(120,.4,'sawtooth',.05,.5);return}}
   for(let i=0;i<n;i++){const f=canFuse();if(f.length){fuse(f[0]);got.push('融合 '+FUSE[f[0]].n);continue}
     const c=[];for(const k in G.w)if(G.w[k]<WMAX)c.push(['w',k]);for(const k in G.p)if(G.p[k]<PMAX)c.push(['p',k]);
     if(!c.length){P.hp=Math.min(P.max,P.hp+50);got.push('回復 50 生命');continue}
@@ -703,10 +703,10 @@ function eskill(e,dt,dx,dy,d){if(!e.sk)return;e.ct-=dt;if(e.ct>0)return;const a=
   case 'glare':if(d<420){e.ct=3.4;e.tele=.8;e.dvx=0;e.dvy=0;e.dd=.01;const x=e.x,y=e.y;teleL(x,y,a,460,.8,()=>{if(e.dead)return;FX.push({k:'beam',x,y,a,len:460,l:.3});const ux=Math.cos(a),uy=Math.sin(a),px=P.x-x,py=P.y-y,tt=Math.max(0,Math.min(460,px*ux+py*uy));if((px-ux*tt)**2+(py-uy*tt)**2<(20+P.r)**2)hurt(e.dmg*1.3);sfx(2400,.2,'sine',.05,.5)})}else e.ct=.5;break;
   case 'whistle':e.st++;if(e.st%2){e.ct=5;FX.push({k:'ring',x:e.x,y:e.y,R:200,l:.3,c:'#ffe98a'});for(let i=0;i<4;i++)spawn('guard',e.x+rnd(-60,60),e.y+rnd(-60,60));sfx(2600,.4,'square',.04,1)}else if(d<380){e.ct=3;e.tele=.6;e.dvx=Math.cos(a)*520;e.dvy=Math.sin(a)*520;e.dd=.4;teleL(e.x,e.y,a,220,.6)}else e.ct=.5;break;
   case 'spray':if(d<220){e.ct=rnd(3,4.5);for(let i=-2;i<=2;i++){eshot(e.x,e.y,a+i*.15,170,'#dff4ff',6,'orb',3);EB[EB.length-1].l=1.2}}else e.ct=1;break;
-  case 'insult':if(d<340){e.ct=rnd(3.5,5);eshot(e.x,e.y,a,170,'#ff8ab0',8,'txt',11);EB[EB.length-1].t='辱華'}else e.ct=1;break;
+  case 'insult':if(d<300){e.ct=rnd(5.5,8);eshot(e.x,e.y,a,150,'#ff8ab0',5,'txt',11);EB[EB.length-1].t='辱華'}else e.ct=1;break;
   case 'shell':if(d<440){e.ct=rnd(4,5.5);eshot(e.x,e.y,a,230,'#3a3a2a',14,'orb',6)}else e.ct=1;break;
   case 'vanish':{e.ct=4;FX.push({k:'puff',x:e.x,y:e.y,l:.4,c:'#888888'});const b=Math.random()*TAU,nx=P.x+Math.cos(b)*170,ny=P.y+Math.sin(b)*170;e.x=nx;e.y=ny;e.hid=1.2;tele(nx,ny,40,1.2,()=>{if(e.dead)return;for(let i=0;i<10;i++){eshot(e.x,e.y,i/10*TAU,130,'#c8ccd0',10,'txt',9);EB[EB.length-1].t='?'}});break}
-  case 'missile':if(d<520){e.ct=4;for(let i=-1;i<=1;i++){eshot(e.x,e.y,a+i*.8,190,'#cfd4dc',13,'missile',6);EB[EB.length-1].l=3.5}sfx(500,.3,'sawtooth',.03,.5)}else e.ct=.5;break;
+  case 'missile':if(d<520){e.ct=4;for(let i=-1;i<=1;i++){eshot(e.x,e.y,a+i*.8,190,'#cfd4dc',9,'missile',6);EB[EB.length-1].l=3.5}sfx(500,.3,'sawtooth',.03,.5)}else e.ct=.5;break;
   case 'rocket':if(d<480){e.ct=4.2;for(const o of [-.35,0,.35]){const aa=a+o,x=e.x,y=e.y;teleL(x,y,aa,440,.7,()=>{if(e.dead)return;for(let j=0;j<6;j++)eshot(x,y,aa,170+j*35,'#ff6a2a',13,'fire')})}}else e.ct=.5;break;
   case 'tankcall':e.ct=7;for(let i=0;i<3;i++)spawn('tank',e.x+rnd(-80,80),e.y+rnd(-80,80));FX.push({k:'ring',x:e.x,y:e.y,R:200,l:.3,c:'#7a9a5a'});toast('何衛東調來了坦克');break;
   case 'study':e.ct=3.2;for(let i=0;i<12;i++){eshot(e.x,e.y,i/12*TAU+e.ph,120,'#e0263f',9,'txt',11);const b=EB[EB.length-1];b.t='學習';b.slow=1}break;
@@ -761,6 +761,7 @@ function update(dt){
   const spd=P.spd*(G.buf.haste>0?1.5:1)*(G.smoke>0?1.3:1)*(G.moto>0?1.8:1)*(P.slowT>0?.6:1)*(P.stuckT>0?0:1)*slow;
   P.x+=ix*spd*dt;P.y+=iy*spd*dt;P.mv=il>.1;P.still=P.mv?0:P.still+dt;if(Math.abs(ix)>.1)P.face=ix>0?1:-1;if(il>.1){const l2=Math.hypot(ix,iy);P.dx=ix/l2;P.dy=iy/l2}
   P.hp=Math.min(P.max,P.hp+P.reg*dt);P.inv-=dt;P.slowT-=dt;P.stuckT-=dt;
+  if(G.map==='cn')zjTick(dt);
   if(G.map==='cn'){cellsAround(P.x,P.y,700,(cx,cy)=>{const c=chestAt(cx,cy);if(!c)return;const dx=c.x-P.x,dy=c.y-P.y,d=Math.hypot(dx,dy)||1;if(d<240&&d>P.r+16){let o=G.cOff.get(c.k);if(!o){o={x:0,y:0,m:0};G.cOff.set(c.k,o);toast('寶箱跟外資一樣開始撤離了！')}const sp=110*dt;o.x+=dx/d*sp;o.y+=dy/d*sp;o.m+=sp;if(o.m>700){G.opened.add(c.k);toast('寶箱撤資成功，離開了阿共國')}}});
     for(const u of PU)if(u.k==='chest'){const dx=u.x-P.x,dy=u.y-P.y,d=Math.hypot(dx,dy)||1;if(d<200&&d>P.r+16){u.x+=dx/d*95*dt;u.y+=dy/d*95*dt;u.fm=(u.fm||0)+95*dt;if(u.fm>600){u.gone=1;toast('寶箱撤資成功')}}}PU=PU.filter(u=>!u.gone)}
   cellsAround(P.x,P.y,G.map==='cn'?800:60,(cx,cy)=>{const c=chestAt(cx,cy);if(c&&(c.x-P.x)**2+(c.y-P.y)**2<(P.r+18)**2){G.opened.add(c.k);for(let i=0;i<6;i++)drop(c.x+rnd(-30,30),c.y+rnd(-30,30),3);openChest(c.gold?3:Math.random()<.3?2:1,c.gold)}});
@@ -869,7 +870,7 @@ function openCodex(from){codexBack=from;const li=(b,s,sm)=>`<li><b>${b}</b>${s?`
   ${li('教職員','台灣學校精英怪','虎姑婆導師會丟粉筆、放出「罰」字讓你變慢；地中海老師的頭會反光，先瞄準再射出雷射；保全隊長吹哨叫來保全，還會拿手電筒衝過來。打倒必掉遺物箱，常掉台灣限定道具。')}
   ${li('颱風','台灣學校事件','每隔一段時間颱風來襲 15 秒，風會把你和怪物一起吹著走。沒有停課。')}
   ${li('地上的遺物箱','','散落在各處，畫面邊緣的金色箭頭會指出附近的寶箱。黃金遺物箱一次給 3 次升級。')}</ul>
-  <h3>阿共國</h3><p class="lore">表面金碧輝煌，資源貧瘠：經驗打七折、一般道具很少掉。寶箱會像外資一樣逃跑，打開還可能是爛尾寶箱，或「倒退三十年」被沒收技能等級。</p><ul class="cx">${['qin','lisf','wei','hewd','miao'].map(k=>li(ET[k].name,'落馬高官・精英怪',ET[k].d)).join('')}${li('張獻忠','10:00 王','明末流寇，傳說留下「七殺碑」。射出「殺」字彈幕、衝鋒，還會叫城管助陣。')}${li('習邁乎','20:00 最後大王','清零封控、一帶一路的債務彈、印鈔彈幕；會反腐清洗身邊的人來回血。血量太低時會「修憲連任」回血一次。')}${store.get('cdSeen',false)?li('成都超人','隱藏・30:00','從成都飛來的披風超人。拍灰、嗆人、放一陣狂風，然後一拳結束你的這一局，什麼都擋不住。通關阿共國之後，他會跟著你跑遍每一張地圖。')+li('紫色勳章','隱藏道具','成都超人那陣狂風掉下來的東西。毫無用處，但很有紀念價值。'):li('？？？','隱藏・30:00',store.get('cdUnlock',false)?'某個從成都起飛的東西開始跟著你了。在任何地圖撐到 30 分鐘就會見到。':'在阿共國撐到 30 分鐘就會知道。')}${li('擋車的人','阿共國道具','紀念 1989 年 6 月在長安街上獨自擋在坦克車隊前的無名男子。')}</ul>
+  <h3>阿共國</h3><p class="lore">表面金碧輝煌，資源貧瘠：經驗打七折、一般道具很少掉。寶箱會像外資一樣逃跑，打開還可能是爛尾寶箱，或「倒退三十年」被沒收技能等級。</p><ul class="cx">${['qin','lisf','wei','hewd','miao'].map(k=>li(ET[k].name,'落馬高官・精英怪',ET[k].d)).join('')}${li('張獻忠','10:00 王','明末流寇，傳說留下「七殺碑」。射出「殺」字彈幕、衝鋒，還會叫城管助陣。')}${li('習邁乎','20:00 最後大王','清零封控、一帶一路的債務彈、印鈔彈幕；會反腐清洗身邊的人來回血。血量太低時會「修憲連任」回血一次。')}${store.get('cdSeen',false)?li('成都超人','隱藏・30:00','從成都飛來的披風超人。拍灰、嗆人、放一陣狂風，然後一拳結束你的這一局，什麼都擋不住。通關阿共國之後，他會跟著你跑遍每一張地圖。')+li('紫色勳章','隱藏道具','成都超人那陣狂風掉下來的東西。毫無用處，但很有紀念價值。'):li('？？？','隱藏・30:00',store.get('cdUnlock',false)?'某個從成都起飛的東西開始跟著你了。在任何地圖撐到 30 分鐘就會見到。':'在阿共國撐到 30 分鐘就會知道。')}${li('趙家人','阿共國限定 NPC','體制內的二代，一開始就跟著你。會丟「紅頭文件」打怪；每隔一陣子打一通電話，把附近的小怪都「請去喝茶」，但要抽成 15% 經驗；你快死的時候還會幫你走後門回血（75 秒一次）。精英怪和王他不敢碰。')}${li('擋車的人','阿共國道具','紀念 1989 年 6 月在長安街上獨自擋在坦克車隊前的無名男子。')}</ul>
   <h3>能力一覽</h3><ul class="cx">${Object.keys(PAS).map(k=>li(PAS[k].n,'',PAS[k].d+'（最高 5 級）')).join('')}</ul>`;
   show('codex');$('codexClose').focus()}
 function drawDeco(c,map,h,dx,dy){
@@ -1279,6 +1280,7 @@ function render(){
       else if(f.vis==='dunk'){drawBall(ctx,f.x,f.y-(1-q)*260,12)}
       else if(f.vis==='paper'){const my=f.y-(1-q)*220;ctx.save();ctx.translate(f.x,my);ctx.rotate(Math.sin(t*12+f.x)*.5);ctx.fillStyle='#f4efe8';ctx.fillRect(-9,-12,18,24);ctx.fillStyle='#e0263f';ctx.font='900 10px sans-serif';ctx.textAlign='center';ctx.fillText('0',0,4);ctx.restore()}
       else if(f.vis==='blade'){const my=f.y-(1-q)*200;ctx.save();ctx.translate(f.x,my);ctx.fillStyle='#e8f0ff';ctx.beginPath();ctx.moveTo(0,10);ctx.lineTo(-3,-8);ctx.lineTo(3,-8);ctx.fill();ctx.fillStyle='#5a3a22';ctx.fillRect(-1.5,-14,3,6);ctx.restore()}}}
+  if(map==='cn'&&playing)drawZJ(t);
   ctx.restore();
   const M=MAPS[map],sx=W/2,sy=H/2,R=(230*P.light+(G.w.aura||0)*6)*S*(1+Math.sin(t*7)*.02+Math.sin(t*13)*.015);
   let g=ctx.createRadialGradient(sx,sy,R*.25,sx,sy,R*1.7);g.addColorStop(0,`rgba(${M.dark},0)`);g.addColorStop(.5,`rgba(${M.dark},${M.dA*.42})`);g.addColorStop(1,`rgba(${M.dark},${M.dA})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
@@ -1317,6 +1319,35 @@ function hud(){$('xpf').style.width=(P.xp/P.next*100)+'%';$('hpf').style.width=(
   if(P.rev)parts.push(['shield','平安符']);if(P.stuckT>0)parts.push(['frz','動不了 '+P.stuckT.toFixed(1)]);
   const bs=parts.map(p=>`<span class="buff ${p[0]}">${p[1]}</span>`).join('');if(bs!==bufLast){bufLast=bs;$('buffs').innerHTML=bs}}
 
+
+
+/* ---------- 阿共國限定 NPC：趙家人 ---------- */
+function zjTick(dt){let z=G.zj;if(!z)z=G.zj={x:P.x-40,y:P.y+30,cd:1,call:22,door:0,shots:[],say:'我爸是體制內的，跟著我。',sayT:3};
+  const tx=P.x-36*(P.face||1),ty=P.y+24,dx=tx-z.x,dy=ty-z.y,d=Math.hypot(dx,dy);
+  if(d>600){z.x=tx;z.y=ty}else if(d>4){const sp=Math.min(d*4,P.spd*1.3);z.x+=dx/d*sp*dt;z.y+=dy/d*sp*dt}
+  z.sayT-=dt;z.door=Math.max(0,z.door-dt);z.cd-=dt;
+  if(z.cd<=0){const e=nearest(z.x,z.y,380);if(e){z.cd=Math.max(.45,1.1-G.t/1500);const a=Math.atan2(e.y-z.y,e.x-z.x);z.shots.push({x:z.x,y:z.y-12,vx:Math.cos(a)*360,vy:Math.sin(a)*360,l:1.2,a,dmg:(12+P.lvl*1.6)*(1+G.t*TS/400)})}else z.cd=.3}
+  for(const b of z.shots){b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;if(b.l>0)query(b.x,b.y,10,e=>{if(b.l>0&&!e.dead){hit(e,b.dmg,b.vx*.01,b.vy*.01);b.l=0}})}
+  z.shots=z.shots.filter(b=>b.l>0);
+  z.call-=dt;if(z.call<=0){let n=0;for(const e of E){if(e.dead||e.boss||e.elite||ET[e.type].el)continue;if((e.x-P.x)**2+(e.y-P.y)**2<270*270){FX.push({k:'tea',x:e.x,y:e.y,l:1.1});kill(e);n++}}
+    if(n){z.call=28;const c=Math.floor(P.xp*.15);P.xp-=c;z.say='喂，是我。這幾個處理一下。';z.sayT=2.4;banner('趙家人打了一通電話');toast(`附近 ${n} 隻被請去喝茶了`+(c>0?`（抽成：${c} 點經驗）`:'（這次抽成先記帳）'));sfx(880,.3,'sine',.05,1.2)}else z.call=3}
+  if(P.hp<P.max*.3&&z.door<=0){z.door=75;P.hp=Math.min(P.max,P.hp+P.max*.35);z.say='小事，我幫你走個後門。';z.sayT=2.4;toast('趙家人走後門：回復 35% 生命');sfx(520,.3,'sine',.05,2)}}
+function drawZJ(t){const z=G.zj;if(!z)return;
+  for(const b of z.shots){ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.a);ctx.fillStyle='#fffdf2';ctx.fillRect(-7,-5,14,10);ctx.fillStyle='#d4202c';ctx.fillRect(-7,-5,14,2.5);ctx.rotate(-b.a);ctx.font='900 7px "Noto Sans TC",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('令',0,1.5);ctx.textBaseline='alphabetic';ctx.restore()}
+  for(const f of FX){if(f.k!=='tea')continue;const q=1-f.l/1.1;ctx.globalAlpha=Math.min(1,f.l*2);const y=f.y-q*30;ctx.fillStyle='#f4efe8';ctx.beginPath();ctx.moveTo(f.x-6,y-4);ctx.lineTo(f.x+6,y-4);ctx.lineTo(f.x+4,y+4);ctx.lineTo(f.x-4,y+4);ctx.fill();ctx.strokeStyle='#f4efe8';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(f.x+7,y,3,-1.2,1.2);ctx.stroke();ctx.fillStyle='#5a8a3a';ctx.fillRect(f.x-5,y-4,10,2);
+    ctx.font='900 10px "Noto Sans TC",sans-serif';ctx.textAlign='center';ctx.fillStyle='#ffd27a';ctx.fillText('喝茶',f.x,y-9);ctx.globalAlpha=1}
+  const x=z.x,y=z.y,bob=Math.sin(t*8)*1.2;
+  ctx.fillStyle='#0000006b';ctx.beginPath();ctx.ellipse(x,y+12,10,4,0,0,7);ctx.fill();
+  ctx.fillStyle='#1b1e2a';ctx.fillRect(x-6,y-2+bob,5,13);ctx.fillRect(x+1,y-2+bob,5,13);
+  ctx.fillStyle='#232838';ctx.beginPath();ctx.moveTo(x-10,y-18+bob);ctx.lineTo(x+10,y-18+bob);ctx.lineTo(x+8,y+2+bob);ctx.lineTo(x-8,y+2+bob);ctx.fill();
+  ctx.fillStyle='#f4efe8';ctx.beginPath();ctx.moveTo(x-3,y-18+bob);ctx.lineTo(x+3,y-18+bob);ctx.lineTo(x,y-9+bob);ctx.fill();ctx.fillStyle='#d4202c';ctx.fillRect(x-1,y-16+bob,2,8);
+  ctx.fillStyle='#ffd27a';ctx.beginPath();ctx.arc(x-6,y-14+bob,1.6,0,7);ctx.fill();
+  ctx.fillStyle='#f0c9a0';ctx.beginPath();ctx.arc(x,y-25+bob,7,0,7);ctx.fill();
+  ctx.fillStyle='#141018';ctx.beginPath();ctx.arc(x,y-27+bob,7.2,Math.PI*1.05,Math.PI*1.95);ctx.fill();ctx.fillRect(x-7,y-29+bob,14,3);
+  ctx.fillStyle='#111';ctx.fillRect(x-4,y-26+bob,2,1.4);ctx.fillRect(x+2,y-26+bob,2,1.4);ctx.fillStyle='#7a3a2a';ctx.fillRect(x-2,y-21.5+bob,4,1);
+  if(z.sayT>0){ctx.fillStyle='#232838';ctx.fillRect(x+6,y-30+bob,3,7);ctx.fillStyle='#8ad4ff';ctx.fillRect(x+6.6,y-29+bob,1.8,4)}
+  ctx.font='900 9px "Noto Sans TC",sans-serif';ctx.textAlign='center';ctx.fillStyle='#000a';ctx.fillText('趙家人',x+1,y-36+bob);ctx.fillStyle='#ffd27a';ctx.fillText('趙家人',x,y-37+bob);
+  if(z.sayT>0){ctx.font='700 10px "Noto Sans TC",sans-serif';const w=ctx.measureText(z.say).width+12;ctx.globalAlpha=Math.min(1,z.sayT*2);ctx.fillStyle='#fffdf6';ctx.fillRect(x-w/2,y-62+bob,w,16);ctx.fillStyle='#1a1214';ctx.fillText(z.say,x,y-50.5+bob);ctx.globalAlpha=1}}
 
 /* ---------- hidden: 成都超人 ---------- */
 function cdSnd(k){if(!AC||muted)return;const o=AC.destination,t=AC.currentTime;try{
