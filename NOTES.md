@@ -12,6 +12,7 @@
   - 抽卡：`candleTears`、`gwInv`、`gwSeen`、`gwSel`。
   - 隱藏結局：`cdUnlock`、`cdSeen`。
 - 介面文字一律用繁體中文（台灣用語）。
+- 存檔備份：標題畫面「備份／還原紀錄」（畫面 `saveS`）。把 `candle`、`cd`、`gw` 開頭的 localStorage 打包成 `CZ1:`＋base64(JSON {v:1,t,d})，可複製或下載 .txt；還原時用 prompt 貼上、confirm 後整批取代再重新載入。新增存檔 key 時記得用這三個前綴，否則不會被備份。注意：JS 註解裡不要寫 `*/`（例如 `candle*/cd*`），會提早結束註解。
 - 手機觸控：viewport 禁止縮放；CSS 全域關掉文字選取、長按選單、點擊藍框，`touch-action:manipulation`（擋雙擊放大但保留滑動捲動）；canvas 是 `touch-action:none`。JS 再擋 iOS 的 gesturestart／雙指 touchmove／dblclick／selectstart（iOS 會無視 user-scalable=no）。
 - 圖示：`icon.svg`（分頁小圖示）、`icon-180.png`（iPhone 主畫面）、`icon-192.png`／`icon-512.png`（Android，滿版可裁切），加上 `manifest.webmanifest`。改圖時先改 SVG，再用 Playwright 重新輸出 PNG（PNG 不要圓角，系統會自己裁）。
 
