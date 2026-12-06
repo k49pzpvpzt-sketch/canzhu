@@ -12,6 +12,7 @@
   - 抽卡：`candleTears`、`gwInv`、`gwSeen`、`gwSel`。
   - 隱藏結局：`cdUnlock`、`cdSeen`。
 - 介面文字一律用繁體中文（台灣用語）。
+- 手機觸控：viewport 禁止縮放；CSS 全域關掉文字選取、長按選單、點擊藍框，`touch-action:manipulation`（擋雙擊放大但保留滑動捲動）；canvas 是 `touch-action:none`。JS 再擋 iOS 的 gesturestart／雙指 touchmove／dblclick／selectstart（iOS 會無視 user-scalable=no）。
 - 圖示：`icon.svg`（分頁小圖示）、`icon-180.png`（iPhone 主畫面）、`icon-192.png`／`icon-512.png`（Android，滿版可裁切），加上 `manifest.webmanifest`。改圖時先改 SVG，再用 Playwright 重新輸出 PNG（PNG 不要圓角，系統會自己裁）。
 
 ## 地圖（MAPS）

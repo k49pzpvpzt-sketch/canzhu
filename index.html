@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -24,6 +24,8 @@
 :root{--bg:#120d16;--bone:#ece4d3;--mute:#a99fb0;--blood:#c0283c;--soul:#5fd4c4;--gold:#ffd27a;--panel:#1d1622ee;--edge:#3a2e40;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:16px/1.5 "Noto Sans TC",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#cv{touch-action:none}
 #stage{position:fixed;inset:0}
 #cv{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 #hud{position:absolute;inset:0;pointer-events:none;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
@@ -2006,6 +2008,10 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();
   if(k==='escape'||k==='p'){if(mode==='play')pause(true);else if(mode==='pause')pause(false)}});
 addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
 addEventListener('blur',()=>{keys.clear();joy.on=false;pause(true)});
+for(const ev of ['gesturestart','gesturechange','dblclick'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('selectstart',e=>e.preventDefault());
+document.addEventListener('contextmenu',e=>{if(e.pointerType!=='mouse')e.preventDefault()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
 cv.addEventListener('pointerdown',e=>{if(mode!=='play')return;joy.on=true;joy.id=e.pointerId;joy.ox=joy.x=e.clientX;joy.oy=joy.y=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',e=>{if(joy.on&&e.pointerId===joy.id){joy.x=e.clientX;joy.y=e.clientY}});
