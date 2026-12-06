@@ -208,7 +208,7 @@ p{margin:12px 0}
     <button class="go" id="resumeB">繼續</button>
     <button class="alt" id="codexP">圖鑑</button>
     <button class="alt" id="vibB">手機震動：開</button>
-    <button class="alt" id="ecoB">省電模式：關</button>
+    <button class="alt" id="ecoB">畫質</button>
     <button class="alt" id="quitB">放棄這局</button>
   </div>
 </div>
@@ -262,8 +262,9 @@ p{margin:12px 0}
 {
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d');
-let W=0,H=0,DPR=1,S=1,ECO=false;try{ECO=JSON.parse(localStorage.getItem('candleEco'))===true}catch(e){}
-function resize(){DPR=ECO?1:Math.min(2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);S=Math.max(.55,Math.min(1.1,Math.min(W,H)/620))}
+let W=0,H=0,DPR=1,S=1,ECO=false,Q=null;try{Q=JSON.parse(localStorage.getItem('candleQ'))}catch(e){}
+if(![0,1,2].includes(Q)){let o=null;try{o=JSON.parse(localStorage.getItem('candleEco'))}catch(e){}Q=o===true?0:(window.matchMedia&&matchMedia('(pointer:coarse)').matches?1:2)}ECO=Q===0;
+function resize(){DPR=Q===0?1:Math.min(Q===1?1.25:2,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);S=Math.max(.55,Math.min(1.1,Math.min(W,H)/620))}
 const ro=new ResizeObserver(resize);ro.observe(cv);resize();
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -1844,10 +1845,11 @@ function render(){
   if(joy.on&&mode==='play'){ctx.strokeStyle='#ece4d355';ctx.lineWidth=2;ctx.beginPath();ctx.arc(joy.ox,joy.oy,44,0,7);ctx.stroke();const dx=joy.x-joy.ox,dy=joy.y-joy.oy,d=Math.hypot(dx,dy),k=d>40?40/d:1;ctx.fillStyle='#ece4d344';ctx.beginPath();ctx.arc(joy.ox+dx*k,joy.oy+dy*k,20,0,7);ctx.fill()}
 }
 let hudLast='',bufLast='';
-function hud(){$('xpf').style.width=(P.xp/P.next*100)+'%';$('hpf').style.width=(P.hp/P.max*100)+'%';
+const SWC={};function sw(id,v){v=Math.round(v*2)/2;if(SWC[id]!==v){SWC[id]=v;$(id).style.width=v+'%'}}
+function hud(){sw('xpf',P.xp/P.next*100);sw('hpf',P.hp/P.max*100);
   const s=`${Math.ceil(P.hp)}|${P.max}|${fmt(G.t)}|${P.lvl}|${G.kills}`;if(s!==hudLast){hudLast=s;$('hpt').textContent=`${Math.ceil(P.hp)} / ${P.max}`;$('clock').textContent=fmt(G.t);$('lvn').textContent='Lv '+P.lvl;$('kn').textContent='擊殺 '+G.kills}
-  const b=G.boss||(G.miniB&&!G.miniB.dead?G.miniB:null);$('boss').hidden=!b;if(b){$('bossN').textContent=b.type==='zxz'&&G.t%7<1.4?'404：該內容已被刪除':(b.mini?'小王・':'')+(ET[b.type].name||MOBN[b.type][0]);$('bossF').style.width=Math.max(0,b.hp/b.mhp*100)+'%'}
-  const u=$('ultB'),up=Math.floor(P.ult);u.style.setProperty('--p',up);u.classList.toggle('full',up>=100);$('ultP').textContent=up>=100?'空白鍵':up+'%';
+  const b=G.boss||(G.miniB&&!G.miniB.dead?G.miniB:null);$('boss').hidden=!b;if(b){$('bossN').textContent=b.type==='zxz'&&G.t%7<1.4?'404：該內容已被刪除':(b.mini?'小王・':'')+(ET[b.type].name||MOBN[b.type][0]);sw('bossF',Math.max(0,b.hp/b.mhp*100))}
+  const u=$('ultB'),up=Math.floor(P.ult);if(SWC.u!==up){SWC.u=up;u.style.setProperty('--p',up)}u.classList.toggle('full',up>=100);$('ultP').textContent=up>=100?'空白鍵':up+'%';
   const parts=[];if(G.fz)parts.push(['fz',MAPS[G.map].fz]);else if(G.fzT>0&&G.fzT-G.t<=30&&G.fzT>G.t)parts.push(['fz','狂暴倒數 '+Math.ceil(G.fzT-G.t)]);
   if(G.frz>0)parts.push(['frz','時間停止 '+G.frz.toFixed(1)]);for(const k in BUFF)if(G.buf[k]>0)parts.push([k,BUFF[k].n+' '+G.buf[k].toFixed(1)]);
   for(const [k,n] of [['angel','天使'],['meteor','隕石'],['barrage','銀彈'],['clones','分身'],['smoke','煙玉'],['cannonU','艦砲'],['petal','櫻吹雪'],['rain','飛刃'],['moto','機車'],['boba','珍奶'],['cram','熬夜'],['mates','全班'],['typh','颱風'],['panda','熊貓'],['allin','梭哈'],['lazyU','擺爛'],['paperU','白紙']])if(G[k]>0)parts.push(['ult',n+' '+G[k].toFixed(1)]);
@@ -1984,7 +1986,7 @@ function drawCD(){if(!G.cd)return;const c=G.cd,t=c.t,z=Math.max(1,S)*1.6,px=W/2,
 
 /* ---------- loop ---------- */
 let last=performance.now();
-function frame(now){if(now-last<(ECO||mode==='title'?31:15.5)){requestAnimationFrame(frame);return}
+function frame(now){if(now-last<(mode==='title'?(Q===2?31:62):ECO?31:15.5)){requestAnimationFrame(frame);return}
   if(mode==='pause'||mode==='level'||mode==='over'||mode==='won'){last=now;requestAnimationFrame(frame);return}
   const raw=Math.min(.05,(now-last)/1000);last=now;let dt=raw;
   if(G.cd&&mode==='play'){cdTick(raw);if(G.cd){render();drawCD();hud()}requestAnimationFrame(frame);return}
@@ -2021,7 +2023,7 @@ $('codexB').addEventListener('click',()=>openCodex('title'));
 $('gachaB').addEventListener('click',openGacha);
 $('codexTop').addEventListener('click',()=>{for(const el of [$('codex'),$('codex').querySelector('.tab'),$('codexBody')])if(el)el.scrollTo({top:0,behavior:'smooth'});window.scrollTo({top:0,behavior:'smooth'})});
 $('codexNav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const h=$('codexBody').querySelectorAll('h3')[+b.dataset.h];if(h)h.scrollIntoView({behavior:'smooth',block:'start'})});
-const ecoL=()=>{$('ecoB').textContent='省電模式：'+(ECO?'開（30 FPS、低解析度）':'關')};ecoL();$('ecoB').addEventListener('click',()=>{ECO=!ECO;store.set('candleEco',ECO);resize();ecoL()});
+const ecoL=()=>{$('ecoB').textContent='畫質：'+['省電（30 FPS、最省電）','平衡（手機建議）','高（電腦建議）'][Q]};ecoL();$('ecoB').addEventListener('click',()=>{Q=(Q+2)%3;ECO=Q===0;store.set('candleQ',Q);resize();if(mode!=='title')try{render()}catch(e){}ecoL()});
 const vibL=()=>{$('vibB').textContent='手機震動：'+(store.get('candleVib',true)?'開':'關')};vibL();$('vibB').addEventListener('click',()=>{store.set('candleVib',!store.get('candleVib',true));vibL();buzz(40)});$('gachaClose').addEventListener('click',()=>{show('title');bestLine()});
 $('g1').addEventListener('click',()=>gPull(1));$('g10').addEventListener('click',()=>gPull(10));
 $('gBan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gBan=b.dataset.m;$('gRes').innerHTML='';$('gMsg').textContent='';gRender()});
