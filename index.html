@@ -44,6 +44,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:16px/
 .chip.ex{border-color:#b0507a}
 #ultB{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:76px;height:76px;border-radius:50%;pointer-events:auto;border:2px solid var(--edge);padding:6px;cursor:pointer;background:conic-gradient(var(--gold) calc(var(--p,0)*1%),#0009 0)}
 #ultB span{display:grid;place-items:center;align-content:center;width:100%;height:100%;border-radius:50%;background:#120d16;color:var(--bone);font:900 15px/1.1 "Noto Serif TC",serif}
+#ultB span b,#ultB small{text-shadow:0 1px 3px #000,0 0 6px #000}
 #ultB small{display:block;font:700 11px "Noto Sans TC",sans-serif;color:var(--mute)}
 #ultB.full{border-color:var(--gold);box-shadow:0 0 18px #ffd27a88}
 #ultB.full span{color:var(--gold)}
@@ -1088,6 +1089,8 @@ function bossHud(t){if(G.acc2>1.01){ctx.font='900 13px "Noto Sans TC",sans-serif
 const UFL={keeper:1.4,nun:6,ash:3,digger:1.6,hunter:3,ninja:7,samurai:.8,thief:6,pirate:3.2,geisha:5,b89:5,xia:4,nerd:6,ace:1.6,norm:3,tangp:5,rider:4,leek:6,coder:1.4,a4:3};
 const UFORM=['sin²x+cos²x=1','E=mc²','∫ f(x)dx','x=(−b±√Δ)/2a','a²+b²=c²','π≈3.14159','log₂8=3','F=ma','√2','Σ n²'];
 function drawUltFx(t){const u=G.uf;if(!u)return;const q=u.t/u.L,a=Math.max(0,Math.min(1,u.t/.15,(u.L-u.t)/.4)),k=u.k,cx=W/2,cy=H/2,M=Math.max(W,H);ctx.save();
+  if(u.t<.9){const e2=u.t/.9;ctx.save();ctx.globalAlpha=(1-e2)*.55;sym(ctx,k,cx,cy,3+e2*6,t);ctx.restore()}
+  if(u.t<2.5){ctx.save();ctx.globalAlpha=a*.85*Math.min(1,(2.5-u.t)/.6);const n=6;for(let i=0;i<n;i++){const an=i/n*TAU+t*.9,r=Math.min(W,H)*.36;sym(ctx,k,cx+Math.cos(an)*r,cy+Math.sin(an)*r,.8,t)}ctx.restore()}
   const sd=i=>(Math.sin(i*127.1+11.7)*43758.5453)%1,ab=x=>Math.abs(x);
   if(k==='keeper'){vig(.45*a,'255,200,90');ctx.globalAlpha=.28*a;ctx.fillStyle='#ffe9a8';for(let i=0;i<16;i++){const an=i/16*TAU+t*.4;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(an-.06)*M,cy+Math.sin(an-.06)*M);ctx.lineTo(cx+Math.cos(an+.06)*M,cy+Math.sin(an+.06)*M);ctx.fill()}
     ctx.globalAlpha=a;ctx.strokeStyle='#ffd27a';ctx.lineWidth=6;ctx.beginPath();ctx.arc(cx,cy,q*M*.7,0,7);ctx.stroke()}
@@ -1115,9 +1118,68 @@ function drawUltFx(t){const u=G.uf;if(!u)return;const q=u.t/u.L,a=Math.max(0,Mat
   else if(k==='coder'){ctx.globalAlpha=a*.8;ctx.fillStyle='#000a';ctx.fillRect(0,0,W,H);ctx.font='700 14px monospace';ctx.textAlign='center';for(let c=0;c<Math.ceil(W/16);c++){const sp=60+ab(sd(c))*120,y0=(t*sp+ab(sd(c+3))*H)%(H+200);for(let j=0;j<10;j++){ctx.fillStyle=j===0?'#ccffcc':`rgba(60,220,100,${1-j/10})`;ctx.fillText(String.fromCharCode(48+((c*7+j*3+Math.floor(t*10))%42)),c*16+8,y0-j*16)}}}
   else if(k==='a4'){ctx.globalAlpha=Math.max(0,.6-q*3)*a;ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);ctx.globalAlpha=a;for(let i=0;i<18;i++){const x=(ab(sd(i))*W+Math.sin(t+i)*40),y=(ab(sd(i+20))*H+t*50)%H;ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(t*1.5+i)*.6);ctx.fillStyle='#fdfdf8';ctx.fillRect(-12,-16,24,32);ctx.strokeStyle='#0002';ctx.strokeRect(-12,-16,24,32);ctx.restore()}}
   ctx.restore()}
-function ultIcon(c,k){const C=CLS[k],g=c.createRadialGradient(48,48,4,48,48,46);g.addColorStop(0,'#fff6d8');g.addColorStop(.25,C.c1);g.addColorStop(1,'#0c0810');c.fillStyle=g;c.fillRect(0,0,96,96);
-  c.strokeStyle='#ffffff55';c.lineWidth=2;for(let i=0;i<14;i++){const a=i/14*TAU;c.beginPath();c.moveTo(48+Math.cos(a)*20,48+Math.sin(a)*20);c.lineTo(48+Math.cos(a)*60,48+Math.sin(a)*60);c.stroke()}
-  c.fillStyle='#000a';c.beginPath();c.arc(48,48,24,0,7);c.fill();c.fillStyle='#ffd27a';c.font=`900 ${C.u.length>3?20:26}px "Noto Serif TC",serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(C.u.slice(0,2),48,49);c.textBaseline='alphabetic'}
+function ultIcon(c,k){const C=CLS[k],g=c.createRadialGradient(48,48,4,48,48,46);g.addColorStop(0,C.c1);g.addColorStop(1,'#0c0810');c.fillStyle=g;c.fillRect(0,0,96,96);
+  c.strokeStyle='#ffffff40';c.lineWidth=2;for(let i=0;i<14;i++){const a=i/14*TAU;c.beginPath();c.moveTo(48+Math.cos(a)*30,48+Math.sin(a)*30);c.lineTo(48+Math.cos(a)*62,48+Math.sin(a)*62);c.stroke()}
+  c.fillStyle='#000a';c.beginPath();c.arc(48,48,30,0,7);c.fill();c.strokeStyle='#ffd27a';c.lineWidth=2;c.stroke();sym(c,k,48,48,1.35,.4)}
+
+
+/* ---------- drawn symbols for ults, abilities and fusions (unit box about ±20) ---------- */
+function sym(c,k,x,y,sc,t){t=t||0;c.save();c.translate(x,y);c.scale(sc,sc);c.lineJoin='round';c.lineCap='round';
+  const F=(col)=>{c.fillStyle=col},S=(col,w)=>{c.strokeStyle=col;c.lineWidth=w},B=()=>c.beginPath(),A=(x,y,r,a0=0,a1=7)=>c.arc(x,y,r,a0,a1),
+    star=(n,r1,r2,rot=0)=>{B();for(let i=0;i<n*2;i++){const r=i%2?r2:r1,a=rot+i*Math.PI/n;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath()},
+    heart=(s2)=>{B();c.moveTo(0,8*s2);c.bezierCurveTo(-18*s2,-4*s2,-9*s2,-17*s2,0,-8*s2);c.bezierCurveTo(9*s2,-17*s2,18*s2,-4*s2,0,8*s2);c.closePath()},
+    bolt=()=>{B();c.moveTo(4,-20);c.lineTo(-9,2);c.lineTo(-1,2);c.lineTo(-5,20);c.lineTo(10,-4);c.lineTo(2,-4);c.closePath()},
+    glo=(r,col)=>{const g=c.createRadialGradient(0,0,1,0,0,r);g.addColorStop(0,col);g.addColorStop(1,'#0000');c.fillStyle=g;B();A(0,0,r);c.fill()};
+  switch(k){
+  /* ultimates */
+  case 'keeper':glo(22,'#ffd27a99');F('#5a4630');c.fillRect(-9,-16,18,4);c.fillRect(-9,12,18,4);S('#c9a23a',2.5);c.strokeRect(-8,-12,16,24);F('#ffe9a8');B();c.ellipse(0,1,4,8+Math.sin(t*9),0,0,7);c.fill();S('#5a4630',2);B();c.moveTo(-6,-16);c.quadraticCurveTo(0,-24,6,-16);c.stroke();break;
+  case 'nun':S('#ffe9a8',3);B();c.ellipse(0,-15,10,3,0,0,7);c.stroke();F('#fffdf4');for(const d of [-1,1])for(let j=0;j<4;j++){B();c.ellipse(d*(8+j*4),-2+j*4,10-j,3.5,d*(.6+j*.2),0,7);c.fill()}F('#e8dcc0');B();A(0,2,5);c.fill();break;
+  case 'ash':for(const [w,col] of [[10,'#ff5a2a99'],[6,'#ffb347cc'],[2.5,'#fff6d8']]){c.fillStyle=col;B();c.moveTo(-2+w*.7,-2-w*.7);c.lineTo(20,-20);c.lineTo(-2-w*.7,-2+w*.7);c.fill()}glo(18,'#ffb34799');F('#7a3a2a');B();A(-6,6,11);c.fill();F('#ffb347');B();A(-9,3,5);c.fill();F('#3a1a10');B();A(-2,10,2.5);A(-11,10,2);c.fill();break;
+  case 'digger':F('#9a9aa8');B();c.moveTo(-10,18);c.lineTo(-10,-6);c.quadraticCurveTo(-10,-18,0,-18);c.quadraticCurveTo(10,-18,10,-6);c.lineTo(10,18);c.fill();F('#5a5a6a');c.fillRect(-1.5,-12,3,14);c.fillRect(-6,-7,12,3);S('#6b6a44',3);B();c.moveTo(12,18);c.lineTo(18,-4);c.stroke();F('#cfc6b3');B();c.moveTo(14,-4);c.lineTo(22,-6);c.lineTo(19,-14);c.fill();break;
+  case 'hunter':S('#e8ecf2',2);B();A(0,0,15);c.stroke();B();A(0,0,7);c.stroke();for(let i=0;i<4;i++){c.rotate(Math.PI/2);c.fillStyle='#e8ecf2';c.fillRect(-1.5,-22,3,10)}F('#c0c8d8');c.fillRect(-1.5,-6,3,12);c.fillRect(-4,-2.5,8,3);break;
+  case 'ninja':glo(20,'#ffffff22');c.rotate(t*3);F('#c8ccd8');star(4,19,5,0);c.fill();S('#3a3a4a',1.5);c.stroke();F('#2a2a3a');B();A(0,0,3);c.fill();break;
+  case 'samurai':S('#ffffff66',4);B();A(0,0,18,-2.6,-.2);c.stroke();c.rotate(-.75);F('#e8f0ff');c.fillRect(-2,-22,4,30);F('#c9a23a');c.fillRect(-6,8,12,3);F('#2a1420');c.fillRect(-2,11,4,10);F('#c0283c');c.fillRect(-2,13,4,2);c.fillRect(-2,17,4,2);break;
+  case 'thief':F('#b8a8c855');for(const [a,b,r] of [[-10,-8,8],[8,-10,7],[12,4,6]]){B();A(a,b,r);c.fill()}F('#1a1a22');B();A(0,4,12);c.fill();F('#3a3a4a');B();A(-4,0,3);c.fill();S('#8a7a5a',2);B();c.moveTo(6,-6);c.quadraticCurveTo(10,-14,14,-14);c.stroke();F('#ffd27a');c.translate(14,-14);star(5,4,1.6,t*6);c.fill();break;
+  case 'pirate':F('#3a2a1a');c.fillRect(-14,6,22,6);F('#2a2a2a');B();A(-12,12,4);A(4,12,4);c.fill();c.save();c.rotate(-.35);F('#4a4a50');c.fillRect(-8,-4,26,9);F('#2a2a2a');c.fillRect(16,-5,4,11);c.restore();F('#1a1a1a');B();A(18,-14,4);c.fill();F('#ffb347aa');B();A(20,-6,5);c.fill();break;
+  case 'geisha':for(let i=0;i<7;i++){const a=-Math.PI*.95+i*Math.PI*.9/6;c.fillStyle=i%2?'#e85a8a':'#ffb0c8';B();c.moveTo(0,10);c.lineTo(Math.cos(a-.12)*22,10+Math.sin(a-.12)*22);c.lineTo(Math.cos(a+.12)*22,10+Math.sin(a+.12)*22);c.fill()}F('#3a1a2a');B();A(0,10,3);c.fill();F('#ffc0d8');for(const [a,b] of [[-14,16],[15,14],[0,-18]]){B();c.ellipse(a,b,3.5,2,a*.1,0,7);c.fill()}break;
+  case 'b89':S('#ffffff88',2.5);for(let i=0;i<3;i++){B();c.moveTo(-22,-6+i*6);c.lineTo(-12,-6+i*6);c.stroke()}drawBall(c,4,0,12);break;
+  case 'xia':F('#f4e8d8cc');B();c.moveTo(-11,-12);c.lineTo(11,-12);c.lineTo(8,18);c.lineTo(-8,18);c.closePath();c.fill();F('#c89a6a');c.fillRect(-10,-4,20,20);F('#2a1810');for(const [a,b] of [[-5,13],[0,15],[5,12],[-3,8],[4,7]]){B();A(a,b,2.4);c.fill()}F('#ff8ab0');c.fillRect(-12,-15,24,4);S('#ff5a8a',2.5);B();c.moveTo(3,-15);c.lineTo(8,-24);c.stroke();break;
+  case 'nerd':F('#f4f0e4');B();c.moveTo(0,-8);c.lineTo(-18,-12);c.lineTo(-18,12);c.lineTo(0,16);c.lineTo(18,12);c.lineTo(18,-12);c.closePath();c.fill();S('#3a6ad8',2);B();c.moveTo(0,-8);c.lineTo(0,16);c.stroke();S('#9aa4b2',1);for(let i=0;i<4;i++){B();c.moveTo(-15,-6+i*4);c.lineTo(-3,-4+i*4);c.moveTo(3,-4+i*4);c.lineTo(15,-6+i*4);c.stroke()}S('#222',2);B();A(-6,-18,4);A(6,-18,4);c.stroke();break;
+  case 'ace':S('#e0263f',3);B();A(0,0,18);c.stroke();S('#e0263f',1.2);B();A(0,0,14);c.stroke();F('#e0263f');c.font='900 15px "Noto Serif TC",serif';c.textAlign='center';c.textBaseline='middle';c.fillText('100',0,1);c.textBaseline='alphabetic';S('#e0263f',2);B();c.moveTo(-10,10);c.lineTo(10,10);c.stroke();break;
+  case 'norm':for(const [a,col,sz] of [[-12,'#3a6ad8',.85],[12,'#2a9a5a',.85],[0,'#e0263f',1]]){c.save();c.translate(a,sz<1?2:0);c.scale(sz,sz);F(col);B();c.moveTo(-9,18);c.lineTo(-7,2);c.lineTo(7,2);c.lineTo(9,18);c.fill();F(SKIN);B();A(0,-6,7);c.fill();F('#2a2a2a');B();A(0,-9,7,Math.PI,0);c.fill();c.restore()}break;
+  case 'tangp':F('#7a6a5a');c.fillRect(-20,6,40,6);c.fillRect(-20,0,4,14);F('#e8e8f0');c.fillRect(-16,2,32,5);F(SKIN);B();A(-11,-1,4.5);c.fill();F('#5a8a5a');c.fillRect(-6,-2,18,5);F('#cfd8e8');c.font='900 9px sans-serif';c.textAlign='center';c.fillText('Z',8,-8);c.font='900 12px sans-serif';c.fillText('Z',14,-15);break;
+  case 'rider':F('#f0c020');c.fillRect(-4,-16,16,14);S('#2a2a2a',1.5);c.strokeRect(-4,-16,16,14);S('#2a2a2a',3);B();A(-11,12,6);A(11,12,6);c.stroke();S('#555',3);B();c.moveTo(-11,12);c.lineTo(0,4);c.lineTo(11,12);c.moveTo(0,4);c.lineTo(-4,-4);c.stroke();F('#ffe066');c.save();c.translate(-16,-12);c.scale(.45,.45);bolt();c.fill();c.restore();break;
+  case 'leek':S('#ffffff22',1);for(let i=-1;i<=1;i++){B();c.moveTo(-20,i*10);c.lineTo(20,i*10);c.stroke()}for(const [x,o,cl,col] of [[-14,4,10,'#e0263f'],[-6,-2,6,'#2ad85a'],[2,-8,0,'#2ad85a'],[10,-14,-8,'#2ad85a']]){F(col);c.fillRect(x-2.5,Math.min(o,cl),5,Math.abs(cl-o)+3);c.fillRect(x-.5,Math.min(o,cl)-4,1,Math.abs(cl-o)+11)}S('#2ad85a',2.5);B();c.moveTo(-18,14);c.lineTo(16,-18);c.stroke();F('#2ad85a');B();c.moveTo(18,-20);c.lineTo(9,-17);c.lineTo(15,-11);c.fill();break;
+  case 'coder':F('#2a2a32');c.fillRect(-18,-14,36,22);F('#0a1a0a');c.fillRect(-15,-11,30,16);F('#3a3a42');B();c.moveTo(-22,12);c.lineTo(22,12);c.lineTo(18,8);c.lineTo(-18,8);c.fill();F('#3cdc64');c.font='900 10px monospace';c.textAlign='center';c.fillText('</>',0,0);break;
+  case 'a4':F(SKIN);c.fillRect(-4,8,8,14);F('#fdfdf8');c.save();c.rotate(-.08);c.fillRect(-13,-20,26,32);S('#00000022',1);c.strokeRect(-13,-20,26,32);c.restore();glo(26,'#ffffff33');break;
+  /* abilities */
+  case 'might':F('#e8c9a8');c.fillRect(-9,-4,18,16);for(let i=0;i<4;i++){B();A(-6.5+i*4.4,-5,2.6);c.fill()}F('#c98a6a');c.fillRect(-11,2,6,8);F('#ff5a4a');B();c.moveTo(0,-22);c.lineTo(7,-13);c.lineTo(-7,-13);c.fill();break;
+  case 'haste':S('#5fd4c4',4);for(let i=0;i<3;i++){B();c.moveTo(-14+i*9,-12);c.lineTo(-4+i*9,0);c.lineTo(-14+i*9,12);c.stroke()}break;
+  case 'focus':S('#bfe6ff',2.5);B();A(0,0,16);c.stroke();S('#bfe6ff',3);B();c.moveTo(0,0);c.lineTo(0,-11);c.moveTo(0,0);c.lineTo(8,4);c.stroke();S('#5fd4c4',3);B();A(0,0,20,-1.2,1.4);c.stroke();F('#5fd4c4');B();c.moveTo(4,20);c.lineTo(10,13);c.lineTo(2,13);c.fill();break;
+  case 'magnet':S('#e0263f',8);B();A(0,-2,12,Math.PI,0);c.stroke();c.lineCap='butt';B();c.moveTo(-12,-2);c.lineTo(-12,10);c.moveTo(12,-2);c.lineTo(12,10);c.stroke();S('#e8ecf2',8);B();c.moveTo(-12,10);c.lineTo(-12,16);c.moveTo(12,10);c.lineTo(12,16);c.stroke();F('#5fd4c4');for(const [a,b] of [[-4,16],[4,20],[0,12]]){c.save();c.translate(a,b);star(4,3,1);c.fill();c.restore()}break;
+  case 'vigor':F('#e0263f');heart(1.2);c.fill();S('#ff8a9a',2);B();c.moveTo(-7,-6);c.quadraticCurveTo(-9,-1,-6,2);c.stroke();break;
+  case 'regen':F('#2a9a5a');heart(1.1);c.fill();F('#e8fff0');c.fillRect(-2,-10,4,14);c.fillRect(-7,-5,14,4);break;
+  case 'armor':F('#8a94a2');B();c.moveTo(0,-18);c.lineTo(15,-12);c.lineTo(13,6);c.quadraticCurveTo(8,16,0,20);c.quadraticCurveTo(-8,16,-13,6);c.lineTo(-15,-12);c.closePath();c.fill();F('#c9a23a');B();c.moveTo(0,-12);c.lineTo(9,-8);c.lineTo(8,4);c.quadraticCurveTo(5,11,0,14);c.quadraticCurveTo(-5,11,-8,4);c.lineTo(-9,-8);c.closePath();c.fill();break;
+  case 'luck':F('#2ad85a');for(let i=0;i<4;i++){c.save();c.rotate(i*Math.PI/2+.78);c.translate(0,-8);heart(.55);c.fill();c.restore()}S('#1a8a3a',2.5);B();c.moveTo(0,2);c.quadraticCurveTo(4,12,10,18);c.stroke();break;
+  case 'area':for(let i=0;i<3;i++){S(`rgba(255,210,122,${1-i*.3})`,2.5);B();A(0,0,6+i*6.5);c.stroke()}F('#ffd27a');for(let i=0;i<4;i++){c.save();c.rotate(i*Math.PI/2);B();c.moveTo(0,-26);c.lineTo(-4,-20);c.lineTo(4,-20);c.fill();c.restore()}break;
+  case 'crit':glo(20,'#ffe06655');F('#ffe066');bolt();c.fill();S('#c9a23a',1.5);c.stroke();break;
+  case 'dur':F('#c9a23a');c.fillRect(-11,-18,22,3);c.fillRect(-11,15,22,3);S('#e8ecf2',2);B();c.moveTo(-9,-15);c.lineTo(9,-15);c.lineTo(0,0);c.lineTo(9,15);c.lineTo(-9,15);c.lineTo(0,0);c.closePath();c.stroke();F('#ffd27a');B();c.moveTo(-5,-10);c.lineTo(5,-10);c.lineTo(0,-2);c.fill();B();c.moveTo(-7,14);c.lineTo(7,14);c.lineTo(0,7);c.fill();break;
+  case 'leech':F('#a0101e');B();c.moveTo(0,-20);c.quadraticCurveTo(14,0,10,8);c.quadraticCurveTo(0,20,-10,8);c.quadraticCurveTo(-14,0,0,-20);c.fill();F('#ff6a7a');B();c.ellipse(-4,4,2.5,5,-.3,0,7);c.fill();break;
+  case 'tome':F('#6a2a3a');c.fillRect(-14,-18,28,36);F('#f4efe0');c.fillRect(10,-16,4,32);F('#c9a23a');c.fillRect(-2,-10,4,16);c.fillRect(-7,-5,14,4);S('#c9a23a',1.5);c.strokeRect(-12,-16,22,32);break;
+  case 'spirit':glo(22,'#9a7aff66');S('#c0a8ff',2.5);B();for(let i=0;i<40;i++){const a=i*.35+t*2,r=i*.45;c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.stroke();F('#ffffff');B();A(0,0,3);c.fill();break;
+  /* fusions (prefixed f_) */
+  case 'f_bolt':glo(24,'#ffd27a66');F('#fff6d8');for(const d of [-1,1]){for(let j=0;j<3;j++){B();c.ellipse(d*(9+j*5),-4+j*4,8-j,3,d*(.5+j*.25),0,7);c.fill()}}F('#ffd27a');B();c.moveTo(0,-22);c.lineTo(5,8);c.lineTo(0,14);c.lineTo(-5,8);c.closePath();c.fill();break;
+  case 'f_orb':glo(26,'#ff8a3a88');F('#ff8a3a');star(12,22,14,t);c.fill();F('#ffd27a');B();A(0,0,11);c.fill();F('#fff6d8');B();A(-3,-3,4);c.fill();break;
+  case 'f_zap':F('#5a5a7a');for(const [a,b,r] of [[-8,-10,9],[4,-12,10],[12,-6,7],[-14,-4,6]]){B();A(a,b,r);c.fill()}F('#ffe066');c.save();c.translate(0,8);c.scale(.7,.7);bolt();c.fill();c.restore();c.save();c.translate(-12,10);c.scale(.4,.4);bolt();c.fill();c.restore();break;
+  case 'f_water':F('#6fb8ff');B();c.moveTo(0,-20);c.quadraticCurveTo(14,0,10,8);c.quadraticCurveTo(0,20,-10,8);c.quadraticCurveTo(-14,0,0,-20);c.fill();F('#e8fff0');c.fillRect(-2,-4,4,14);c.fillRect(-7,1,14,4);F('#bfe6ff');B();A(14,-12,3);A(-15,-8,2);c.fill();break;
+  case 'f_aura':glo(24,'#ffe9a866');S('#ffe9a8',2.5);B();A(0,6,18,Math.PI,0);c.stroke();for(let i=0;i<7;i++){const a=Math.PI+i*Math.PI/6;B();c.moveTo(Math.cos(a)*20,6+Math.sin(a)*20);c.lineTo(Math.cos(a)*26,6+Math.sin(a)*26);c.stroke()}F('#c9a23a');c.fillRect(-2,-8,4,18);c.fillRect(-7,-3,14,4);break;
+  case 'f_nova':glo(26,'#ff5a2a88');F('#ff5a2a');star(8,24,10,t*.5);c.fill();F('#ffd27a');star(8,15,7,t*.5+.4);c.fill();F('#fff6d8');B();A(0,0,6);c.fill();break;
+  case 'f_shovel':S('#5a4a6a',3);B();c.moveTo(-14,20);c.lineTo(8,-16);c.stroke();F('#cfd8e8');B();c.moveTo(6,-18);c.quadraticCurveTo(-14,-24,-22,-6);c.quadraticCurveTo(-10,-14,8,-12);c.closePath();c.fill();F('#7a3aff66');B();A(-8,-10,6);c.fill();break;
+  case 'f_cross':c.rotate(t*2);F('#e8ecf2');for(let i=0;i<3;i++){c.save();c.rotate(i*TAU/3);c.translate(0,-12);c.fillRect(-1.5,-7,3,14);c.fillRect(-5,-3,10,3);c.restore()}S('#bfe6ff88',2);B();A(0,0,18);c.stroke();break;
+  default:F('#ffd27a');star(5,14,6,-Math.PI/2);c.fill()}
+  c.restore()}
+function symIcon(c,k,col){const g=c.createRadialGradient(48,48,4,48,48,46);g.addColorStop(0,'#3a2a44');g.addColorStop(1,'#0c0810');c.fillStyle=g;c.fillRect(0,0,96,96);
+  c.strokeStyle=col||'#ffd27a66';c.lineWidth=2;c.beginPath();c.arc(48,48,40,0,7);c.stroke();sym(c,k,48,48,1.75,.4)}
 
 /* ---------- level up ---------- */
 let opts=[];
@@ -1146,7 +1208,7 @@ function choose(i){const o=opts[i];if(!o||mode!=='level')return;
   G.pend--;kit();mode='play';show(null);if(G.pend>0)openLevel()}
 function kit(){const dots=l=>'●'.repeat(l)+'○'.repeat(5-l);
   $('kit').innerHTML=Object.keys(G.w).map(k=>G.evo[k]?`<span class="chip evo">★ ${WEP[k].ex?WEP[k].aw:FUSE[k].n}</span>`:`<span class="chip${WEP[k].ex?' ex':''}">${WEP[k].n} <em>${G.w[k]>5?'Lv '+G.w[k]:dots(G.w[k])}</em></span>`).join('')+Object.keys(G.p).map(k=>`<span class="chip p">${PAS[k].n} ${G.p[k]}</span>`).join('')+(G.brk?`<span class="chip p">突破 ${G.brk}</span>`:'')+Object.keys(G.curse||{}).map(k=>`<span class="chip cu">${CURSE[k].n}${ROMAN[G.curse[k]]||''}</span>`).join('');
-  $('ultN').textContent=CLS[P.cls].u.length<=3?CLS[P.cls].u:'奧義'}
+  $('ultN').textContent=CLS[P.cls].u.length<=3?CLS[P.cls].u:'奧義';if(kit.ic!==P.cls){kit.ic=P.cls;try{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.globalAlpha=.42;sym(x,P.cls,48,48,1.9,.4);$('ultB').querySelector('span').style.background=`url(${c.toDataURL()}) center/80% no-repeat,#120d16`}catch(e){}}}
 
 /* ---------- screens ---------- */
 let codexBack='title';
@@ -1157,7 +1219,7 @@ function openCodex(from){codexBack=from;const li=(b,s,sm,ic)=>`<li${ic?' class="
   <h3>職業奧義</h3><p class="lore">擊殺怪物會累積奧義，精英怪和王給得特別多。集滿後按空白鍵或右下角按鈕施放。放完之後 15 秒內不會再累積。每個角色的奧義都有自己的畫面特效。</p><ul class="cx">${Object.keys(CLS).map(k=>li(CLS[k].u,CLS[k].n+(CLS[k].jp?'・日之國限定':CLS[k].tw?'・台灣學校限定':CLS[k].cn?'・阿共國限定':''),CLS[k].ud+(CLS[k].fav?`（愛用：${IT[CLS[k].fav[0]].n}、${(SNACK[CLS[k].fav[1]]||CNS[CLS[k].fav[1]])[0]}）`:''),'u:'+k)).join('')}</ul>
   <h3>專屬武器覺醒</h3><p class="lore">專屬武器只能從秘寶卷軸取得（日之國、台灣學校、阿共國的角色一開始就帶著一把）。升到 10 級自動覺醒，不需要搭配能力。</p><ul class="cx">${Object.keys(WEP).filter(k=>WEP[k].ex).map(k=>li(WEP[k].aw,WEP[k].n+' 10 級',WEP[k].ad,(o=>o?'c:'+o:'g:'+WEP[k].aw[0])(Object.keys(CLS).find(c=>CLS[c].w===k)))).join('')}</ul>
   <h3>抽卡限定武器</h3><p class="lore">在抽卡抽到之後才會解鎖。每張地圖有自己的三把，只能在那張地圖用，一把用一場。</p><ul class="cx">${(()=>{const sn=gSeen();return Object.keys(GW).map(k=>{const w=GW[k];return sn[k]?li(w.n,GR[w.r][0]+'・'+MAPS[w.m].n+'限定',w.d,'w:'+k):li('？？？',GR[w.r][0]+'・'+MAPS[w.m].n+'限定','還沒抽到。','g:？')}).join('')})()}</ul>
-  <h3>技能融合</h3><p class="lore">一般技能升到 10 級、同時帶著對應的能力，下次升級或打開遺物箱時就能融合。</p><ul class="cx">${Object.keys(FUSE).map(k=>li(FUSE[k].n,`${WEP[k].n} 10 級 ＋ ${PAS[FUSE[k].p].n}`,FUSE[k].d,'g:'+FUSE[k].n[0])).join('')}</ul>
+  <h3>技能融合</h3><p class="lore">一般技能升到 10 級、同時帶著對應的能力，下次升級或打開遺物箱時就能融合。</p><ul class="cx">${Object.keys(FUSE).map(k=>li(FUSE[k].n,`${WEP[k].n} 10 級 ＋ ${PAS[FUSE[k].p].n}`,FUSE[k].d,'s:f_'+k)).join('')}</ul>
   <h3>掉落道具</h3><ul class="cx">${Object.keys(IT).map(k=>li(IT[k].n,IT[k].tw?'台灣學校限定':IT[k].cn?'阿共國限定':'',IT[k].d,'i:'+k)).join('')}</ul>
   <h3>回復小吃</h3><p class="lore">在台灣學校，回復道具會變成小吃；在阿共國則是饅頭和泡麵。</p><ul class="cx">${SNK.map(k=>li(SNACK[k][0],'',SNACK[k][2],'s:'+k)).join('')}${Object.keys(CNS).map(k=>li(CNS[k][0],'阿共國回復道具',CNS[k][2],'s:'+k)).join('')}</ul>
   <h3>怪物</h3><p class="lore">每張地圖的小怪、精英怪和王。</p>${Object.keys(MAPS).map(m=>`<h3>${MAPS[m].n}</h3><ul class="cx">${mobList(m).map(k=>li(ET[k].name||MOBN[k][0],ET[k].boss?(ET[k].boss===2?'15:00 最後大王':'7:30 王'):ET[k].el||(m==='crypt'&&MAPS.crypt.elites.includes(k))?'精英怪':k===MAPS[m].swarm?'小怪・會成群出現':'小怪',ET[k].d||(MOBN[k]||['',''])[1],'e:'+k+':'+m)).join('')}</ul>`).join('')}
@@ -1167,7 +1229,7 @@ function openCodex(from){codexBack=from;const li=(b,s,sm,ic)=>`<li${ic?' class="
   ${li('颱風','台灣學校事件','每隔一段時間颱風來襲 15 秒，風會把你和怪物一起吹著走。沒有停課。','g:颱')}
   ${li('地上的遺物箱','','散落在各處，畫面邊緣的金色箭頭會指出附近的寶箱。黃金遺物箱一次給 3 次升級。','i:chest')}</ul>
   <h3>阿共國</h3><p class="lore">表面金碧輝煌，資源貧瘠：經驗打七折、一般道具很少掉。寶箱會像外資一樣逃跑，打開還可能是爛尾寶箱，或「倒退三十年」被沒收技能等級。</p><ul class="cx">${['pengci','dama','boli','xiong','xjz','zhubo'].map(k=>li(ET[k].name,k==='xjz'?'跟著熊孩子出現':'精英怪',ET[k].d,'e:'+k+':cn')).join('')}${li('獻忠','7:30 王',ET.zxz.d+'每次衝撞完都會發「警情通報」，衝過的地方被打上馬賽克，名字還會變成 404。','e:zxz:cn')}${li('習包子','15:00 最後大王','總加速師：每出一輪招，整場遊戲就加速一點，打倒他才會恢復。清零封控會把你封在原地，再派大白進來。看到黃色小熊會失控衝過去，撞到後暈眩、受到的傷害 +50%。血量太低時會「修憲連任」回血一次。','e:xi:cn')}${store.get('cdSeen',false)?li('成都超人','隱藏・30:00','從成都飛來、一身白色緊身衣配米色披風的超人。拍灰、嗆人、放一陣狂風，然後一拳結束你的這一局，什麼都擋不住。通關阿共國之後，他會跟著你跑遍每一張地圖。','cd')+li('紫色勳章','隱藏道具','成都超人那陣狂風掉下來的東西。毫無用處，但很有紀念價值。','md'):li('？？？','隱藏・30:00',store.get('cdUnlock',false)?'某個從成都起飛的東西開始跟著你了。在任何地圖撐到 30 分鐘就會見到。':'在阿共國撐到 30 分鐘就會知道。','g:？')}${li('趙家人','阿共國限定 NPC','體制內的二代，一開始就跟著你。會丟「紅頭文件」打怪；每隔一陣子打一通電話，把附近的小怪都「請去喝茶」，但要抽成 15% 經驗；你快死的時候還會幫你走後門回血（75 秒一次）。精英怪和王他不敢碰。','zj')}${li('擋車的人','阿共國道具','紀念 1989 年 6 月在長安街上獨自擋在坦克車隊前的無名男子。','i:tankman')}</ul>
-  <h3>能力一覽</h3><ul class="cx">${Object.keys(PAS).map(k=>li(PAS[k].n,'',PAS[k].d+'（最高 5 級）','g:'+PAS[k].n[0])).join('')}</ul>`;
+  <h3>能力一覽</h3><ul class="cx">${Object.keys(PAS).map(k=>li(PAS[k].n,'',PAS[k].d+'（最高 5 級）','s:'+k)).join('')}</ul>`;
   $('codexNav').innerHTML=[...$('codexBody').querySelectorAll('h3')].map((h,n)=>`<button data-h="${n}">${h.textContent}</button>`).join('');show('codex');icoPaint();$('codexClose').focus()}
 
 
@@ -1268,6 +1330,7 @@ function icoPaint(root){const cs=[...(root||$('codexBody')).querySelectorAll('ca
       if(kind==='g'){icoGlyph(c,key);continue}
       if(kind==='w'){const w=GW[key],rc=GR[w.r][1],g=c.createRadialGradient(48,42,6,48,48,42);g.addColorStop(0,w.c+'aa');g.addColorStop(1,'#1a1420');c.fillStyle=g;c.beginPath();c.arc(48,48,36,0,7);c.fill();c.strokeStyle=rc;c.lineWidth=w.r===3?5:3;c.stroke();gwArt(c,key,48,46,['nail','hama','muramasa','whiteout'].includes(key)?-Math.PI/4:0,1,key==='ruler'?1.3:2.3);c.fillStyle=rc;c.font='900 13px "Noto Sans TC",sans-serif';c.fillText(GR[w.r][0],48,92);continue}
       if(kind==='u'){ultIcon(c,key);continue}
+      if(kind==='s'){symIcon(c,key,key.startsWith('f_')?'#ffd27a':'#5fd4c4');continue}
       if(kind==='c'){c.translate(48,58);c.scale(2.3,2.3);drawPlayer(c,0,0,0,key,1,false,false);continue}
       if(kind==='m'){c.fillStyle=PAT[key];c.fillRect(0,0,96,96);c.save();c.scale(.8,.8);
         if(key==='crypt'){drawDeco(c,key,.05,30,60);drawDeco(c,key,.25,90,90);drawPlayer(c,60,70,0,'keeper',-1,false,false)}
@@ -1767,8 +1830,9 @@ function render(){
   if(G.cut){const q=G.cut.t/.9,C=CLS[G.cut.k],ease=q<.2?q/.2:q>.8?(1-q)/.2:1,bh=Math.min(170,H*.28),by=H*.5-bh/2;
     ctx.save();ctx.globalAlpha=ease;ctx.fillStyle='#000a';ctx.fillRect(0,0,W,H);ctx.strokeStyle=C.c1;ctx.lineWidth=3;for(let i=0;i<40;i++){const an=i/40*TAU+q*.8,r0=Math.min(W,H)*(.22+(i%4)*.05),r1=Math.max(W,H);ctx.globalAlpha=ease*(.25+(i%3)*.15);ctx.beginPath();ctx.moveTo(W/2+Math.cos(an)*r0,H/2+Math.sin(an)*r0);ctx.lineTo(W/2+Math.cos(an)*r1,H/2+Math.sin(an)*r1);ctx.stroke()}ctx.globalAlpha=ease;ctx.beginPath();ctx.moveTo(0,by+20);ctx.lineTo(W,by-20);ctx.lineTo(W,by+bh-20);ctx.lineTo(0,by+bh+20);ctx.closePath();ctx.fillStyle=C.c2;ctx.fill();ctx.clip();
     ctx.fillStyle=C.c1+'55';for(let i=-2;i<12;i++){const x=((i*90+q*900)%(W+200))-100;ctx.fillRect(x,by-40,24,bh+80)}
+    ctx.save();ctx.globalAlpha=ease*.35;sym(ctx,G.cut.k,W*.62,H*.5,bh/38,G.cut.t*2);ctx.restore();
     const px=-80+Math.min(1,q*3)*(W*.28+80);ctx.save();ctx.translate(px,H*.5+bh*.18);ctx.scale(bh/42,bh/42);drawPlayer(ctx,0,0,G.cut.t*4,G.cut.k,1,false,false);ctx.restore();ctx.restore();
-    ctx.save();ctx.globalAlpha=ease;ctx.textAlign='right';const tz=q<.15?1.6-q/.15*.6:1;ctx.font=`900 ${Math.round(Math.min(56,W/9)*tz)}px "Noto Serif TC",serif`;ctx.lineWidth=6;ctx.strokeStyle=C.c1;ctx.strokeText(C.u,W*.92,H*.5+13);ctx.fillStyle='#000';ctx.fillText(C.u,W*.92+3,H*.5+16);ctx.fillStyle='#fff6d8';ctx.fillText(C.u,W*.92,H*.5+13);ctx.font='700 15px "Noto Sans TC",sans-serif';ctx.fillStyle='#ffd27a';ctx.fillText(C.n+'・奧義',W*.92,H*.5-bh*.3);ctx.restore();if(q<.1){ctx.fillStyle=`rgba(255,255,255,${(.1-q)*7})`;ctx.fillRect(0,0,W,H)}}
+    ctx.save();ctx.globalAlpha=ease;ctx.textAlign='right';const tz=q<.15?1.6-q/.15*.6:1;ctx.font=`900 ${Math.round(Math.min(56,W/9)*tz)}px "Noto Serif TC",serif`;ctx.lineWidth=6;ctx.strokeStyle=C.c1;ctx.strokeText(C.u,W*.92,H*.5+13);ctx.fillStyle='#000';ctx.fillText(C.u,W*.92+3,H*.5+16);ctx.fillStyle='#fff6d8';ctx.fillText(C.u,W*.92,H*.5+13);ctx.font='700 15px "Noto Sans TC",sans-serif';ctx.fillStyle='#ffd27a';ctx.fillText(C.n+'・奧義',W*.92,H*.5-bh*.3);{const ex=W*.5,ey=by-34,sz=1.6*(q<.15?2-q/.15:1);glow(ctx,ex,ey,58,C.c1+'aa');ctx.globalAlpha=ease;ctx.fillStyle='#000c';ctx.beginPath();ctx.arc(ex,ey,30,0,7);ctx.fill();ctx.strokeStyle='#ffd27a';ctx.lineWidth=2.5;ctx.stroke();sym(ctx,G.cut.k,ex,ey,sz,G.cut.t*3)}ctx.restore();if(q<.1){ctx.fillStyle=`rgba(255,255,255,${(.1-q)*7})`;ctx.fillRect(0,0,W,H)}}
   if(joy.on&&mode==='play'){ctx.strokeStyle='#ece4d355';ctx.lineWidth=2;ctx.beginPath();ctx.arc(joy.ox,joy.oy,44,0,7);ctx.stroke();const dx=joy.x-joy.ox,dy=joy.y-joy.oy,d=Math.hypot(dx,dy),k=d>40?40/d:1;ctx.fillStyle='#ece4d344';ctx.beginPath();ctx.arc(joy.ox+dx*k,joy.oy+dy*k,20,0,7);ctx.fill()}
 }
 let hudLast='',bufLast='';
