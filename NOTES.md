@@ -93,7 +93,7 @@
     - vortex：把怪物吸進去，結束時爆開
     - pair：兩個東西繞著你轉，距離忽遠忽近
   - `MSK` 在載入時自動產生 `WEP` 和 `FUSE` 條目（帶 `m:地圖`）。融合要搭配的能力由模板決定（`TPLP`），融合效果在 `TPLF`。
-  - 畫法在 `drawMWave`、`drawMFx`、`drawMPb`、`drawMPlayer`、`drawFrozen`。
+  - 畫法在 `drawMWave`、`drawMFx`、`drawMPb`、`drawMPlayer`、`drawPairObj`、`drawBellShape`、`drawFrozen`。圖鑑圖示是 `ms:技能key`（融合加 `:f`，金框），由 `mskIcon()` 用遊戲內的畫法繪製。
   - 修仙界的能力改名為心法（`PXN`、`pasNames(map)`，開局時套用），效果不變。圖鑑一律顯示原名（`PAS[k].n0`）。
 - **修仙界**（`MAPS.xian`）：轉生到修仙世界，玩法照舊是地牢生存。只借用修仙小說常見的設定（境界、宗門、殺人奪寶、渡劫），不使用任何作品的專有名詞或招牌法寶。
   - **境界**（`REALM`、`realmOf(lv)`、`lvName(lv,map)`、`realmUp()`）：只在修仙界，等級改顯示成境界。Lv1～9 是練氣一～九層。接著是築基、結丹、結嬰、化神、煉虛、合體、大乘、渡劫、真仙、金仙、大羅，每個境界分初期、中期、後期，各占一級。Lv43 起是道祖。一般一局大約玩到 Lv30～45。突破大境界時跳警報、震開身邊的怪物，並回復 20% 生命。HUD、升級畫面標題、結算和最佳紀錄都用 `lvName`。

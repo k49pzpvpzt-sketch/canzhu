@@ -1470,8 +1470,8 @@ function openCodex(from){codexBack=from;const li=(b,s,sm,ic)=>`<li${ic?' class="
   <h3>職業奧義</h3><p class="lore">擊殺怪物會累積奧義，精英怪和王給得特別多。集滿後按空白鍵或右下角按鈕施放。放完之後 15 秒內不會再累積。每個角色的奧義都有自己的畫面特效。</p><ul class="cx">${Object.keys(CLS).map(k=>li(CLS[k].u,CLS[k].n+(CLS[k].jp?'・日之國限定':CLS[k].tw?'・台灣學校限定':CLS[k].cn?'・阿共國限定':CLS[k].xn?'・修仙界限定':''),CLS[k].ud+(CLS[k].fav?`（愛用：${IT[CLS[k].fav[0]].n}、${(SNACK[CLS[k].fav[1]]||CNS[CLS[k].fav[1]])[0]}）`:''),'u:'+k)).join('')}</ul>
   <h3>專屬武器覺醒</h3><p class="lore">專屬武器只能從秘寶卷軸取得（日之國、台灣學校、阿共國的角色一開始就帶著一把）。升到 10 級自動覺醒，不需要搭配能力。</p><ul class="cx">${Object.keys(WEP).filter(k=>WEP[k].ex).map(k=>li(WEP[k].aw,WEP[k].n+' 10 級',WEP[k].ad,(o=>o?'c:'+o:'g:'+WEP[k].aw[0])(Object.keys(CLS).find(c=>CLS[c].w===k)))).join('')}</ul>
   <h3>抽卡限定武器</h3><p class="lore">在抽卡抽到之後永久擁有。每張地圖有自己的五把，只能在那張地圖用；常駐卡池的三把哪裡都能帶。重複抽到會升星，最高 ★5 覺醒。</p><ul class="cx">${(()=>{const sn=gSeen(),st=gwStars();return Object.keys(GW).map(k=>{const w=GW[k],v=st[k]||0,lab=GR[w.r][0]+'・'+gMapN(w.m)+(w.m==='all'?'':'限定');return v||sn[k]?li(w.n,lab+(v?'・★'+v:''),w.d,'w:'+k):li('？？？',lab,'還沒抽到。','g:？')}).join('')})()}</ul>
-  <h3>地圖技能</h3><p class="lore">每張地圖有自己的 8 個技能，升級時只會抽到那張地圖的；地窖用原本的一般技能。同一種玩法在不同地圖會換名字和外觀，例如劍氣斬、鎌鼬、掃地時間、和諧光波都是越飛越大的穿透波。</p>${['sun','tw','cn','xian'].map(m=>`<h3>${MAPS[m].n}</h3><ul class="cx">${Object.keys(MSK).filter(k=>MSK[k].m===m).map(k=>li(MSK[k].n,MAPS[m].n+'限定',MSK[k].d+'（融合：'+MSK[k].fn+'）','g:'+MSK[k].n[0])).join('')}</ul>`).join('')}
-  <h3>技能融合</h3><p class="lore">技能升到 10 級、同時帶著對應的能力，下次升級或打開遺物箱時就能融合。修仙界的能力叫做心法，名字不同，效果一樣。</p><ul class="cx">${Object.keys(FUSE).map(k=>li(FUSE[k].n,`${WEP[k].n} 10 級 ＋ ${FUSE[k].m==='xian'?PXN[FUSE[k].p]:(PAS[FUSE[k].p].n0||PAS[FUSE[k].p].n)}`+(FUSE[k].m?'・'+MAPS[FUSE[k].m].n:'・地窖'),FUSE[k].d,MSK[k]?'g:'+FUSE[k].n[0]:'s:f_'+k)).join('')}</ul>
+  <h3>地圖技能</h3><p class="lore">每張地圖有自己的 8 個技能，升級時只會抽到那張地圖的；地窖用原本的一般技能。同一種玩法在不同地圖會換名字和外觀，例如劍氣斬、鎌鼬、掃地時間、和諧光波都是越飛越大的穿透波。</p>${['sun','tw','cn','xian'].map(m=>`<h3>${MAPS[m].n}</h3><ul class="cx">${Object.keys(MSK).filter(k=>MSK[k].m===m).map(k=>li(MSK[k].n,MAPS[m].n+'限定',MSK[k].d+'（融合：'+MSK[k].fn+'）','ms:'+k)).join('')}</ul>`).join('')}
+  <h3>技能融合</h3><p class="lore">技能升到 10 級、同時帶著對應的能力，下次升級或打開遺物箱時就能融合。修仙界的能力叫做心法，名字不同，效果一樣。</p><ul class="cx">${Object.keys(FUSE).map(k=>li(FUSE[k].n,`${WEP[k].n} 10 級 ＋ ${FUSE[k].m==='xian'?PXN[FUSE[k].p]:(PAS[FUSE[k].p].n0||PAS[FUSE[k].p].n)}`+(FUSE[k].m?'・'+MAPS[FUSE[k].m].n:'・地窖'),FUSE[k].d,MSK[k]?'ms:'+k+':f':'s:f_'+k)).join('')}</ul>
   <h3>掉落道具</h3><ul class="cx">${Object.keys(IT).map(k=>li(IT[k].n,IT[k].tw?'台灣學校限定':IT[k].cn?'阿共國限定':'',IT[k].d,'i:'+k)).join('')}</ul>
   <h3>回復小吃</h3><p class="lore">在台灣學校，回復道具會變成小吃；在阿共國則是饅頭和泡麵。</p><ul class="cx">${SNK.map(k=>li(SNACK[k][0],'',SNACK[k][2],'s:'+k)).join('')}${Object.keys(CNS).map(k=>li(CNS[k][0],'阿共國回復道具',CNS[k][2],'s:'+k)).join('')}${Object.keys(XNS).map(k=>li(XNS[k][0],'修仙界回復道具',XNS[k][2],'s:'+k)).join('')}</ul>
   <h3>怪物</h3><p class="lore">每張地圖的小怪、精英怪和王。</p>${Object.keys(MAPS).map(m=>`<h3>${MAPS[m].n}</h3><ul class="cx">${mobList(m).map(k=>li(ET[k].name||MOBN[k][0],ET[k].boss?(ET[k].boss===2?'15:00 最後大王':'7:30 王'):ET[k].el||(m==='crypt'&&MAPS.crypt.elites.includes(k))?'精英怪':k===MAPS[m].swarm?'小怪・會成群出現':'小怪',ET[k].d||(MOBN[k]||['',''])[1],'e:'+k+':'+m)).join('')}</ul>`).join('')}
@@ -1631,6 +1631,7 @@ function icoPaint(root){const cs=[...(root||$('codexBody')).querySelectorAll('ca
       if(kind==='g'){icoGlyph(c,key);continue}
       if(kind==='w'){const w=GW[key],rc=GR[w.r][1],g=c.createRadialGradient(48,42,6,48,48,42);g.addColorStop(0,w.c+'aa');g.addColorStop(1,'#1a1420');c.fillStyle=g;c.beginPath();c.arc(48,48,36,0,7);c.fill();c.strokeStyle=rc;c.lineWidth=w.r===3?5:3;c.stroke();gwArt(c,key,48,46,['nail','hama','muramasa','whiteout','chalk','match','qianjian','feizhen','tgjx'].includes(key)?-Math.PI/4:0,1,key==='ruler'?1.3:2.3);c.fillStyle=rc;c.font='900 13px "Noto Sans TC",sans-serif';c.fillText(GR[w.r][0],48,92);continue}
       if(kind==='u'){ultIcon(c,key);continue}
+      if(kind==='ms'){mskIcon(c,key,mp==='f');continue}
       if(kind==='s'){symIcon(c,key,key.startsWith('f_')?'#ffd27a':'#5fd4c4');continue}
       if(kind==='c'){c.translate(48,58);c.scale(2.3,2.3);drawPlayer(c,0,0,0,key,1,false,false);continue}
       if(kind==='m'){c.fillStyle=PAT[key];c.fillRect(0,0,96,96);c.save();c.scale(.8,.8);
@@ -1869,10 +1870,7 @@ function drawMPb(c,f,q,t){const my=f.y-(1-q)*280,mx=f.x+(1-q)*120;
   return false}
 function drawMPlayer(c,t){
   if(G.bk&&G.w[G.bk]&&G.bell>0){const S=MSK[G.bk];c.save();c.translate(P.x,P.y-4);const al=.3+Math.sin(t*4)*.08;c.strokeStyle=S.c;c.lineWidth=2;c.fillStyle=S.c;
-    if(S.vis==='helmet'){c.globalAlpha=.85;c.beginPath();c.arc(0,-14,13,Math.PI,0);c.closePath();c.fill();c.fillStyle='#2a2a30';c.fillRect(-11,-15,22,3);c.globalAlpha=al;c.beginPath();c.arc(0,0,26,0,7);c.stroke()}
-    else if(S.vis==='wall'){c.globalAlpha=.75;for(let i=0;i<14;i++){const a=i/14*TAU+t*.4;c.save();c.rotate(a);c.fillStyle=i%2?'#c9a23a':'#a8862a';c.fillRect(-5,-30,10,7);c.restore()}}
-    else if(S.vis==='omamori'){c.globalAlpha=al;c.beginPath();c.arc(0,0,27,0,7);c.globalAlpha=al*.5;c.fill();c.globalAlpha=.8;c.stroke();c.fillStyle='#ff8aa8';c.fillRect(-6,-44,12,16);c.fillStyle='#fff';c.fillRect(-3,-40,6,2)}
-    else{c.beginPath();c.moveTo(-26,22);c.quadraticCurveTo(-24,-6,-16,-18);c.quadraticCurveTo(0,-34,16,-18);c.quadraticCurveTo(24,-6,26,22);c.closePath();c.globalAlpha=al*.6;c.fill();c.globalAlpha=.7;c.stroke()}
+    drawBellShape(c,S,al,t);
     if(G.bell>1){c.globalAlpha=.6;c.beginPath();c.arc(0,0,32,0,7);c.stroke()}c.restore();c.globalAlpha=1}
   for(const k in G.w){const S=MSK[k];if(!S||S.tpl!=='pair')continue;const L=G.w[k],ev=G.evo[k],n=ev?4:2,sp=2.2+.1*L,r=pairR(L),s=P.area*(ev?1.3:1);
     if(ev){const R=(95+6*L)*P.area;c.save();c.translate(P.x,P.y);c.scale(1,.75);c.rotate(t*1.2);c.globalAlpha=.22;
@@ -1880,12 +1878,33 @@ function drawMPlayer(c,t){
       else{c.strokeStyle=S.c;c.lineWidth=3;c.setLineDash([14,10]);c.beginPath();c.arc(0,0,R,0,7);c.stroke();c.setLineDash([]);c.beginPath();c.arc(0,0,R*.6,0,7);c.stroke()}
       c.globalAlpha=.5;c.strokeStyle=S.c;c.lineWidth=2;c.beginPath();c.arc(0,0,R,0,7);c.stroke();c.restore();c.globalAlpha=1}
     for(let i=0;i<n;i++){const a=G.anim*sp+i/n*TAU,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;c.save();c.translate(x,y);c.scale(s,s);
-      if(S.vis==='fish'){c.rotate(a+Math.PI/2);glow(c,0,0,18,i%2?'#6a4ac055':'#ffffff55');c.fillStyle=i%2?'#151018':'#f4efe8';c.beginPath();c.ellipse(0,0,11,7,0,0,7);c.fill();c.beginPath();c.moveTo(-9,0);c.lineTo(-18,-7);c.lineTo(-16,0);c.lineTo(-18,7);c.closePath();c.fill();
-        c.strokeStyle='#ffd27a';c.lineWidth=1;c.beginPath();c.ellipse(0,0,11,7,0,0,7);c.stroke();c.fillStyle=i%2?'#f4efe8':'#151018';c.beginPath();c.arc(5,-2,2,0,7);c.fill()}
-      else if(S.vis==='doll'){c.rotate(Math.sin(t*6+i)*.3);glow(c,0,0,16,'#ffffff44');c.fillStyle='#f4efe8';c.beginPath();c.arc(0,-9,5,0,7);c.fill();c.beginPath();c.moveTo(-10,-4);c.lineTo(10,-4);c.lineTo(5,0);c.lineTo(7,12);c.lineTo(-7,12);c.lineTo(-5,0);c.closePath();c.fill();c.fillStyle='#c0283c';c.fillRect(-1,-2,2,8)}
-      else if(S.vis==='lion'){glow(c,0,0,16,'#e8a83a44');c.fillStyle='#c98a3a';for(let j=0;j<10;j++){const g=j/10*TAU;c.beginPath();c.arc(Math.cos(g)*9,Math.sin(g)*9,5,0,7);c.fill()}c.fillStyle='#a8a090';c.beginPath();c.arc(0,0,9,0,7);c.fill();c.fillStyle='#2a2a30';c.fillRect(-5,-3,3,3);c.fillRect(2,-3,3,3);c.fillStyle='#c0283c';c.fillRect(-4,3,8,3)}
-      else if(S.vis==='cam'){c.rotate(a+Math.PI);c.fillStyle='#e8e8ee';c.fillRect(-11,-6,18,12);c.fillStyle='#3a3a44';c.fillRect(-14,-3,4,6);c.fillStyle='#111';c.beginPath();c.arc(7,0,5,0,7);c.fill();c.fillStyle=Math.sin(t*6)>0?'#ff2e4a':'#601020';c.beginPath();c.arc(-6,-3,1.8,0,7);c.fill()}
+      drawPairObj(c,S.vis,i,a,t);
       c.restore()}}}
+function drawPairObj(c,vis,i,a,t){
+      if(vis==='fish'){c.rotate(a+Math.PI/2);glow(c,0,0,18,i%2?'#6a4ac055':'#ffffff55');c.fillStyle=i%2?'#151018':'#f4efe8';c.beginPath();c.ellipse(0,0,11,7,0,0,7);c.fill();c.beginPath();c.moveTo(-9,0);c.lineTo(-18,-7);c.lineTo(-16,0);c.lineTo(-18,7);c.closePath();c.fill();
+        c.strokeStyle='#ffd27a';c.lineWidth=1;c.beginPath();c.ellipse(0,0,11,7,0,0,7);c.stroke();c.fillStyle=i%2?'#f4efe8':'#151018';c.beginPath();c.arc(5,-2,2,0,7);c.fill()}
+      else if(vis==='doll'){c.rotate(Math.sin(t*6+i)*.3);glow(c,0,0,16,'#ffffff44');c.fillStyle='#f4efe8';c.beginPath();c.arc(0,-9,5,0,7);c.fill();c.beginPath();c.moveTo(-10,-4);c.lineTo(10,-4);c.lineTo(5,0);c.lineTo(7,12);c.lineTo(-7,12);c.lineTo(-5,0);c.closePath();c.fill();c.fillStyle='#c0283c';c.fillRect(-1,-2,2,8)}
+      else if(vis==='lion'){glow(c,0,0,16,'#e8a83a44');c.fillStyle='#c98a3a';for(let j=0;j<10;j++){const g=j/10*TAU;c.beginPath();c.arc(Math.cos(g)*9,Math.sin(g)*9,5,0,7);c.fill()}c.fillStyle='#a8a090';c.beginPath();c.arc(0,0,9,0,7);c.fill();c.fillStyle='#2a2a30';c.fillRect(-5,-3,3,3);c.fillRect(2,-3,3,3);c.fillStyle='#c0283c';c.fillRect(-4,3,8,3)}
+      else if(vis==='cam'){c.rotate(a+Math.PI);c.fillStyle='#e8e8ee';c.fillRect(-11,-6,18,12);c.fillStyle='#3a3a44';c.fillRect(-14,-3,4,6);c.fillStyle='#111';c.beginPath();c.arc(7,0,5,0,7);c.fill();c.fillStyle=Math.sin(t*6)>0?'#ff2e4a':'#601020';c.beginPath();c.arc(-6,-3,1.8,0,7);c.fill()}}
+function drawBellShape(c,S,al,t){c.strokeStyle=S.c;c.lineWidth=2;c.fillStyle=S.c;
+    if(S.vis==='helmet'){c.globalAlpha=.85;c.beginPath();c.arc(0,-14,13,Math.PI,0);c.closePath();c.fill();c.fillStyle='#2a2a30';c.fillRect(-11,-15,22,3);c.globalAlpha=al;c.beginPath();c.arc(0,0,26,0,7);c.stroke()}
+    else if(S.vis==='wall'){c.globalAlpha=.75;for(let i=0;i<14;i++){const a=i/14*TAU+t*.4;c.save();c.rotate(a);c.fillStyle=i%2?'#c9a23a':'#a8862a';c.fillRect(-5,-30,10,7);c.restore()}}
+    else if(S.vis==='omamori'){c.globalAlpha=al;c.beginPath();c.arc(0,0,27,0,7);c.globalAlpha=al*.5;c.fill();c.globalAlpha=.8;c.stroke();c.fillStyle='#ff8aa8';c.fillRect(-6,-44,12,16);c.fillStyle='#fff';c.fillRect(-3,-40,6,2)}
+    else{c.beginPath();c.moveTo(-26,22);c.quadraticCurveTo(-24,-6,-16,-18);c.quadraticCurveTo(0,-34,16,-18);c.quadraticCurveTo(24,-6,26,22);c.closePath();c.globalAlpha=al*.6;c.fill();c.globalAlpha=.7;c.stroke()}
+}
+function mskIcon(c,k,fu){const S=MSK[k],t=1,g=c.createRadialGradient(48,48,4,48,48,46);g.addColorStop(0,'#3a2a44');g.addColorStop(1,'#0c0810');c.fillStyle=g;c.fillRect(0,0,96,96);
+  c.strokeStyle=fu?'#ffd27a':S.c+'88';c.lineWidth=fu?3:2;c.beginPath();c.arc(48,48,40,0,7);c.stroke();c.save();
+  if(S.tpl==='wave'){c.translate(50,50);c.rotate(-.5);drawMWave(c,{vx:1,vy:0,sz:24,l:1,c:S.c,c2:S.c2});if(fu){c.translate(-20,0);drawMWave(c,{vx:1,vy:0,sz:16,l:1,c:S.c,c2:S.c2})}}
+  else if(S.tpl==='chain'){const p=[{x:20,y:68},{x:38,y:34},{x:58,y:62},{x:76,y:28}];drawMFx(c,{k:'chain',pts:p,l:.28,ev:fu,c:S.c,c2:S.c2,seed:3,note:k==='note'},t);if(k!=='note'){c.fillStyle=S.c2;for(const q of p.slice(1)){c.beginPath();c.arc(q.x,q.y,4,0,7);c.fill()}}}
+  else if(S.tpl==='frost'){c.translate(48,48);glow(c,0,0,34,S.c2+'66');c.strokeStyle=S.c;c.lineWidth=3;for(let j=0;j<6;j++){c.save();c.rotate(j/6*TAU);c.beginPath();c.moveTo(0,0);c.lineTo(0,-26);c.moveTo(0,-14);c.lineTo(-7,-21);c.moveTo(0,-14);c.lineTo(7,-21);c.stroke();c.restore()}if(fu){c.lineWidth=1.5;c.beginPath();c.arc(0,0,31,0,7);c.stroke()}}
+  else if(S.tpl==='meteor'){c.globalAlpha=.6;c.strokeStyle=S.c;c.lineWidth=2;c.beginPath();c.ellipse(48,70,22,7,0,0,7);c.stroke();c.globalAlpha=1;
+    if(S.vis==='meteor'){glow(c,44,50,26,'#ff6a2acc');c.strokeStyle='#ffb34788';c.lineWidth=6;c.beginPath();c.moveTo(44,50);c.lineTo(72,14);c.stroke();c.fillStyle='#4a2a1a';c.beginPath();c.arc(44,50,10,0,7);c.fill()}
+    else{c.translate(48,46);c.scale(1.6,1.6);drawMPb(c,{vis:S.vis,x:0,y:0},1,.3)}}
+  else if(S.tpl==='bell'){c.translate(48,56);c.scale(.95,.95);drawBellShape(c,S,.5,0)}
+  else if(S.tpl==='root'){drawMFx(c,{k:'vine',vis:S.vis,c:S.c,c2:S.c2,x:48,y:52,r:16,l:.5,L0:1},t)}
+  else if(S.tpl==='vortex'){drawMFx(c,{k:'xvort',vis:S.vis,c:S.c,c2:S.c2,x:48,y:48,R:36,l:.5,L0:1},t)}
+  else if(S.tpl==='pair'){for(const [x,i,a] of [[28,0,Math.PI],[68,1,0]]){c.save();c.translate(x,48);c.scale(1.35,1.35);drawPairObj(c,S.vis,i,a,t);c.restore()}}
+  c.restore()}
 function drawFrozen(c,e){if(e.frz>G.t){c.globalAlpha=.42;c.fillStyle='#bfe6ff';c.beginPath();c.arc(e.x,e.y,e.r+3,0,7);c.fill();c.globalAlpha=.9;c.strokeStyle='#e8fbff';c.lineWidth=1.5;c.stroke();c.globalAlpha=1}}
 function drawEnemy(e,t,x,y){FL=e.fl>0||G.frz>0;FLC=e.fl>0?'#fff':'#bfe6ff';const ph=e.ph,ty=e.type;
   if(e.tele>0){ctx.strokeStyle='#ff3d55';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,e.r+6+Math.sin(t*30)*2,0,7);ctx.stroke()}
