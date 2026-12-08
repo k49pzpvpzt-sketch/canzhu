@@ -26,6 +26,7 @@
 | tw | 台灣學校（101、玉山、小吃、颱風；校門外有行動電源騎士、阿智頭、山道猴子） | b89 xia nerd ace norm | 當人魔王 / 校長 |
 | cn | 阿共國（時事諷刺） | tangp rider leek coder a4 | 獻忠 / 習包子 |
 | xian | 修仙界（轉生到修仙世界） | jian ti fa fu dan | 奪舍老魔 / 天道之眼 |
+| rlyeh | 拉萊耶（克蘇魯神話，有「理智」值） | johan armit mccoy eliza olm | 見 `MAPS.rlyeh.bosses`（dagon / cthulhu） |
 
 選了地圖，角色畫面只會出現該地圖的 5 個角色。
 
@@ -115,6 +116,7 @@
   - `MSK` 在載入時自動產生 `WEP` 和 `FUSE` 條目（帶 `m:地圖`）。融合要搭配的能力由模板決定（`TPLP`），融合效果在 `TPLF`。
   - 畫法在 `drawMWave`、`drawMFx`、`drawMPb`、`drawMPlayer`、`drawPairObj`、`drawBellShape`、`drawFrozen`。圖鑑圖示是 `ms:技能key`（融合加 `:f`，金框），由 `mskIcon()` 用遊戲內的畫法繪製。
   - 修仙界的能力改名為心法（`PXN`、`pasNames(map)`，開局時套用），效果不變。圖鑑一律顯示原名（`PAS[k].n0`）。
+- **拉萊耶**（`MAPS.rlyeh`）：使用者另外做好的版本，合併進來。有理智值：理智越低越痛，也越容易看到幻覺（理智對傷害的影響在 `sanMul()`）。能力在這張地圖另有名字（`PRN`）。地圖問答已補上 8 題（`MQZ.rlyeh`）和 5 個角色的台詞。
 - **修仙界**（`MAPS.xian`）：轉生到修仙世界，玩法照舊是地牢生存。只借用修仙小說常見的設定（境界、宗門、殺人奪寶、渡劫），不使用任何作品的專有名詞或招牌法寶。
   - **境界**（`REALM`、`realmOf(lv)`、`lvName(lv,map)`、`realmUp()`）：只在修仙界，等級改顯示成境界。Lv1～9 是練氣一～九層。接著是築基、結丹、結嬰、化神、煉虛、合體、大乘、渡劫、真仙、金仙、大羅，每個境界分初期、中期、後期，各占一級。Lv43 起是道祖。一般一局大約玩到 Lv30～45。突破大境界時跳警報、震開身邊的怪物，並回復 20% 生命。HUD、升級畫面標題、結算和最佳紀錄都用 `lvName`。
   - **職業**有 `xn:1` 標記：劍修、體修、法修、符修、丹修。專屬武器依序是 xsword、xfist、xelem、xtalis、xdan，奧義狀態是 `G.swordR`、`G.jinshen`、`G.leijie`、`G.fengyin`、`G.jindan`。
