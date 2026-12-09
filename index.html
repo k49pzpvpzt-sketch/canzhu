@@ -589,7 +589,7 @@ const MAPS={
 const ET={
  skel:{hp:10,sp:58,dmg:7,r:11,xp:1},bat:{hp:6,sp:100,dmg:5,r:9,xp:1,wave:1},ghoul:{hp:40,sp:42,dmg:13,r:16,xp:3},wraith:{hp:22,sp:78,dmg:10,r:12,xp:2},
  kappa:{hp:12,sp:55,dmg:7,r:11,xp:1,sk:'spit'},onibi:{hp:7,sp:92,dmg:6,r:9,xp:1},ittan:{hp:9,sp:105,dmg:6,r:10,xp:1,wave:1},kasa:{hp:45,sp:44,dmg:13,r:15,xp:3,sk:'hop'},chochin:{hp:24,sp:58,dmg:10,r:13,xp:2,sk:'fire'},
- kuchisake:{hp:330,sp:70,dmg:20,r:16,xp:15,el:1,sk:'dash',name:'裂嘴女'},hanako:{hp:270,sp:52,dmg:16,r:14,xp:15,el:1,sk:'blink',name:'廁所的花子'},teke:{hp:230,sp:150,dmg:18,r:15,xp:15,el:1,name:'テケテケ'},jinmen:{hp:310,sp:85,dmg:16,r:15,xp:15,el:1,sk:'howl',name:'人面犬'},
+ kuchisake:{hp:330,sp:70,dmg:20,r:16,xp:15,el:1,sk:'dash',name:'裂嘴女'},hanako:{hp:270,sp:52,dmg:16,r:14,xp:15,el:1,sk:'blink',name:'廁所的花子'},teke:{hp:230,sp:128,dmg:18,r:15,xp:15,el:1,name:'テケテケ'},jinmen:{hp:310,sp:85,dmg:16,r:15,xp:15,el:1,sk:'howl',name:'人面犬'},
  boss1:{hp:2400,sp:52,dmg:22,r:34,boss:1,name:'骨冠領主'},boss2:{hp:6500,sp:58,dmg:28,r:40,boss:2,name:'深淵主教'},
  janitor:{hp:30,sp:45,dmg:11,r:14,xp:2},guard:{hp:14,sp:66,dmg:8,r:12,xp:1,sk:'flash'},paper:{hp:7,sp:95,dmg:5,r:10,xp:1,wave:1},roach:{hp:6,sp:120,dmg:5,r:9,xp:1,wave:1},
  gogoro:{hp:20,sp:74,dmg:10,r:12,xp:2,sk:'ebike'},azhi:{hp:16,sp:64,dmg:9,r:11,xp:1,sk:'azhi'},
@@ -597,7 +597,7 @@ const ET={
  tiger:{hp:320,sp:60,dmg:18,r:16,xp:15,el:1,sk:'chalk',name:'虎姑婆導師'},bald:{hp:290,sp:55,dmg:16,r:15,xp:15,el:1,sk:'glare',name:'地中海老師'},gcap:{hp:340,sp:78,dmg:18,r:16,xp:15,el:1,sk:'whistle',name:'保全隊長'},
  dangren:{hp:2700,sp:55,dmg:22,r:34,boss:1,name:'當人魔王'},principal:{hp:7400,sp:44,dmg:28,r:40,boss:2,name:'校長'},
  zombie:{hp:55,sp:35,dmg:15,r:15,xp:3},imp:{hp:16,sp:75,dmg:8,r:10,xp:2,sk:'fire'},rokuro:{hp:28,sp:60,dmg:12,r:12,xp:2,sk:'lunge'},nurikabe:{hp:90,sp:30,dmg:16,r:20,xp:4},kyo:{hp:35,sp:58,dmg:12,r:13,xp:2,sk:'flash'},mosq:{hp:5,sp:130,dmg:4,r:7,xp:1,wave:1},
- virus:{hp:7,sp:86,dmg:6,r:10,xp:1,wave:1},dabai:{hp:30,sp:50,dmg:11,r:14,xp:2,sk:'spray'},pink:{hp:12,sp:68,dmg:7,r:11,xp:1,sk:'insult'},tank:{hp:110,sp:28,dmg:20,r:20,xp:5,sk:'shell'},cg:{hp:26,sp:62,dmg:12,r:12,xp:2,sk:'lunge'},
+ virus:{hp:7,sp:86,dmg:6,r:10,xp:1,wave:1},dabai:{hp:30,sp:50,dmg:9,r:14,xp:2,sk:'spray'},pink:{hp:12,sp:68,dmg:7,r:11,xp:1,sk:'insult'},tank:{hp:110,sp:28,dmg:15,r:20,xp:5,sk:'shell'},cg:{hp:26,sp:62,dmg:10,r:12,xp:2,sk:'lunge'},
  qin:{hp:300,sp:70,dmg:16,r:15,xp:15,el:1,sk:'vanish',name:'秦剛',d:'前外交部長，2023 年突然從公眾視野消失。會瞬間消失，再從你身邊冒出來。'},lisf:{hp:320,sp:60,dmg:18,r:15,xp:15,el:1,sk:'missile',name:'李尚福',d:'前國防部長，被免職後開除黨籍。會發射追蹤飛彈。'},
  wei:{hp:330,sp:58,dmg:18,r:15,xp:15,el:1,sk:'rocket',name:'魏鳳和',d:'前國防部長，被開除黨籍。先標出彈道再齊射火箭。'},hewd:{hp:360,sp:55,dmg:20,r:16,xp:15,el:1,sk:'tankcall',name:'何衛東',d:'前中央軍委副主席，被開除黨籍。會調來坦克。'},miao:{hp:300,sp:62,dmg:16,r:15,xp:15,el:1,sk:'study',name:'苗華',d:'前軍委政治工作部主任，被開除黨籍。放出「學習」字彈，被打中會變慢。'},
  pengci:{hp:320,sp:72,dmg:14,r:15,xp:15,el:1,sk:'flop',name:'碰瓷大媽',w:'她倒在地上的時候，千萬別打她',d:'衝到你旁邊突然倒地。她躺著的時候只要打到她，就會被「索賠」扣經驗。等她自己爬起來再打。'},
@@ -622,13 +622,13 @@ const CLS={
  geisha:{n:'藝妓',d:'扇子一揮花瓣紛飛，學得也比別人快。',w:'fan',s:'冷卻 −10%、經驗 +15%、範圍 +10%',c1:'#7a3a7a',c2:'#3a1a3a',eye:'#1a1410',it:'fan',head:'geisha',u:'櫻吹雪',ud:'5 秒花瓣風暴，畫面上的怪物持續受傷並被迷住',jp:1,mod:P=>{P.cd*=.9;P.xpm*=1.15;P.area*=1.1;P.max-=10;P.hp=P.max}},
  b89:{n:'沒在讀書的 89',d:'上課睡覺、下課打球，體力全班第一，就是學得慢。',w:'ball',s:'生命 +30、傷害 +10%、移速 +5%、經驗 −10%',c1:'#f4f4f0',c2:'#1f2f5a',eye:'#111',it:'ball',head:'b89',u:'機車甩尾',ud:'騎上機車 5 秒：無敵、速度大增，撞飛路上所有東西',tw:1,fav:['slipper','chicken'],mod:P=>{P.max+=30;P.hp=P.max;P.dmg+=.1;P.spd*=1.05;P.xpm*=.9}},
  xia:{n:'沒在讀書的瞎妹',d:'妝比課本厚，手機不離手，運氣好到不可思議。',w:'flash',s:'幸運 +40%、移速 +10%、範圍 +10%、經驗 −10%',c1:'#f4f4f0',c2:'#2a2a4a',eye:'#111',it:'phone',head:'xia',u:'手搖飲大放送',ud:'4 秒內珍珠朝四面八方狂噴',tw:1,fav:['selfie','boba'],mod:P=>{P.luck*=1.4;P.spd*=1.1;P.area*=1.1;P.xpm*=.9}},
- nerd:{n:'書呆子',d:'參考書比人還高，眼鏡比瓶底還厚，跑不快但技能轉得快。',w:'book',s:'冷卻 −12%、經驗 +10%、移速 −10%、生命 −10',c1:'#f4f4f0',c2:'#3a3a3a',eye:'#111',it:'books',head:'nerd',u:'熬夜苦讀',ud:'6 秒內所有技能冷卻大幅縮短',tw:1,fav:['kaogu','pineapple'],mod:P=>{P.cd*=.88;P.xpm*=1.1;P.spd*=.9;P.max-=10;P.hp=P.max}},
+ nerd:{n:'書呆子',d:'參考書比人還高，眼鏡比瓶底還厚，跑不快但技能轉得快。',w:'book',s:'冷卻 −12%、經驗 +10%',c1:'#f4f4f0',c2:'#3a3a3a',eye:'#111',it:'books',head:'nerd',u:'熬夜苦讀',ud:'6 秒內所有技能冷卻大幅縮短',tw:1,fav:['kaogu','pineapple'],mod:P=>{P.cd*=.88;P.xpm*=1.1}},
  ace:{n:'學霸',d:'每次都考滿分還說「我沒讀」。升級最快、下手最準。',w:'pencil',s:'經驗 +25%、暴擊 +8%、生命 −20',c1:'#f4f4f0',c2:'#1a3a5a',eye:'#111',it:'pencil',head:'ace',u:'滿分',ud:'畫面上的怪物全被蓋上 100 分印章受到重創，並獲得經驗加倍 10 秒',tw:1,fav:['award','lurou'],mod:P=>{P.xpm*=1.25;P.crit+=.08;P.max-=20;P.hp=P.max}},
  norm:{n:'普通學生',d:'不特別強也不特別弱，什麼都普通，但普通得很平均。',w:'plane',s:'生命 +15、傷害 +5%、移速 +5%、經驗 +5%、幸運 +10%',c1:'#f4f4f0',c2:'#2f3f6a',eye:'#111',it:'plane',head:'norm',u:'全班衝刺',ud:'3 秒內全班同學從畫面一側衝過去，撞倒所有怪物',tw:1,fav:['kuai','tofu'],mod:P=>{P.max+=15;P.hp=P.max;P.dmg+=.05;P.spd*=1.05;P.xpm*=1.05;P.luck*=1.1}},
  tangp:{n:'躺平青年',d:'不買房、不結婚、不內捲。站著不動的時候反而最強。',w:'lazy',s:'生命 +40、每秒回復 0.5、移速 −15%',c1:'#8a8a90',c2:'#3a3a44',eye:'#111',it:'pillow',head:'tangp',u:'擺爛',ud:'5 秒無敵，畫面上的怪物看你擺爛也跟著發呆 3 秒',cn:1,fav:['tangping','noodle'],mod:P=>{P.max+=40;P.hp=P.max;P.reg+=.5;P.spd*=.85}},
  rider:{n:'外送小哥',d:'超時、超速、超載，系統說三十分鐘就得送到。',w:'trail',s:'移速 +25%、撿取 +30%、生命 −10',c1:'#f0c020',c2:'#2a2a2a',eye:'#111',it:'box',head:'rider',u:'準時送達',ud:'騎上電動車 4 秒，無敵、超高速，撞飛路上所有東西',cn:1,fav:['panda','mantou'],mod:P=>{P.spd*=1.25;P.mag*=1.3;P.max-=10;P.hp=P.max}},
- leek:{n:'韭菜股民',d:'每次進場都是高點。運氣說好也好，說差也差。',w:'kline',s:'幸運 +80%、暴擊 +10%、生命 −20',c1:'#f4f4f0',c2:'#2a3a5a',eye:'#111',it:'phone2',head:'leek',u:'梭哈',ud:'6 秒內所有傷害 ×2.5',cn:1,fav:['printmoney','noodle'],mod:P=>{P.luck*=1.8;P.crit+=.1;P.max-=20;P.hp=P.max}},
- coder:{n:'翻牆工程師',d:'996 寫程式，下班還得翻牆查資料。技能轉得很快。',w:'bug',s:'冷卻 −15%、經驗 +5%、生命 −15',c1:'#4a4a54',c2:'#2a2a30',eye:'#111',it:'laptop',head:'coder',u:'翻牆',ud:'瞬間往前翻過去，清掉畫面上所有子彈並炸開一圈',cn:1,fav:['code','mantou'],mod:P=>{P.cd*=.85;P.xpm*=1.05;P.max-=15;P.hp=P.max}},
+ leek:{n:'韭菜股民',d:'每次進場都是高點。運氣說好也好，說差也差。',w:'kline',s:'幸運 +80%、暴擊 +10%、生命 −5',c1:'#f4f4f0',c2:'#2a3a5a',eye:'#111',it:'phone2',head:'leek',u:'梭哈',ud:'6 秒內所有傷害 ×2.5',cn:1,fav:['printmoney','noodle'],mod:P=>{P.luck*=1.8;P.crit+=.1;P.max-=5;P.hp=P.max}},
+ coder:{n:'翻牆工程師',d:'996 寫程式，下班還得翻牆查資料。技能轉得很快。',w:'bug',s:'冷卻 −15%、經驗 +5%、生命 +10',c1:'#4a4a54',c2:'#2a2a30',eye:'#111',it:'laptop',head:'coder',u:'翻牆',ud:'瞬間往前翻過去，清掉畫面上所有子彈並炸開一圈',cn:1,fav:['code','mantou'],mod:P=>{P.cd*=.85;P.xpm*=1.05;P.max+=10;P.hp=P.max}},
  a4:{n:'白紙青年',d:'手上只有一張白紙，什麼都沒寫，但大家都看得懂。',w:'sheet',s:'範圍 +15%、經驗 +10%、幸運 +10%',c1:'#2a2a2a',c2:'#141414',eye:'#111',it:'paper',head:'a4',u:'舉起白紙',ud:'清掉畫面上所有子彈，怪物全部定住 4 秒並受到傷害',cn:1,fav:['tankman','mantou'],mod:P=>{P.area*=1.15;P.xpm*=1.1;P.luck*=1.1}}
 };
 MAPS.cn.roster=['tangp','rider','leek','coder','a4'];
@@ -667,15 +667,15 @@ Object.assign(ET,{
 MAPS.rlyeh.roster=['johan','armit','mccoy','eliza','olm'];
 Object.assign(CLS,{
  johan:{n:'約翰森・大副',d:'1925 年親眼看過拉萊耶的挪威大副。粗壯耐打，魚叉一支一支扎穿。',w:'harpoon',s:'生命 +30、傷害 +10%、移速 −5%',c1:'#2a3a5a',c2:'#141c2a',eye:'#111',it:'harpoon',head:'johan',u:'全速衝撞',ud:'幽靈蒸汽船從畫面一端全速撞過去，輾過路上所有怪物',rl:1,mod:P=>{P.max+=30;P.hp=P.max;P.dmg+=.1;P.spd*=.95}},
- armit:{n:'阿米塔吉教授',d:'米斯卡托尼克大學圖書館館長。身子弱，但禁書的書頁會自己飛起來。',w:'necro',s:'範圍 +20%、經驗 +10%、生命 −15',c1:'#6a4a32',c2:'#2a1e16',eye:'#111',it:'necro',head:'armit',u:'唸出禁忌之名',ud:'畫面上所有怪物受到重創，但自己的理智 −30',rl:1,mod:P=>{P.area*=1.2;P.xpm*=1.1;P.max-=15;P.hp=P.max}},
+ armit:{n:'阿米塔吉教授',d:'米斯卡托尼克大學圖書館館長。身子弱，但禁書的書頁會自己飛起來。',w:'necro',s:'範圍 +20%、經驗 +10%、生命 −5',c1:'#6a4a32',c2:'#2a1e16',eye:'#111',it:'necro',head:'armit',u:'唸出禁忌之名',ud:'畫面上所有怪物受到重創，但自己的理智 −30',rl:1,mod:P=>{P.area*=1.2;P.xpm*=1.1;P.max-=5;P.hp=P.max}},
  mccoy:{n:'麥考伊・偵探',d:'波士頓的私家偵探，追查失蹤案追到了南太平洋。開槍又快又準。',w:'tommy',s:'暴擊 +10%、冷卻 −5%',c1:'#5a4a3a',c2:'#2a2420',eye:'#111',it:'tommy',head:'mccoy',u:'推理',ud:'看穿一切：10 秒內暴擊率 +50%',rl:1,mod:P=>{P.crit+=.1;P.cd*=.95}},
  eliza:{n:'伊萊莎・燈塔看守人',d:'金斯波特燈塔的看守人，穿著黃雨衣。她的提燈能照退黑暗，也能穩住人心。',w:'beacon',s:'燭光更遠、理智消耗 −30%、每秒回復 0.3',c1:'#e8c23a',c2:'#8a6a1a',eye:'#111',it:'beacon',head:'eliza',u:'燈塔之光',ud:'理智 +50，5 秒內完全無敵，燈光灼燒身邊的怪物',rl:1,mod:P=>{P.light=1.25;P.sanR=.7;P.reg+=.3}},
- olm:{n:'歐姆斯德・印斯茅斯之子',d:'在阿卡姆長大，後來才知道自己流著深潛者的血。理智越低，越像他們。',w:'tent',s:'生命 +20、理智越低傷害越高（額外加成）',c1:'#4a6a5a',c2:'#1e2e28',eye:'#e8f0a0',it:'tent',head:'olm',u:'回歸大海',ud:'15 秒內所有攻擊範圍 ×2，理智越低傷害越高',rl:1,mod:P=>{P.max+=20;P.hp=P.max;P.sanK=1.6}}});
+ olm:{n:'歐姆斯德・印斯茅斯之子',d:'在阿卡姆長大，後來才知道自己流著深潛者的血。理智越低，越像他們。',w:'tent',s:'生命 +40、理智越低傷害越高（額外加成）',c1:'#4a6a5a',c2:'#1e2e28',eye:'#e8f0a0',it:'tent',head:'olm',u:'回歸大海',ud:'15 秒內所有攻擊範圍 ×2，理智越低傷害越高',rl:1,mod:P=>{P.max+=40;P.hp=P.max;P.sanK=1.6}}});
 
 function realmUp(from){const a=realmOf(from).i,b=realmOf(P.lvl).i;if(b<=a)return;const n=realmMajor(b);
   warn('realm','突破：'+n,b>REALM.length?'大道已成，萬法歸一':'天地靈氣灌體，修為大增');G.flash=Math.max(G.flash,.25);G.shake=Math.max(G.shake,.4);
   FX.push({k:'ex',x:P.x,y:P.y,R:320,l:.8,c:'#bfe6ff'},{k:'ex',x:P.x,y:P.y,R:180,l:.5,c:'#ffd27a'});for(let i=0;i<40;i++){const a=i/40*TAU;FX.push({k:'p',x:P.x,y:P.y,vx:Math.cos(a)*rnd(150,380),vy:Math.sin(a)*rnd(150,380),l:rnd(.5,1),c:i%2?'#bfe6ff':'#ffd27a',sz:5})}
-  query(P.x,P.y,260,e=>{const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy)||1;hit(e,40+P.lvl*5,dx/d*40,dy/d*40)});P.hp=Math.min(P.max,P.hp+P.max*.2);
+  query(P.x,P.y,260,e=>{const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy)||1;hit(e,40+P.lvl*5,dx/d*40,dy/d*40)});P.hp=Math.min(P.max,P.hp+P.max*.1);
   if(AC&&!muted)try{const o=AC.destination,t0=AC.currentTime;INS.gong(o,t0,.07,98,2.5);[69,72,76,81].forEach((m,i)=>INS.bell(o,mf(m),t0+.3+i*.12,1.4,.045))}catch(e){}}
 
 const WEP={
@@ -870,8 +870,9 @@ const POOL={
  xian:[[60,{jiang:6,wolf:3}],[180,{jiang:4,wolf:3,moxiu:2,dizi:1}],[360,{jiang:3,wolf:2,moxiu:2,fox:2,dizi:2,kui:1}],[1e9,{jiang:2,wolf:2,moxiu:2,fox:2,dizi:2,kui:2,xinmo:1}]],
  cn:[[60,{virus:6,pink:3}],[180,{virus:4,pink:3,dabai:2,cg:1}],[360,{virus:3,pink:2,dabai:3,cg:2,tank:1}],[1e9,{virus:3,pink:2,dabai:2,cg:2,tank:2}]]};
 function pick(t){const st=POOL[G.map].find(q=>t<q[0])[1];let sum=0;for(const k in st)sum+=st[k];let r=Math.random()*sum;for(const k in st){r-=st[k];if(r<=0)return k}return Object.keys(st)[0]}
-function spawn(type,x,y){const d=ET[type],a=Math.random()*TAU,D=spawnD();const T=G.t*TS,m=d.boss?1+T/700:1+T/60+(T/230)**2;
-  const e={type,x:x??P.x+Math.cos(a)*D,y:y??P.y+Math.sin(a)*D,hp:d.hp*m,mhp:d.hp*m,sp:d.sp*1.15*(d.boss?1:rnd(.9,1.1)*(1+Math.min(.3,T/2400))),dmg:d.dmg*(d.boss?1.3:1+Math.min(T,750)/500),r:d.r,xp:d.xp,fl:0,oh:0,sl:0,ph:Math.random()*6,bt:2.5,st:0,boss:d.boss||0,elite:d.el?1:0,sk:d.sk||'',ct:rnd(1,3),tele:0,dashT:0,dvx:0,dvy:0,hst:0,mx:1,my:0};
+function spawn(type,x,y){const d=ET[type],a=Math.random()*TAU,D=spawnD();const T=G.t*TS,m=d.boss?1+T/700:1+T/60+(T/215)**2;
+  const e={type,x:x??P.x+Math.cos(a)*D,y:y??P.y+Math.sin(a)*D,hp:d.hp*m,mhp:d.hp*m,sp:d.sp*1.15*(d.boss?1:rnd(.9,1.1)*(1+Math.min(.3,T/2400))),dmg:d.dmg*(d.boss?1.3:(1+Math.min(T,750)/500)*(T<240?.75+.25*T/240:1)),r:d.r,xp:d.xp,fl:0,oh:0,sl:0,ph:Math.random()*6,bt:2.5,st:0,boss:d.boss||0,elite:d.el?1:0,sk:d.sk||'',ct:rnd(1,3),tele:0,dashT:0,dvx:0,dvy:0,hst:0,mx:1,my:0};
+  if(!d.boss){const mk={xian:[1.45,1.25],tw:[1.2,1.1]}[G.map];if(mk&&T>120){e.hp*=mk[0];e.mhp=e.hp;e.dmg*=mk[1]}}
   if(G.cm){const k=d.boss?G.cm.bhp:G.cm.hp*(1+(G.brk||0)*.05);e.hp*=k;e.mhp*=k;e.sp*=d.boss?1:G.cm.sp;e.dmg*=G.cm.dmg}
   if(type==='skel'&&G.t>90&&Math.random()<.18)e.sk='bone';
   if(type==='ghoul'&&G.t>120&&Math.random()<.3)e.sk='lunge';
@@ -914,7 +915,7 @@ function kill(e){e.dead=true;G.kills++;G.kf++;if(G.pk.frenzy&&G.kf%150===0){G.bu
   const r=Math.random();let acc=0;
   for(const k in IT){if((IT[k].tw&&G.map!=='tw')||(IT[k].cn&&G.map!=='cn'))continue;acc+=IT[k].p*P.luck*(G.map==='cn'&&!IT[k].cn?.6:1);if(r<acc){if(PU.length<50||k==='chest'||k==='relic'){const u={k,x:e.x,y:e.y,n:1,l:40};if(k==='heal'&&G.map==='tw')u.v=SNK[Math.floor(Math.random()*SNK.length)];else if(k==='heal'&&G.map==='cn')u.v=Math.random()<.5?'mantou':'noodle';else if(k==='heal'&&G.map==='xian')u.v='pill';else if(k==='heal'&&G.map==='rlyeh')u.v=Math.random()<.5?'rum':'sardine';PU.push(u)}break}}}
 function pcol(e){return e.elite?'#ff4a5e':({jiang:'#9ab8a0',wolf:'#6a7080',bee:'#e0b020',moxiu:'#b06aff',fox:'#e8e4f0',kui:'#8a6a4a',dizi:'#d8dce4',xinmo:'#6a2aa8',bat:'#6b3d78',ghoul:'#7d8a63',wraith:'#a9d8e0',kappa:'#5a9a5a',onibi:'#8fd0ff',ittan:'#efeae0',kasa:'#9a4a8a',chochin:'#ffb347',virus:'#5a9a4a',dabai:'#f4f6f8',pink:'#ff8ab0',tank:'#4a5a3a',mosq:'#2a2a2a',zombie:'#7a9a6a',janitor:'#4a6a8a',guard:'#2a3a5a',paper:'#f4efe8',roach:'#6a3a1a'})[e.type]||'#e3dccb'}
-function drop(x,y,v){if(G.map==='cn')v*=.85;if(GEM.length>350){GEM[Math.floor(Math.random()*GEM.length)].v+=v;return}GEM.push({x,y,v,m:0})}
+function drop(x,y,v){if(G.map==='cn')v*=.9;if(GEM.length>350){GEM[Math.floor(Math.random()*GEM.length)].v+=v;return}GEM.push({x,y,v,m:0})}
 function nearest(x,y,max=1e9,skip){let b=null,bd=max*max;for(const e of E){if(e.dead||(skip&&skip.has(e)))continue;const d=(e.x-x)**2+(e.y-y)**2;if(d<bd){bd=d;b=e}}return b}
 function boomP(f){query(f.x,f.y,f.R,e=>{const dx=e.x-f.x,dy=e.y-f.y,d=Math.hypot(dx,dy)||1;hit(e,f.dmg,dx/d*14,dy/d*14)});FX.push({k:'ex',x:f.x,y:f.y,R:f.R,l:.35,c:f.c||'#ffb347'});
   if(f.fire)FX.push({k:'w',fire:1,x:f.x,y:f.y,r:f.R*.7,dps:f.dmg*.4,l:2.5*P.dur,L0:2.5*P.dur,tk:0});G.shake=Math.max(G.shake,.12);sfx(90,.25,'sawtooth',.04,.4)}
@@ -1165,10 +1166,10 @@ function rlyUltTick(dt,b,tick){if(G.deduce>0)G.deduce-=dt;if(G.sea>0)G.sea-=dt;
 function rlySkill(e,dt,dx,dy,d,a){
   switch(e.sk){
   case 'rcurse':if(d<330){e.ct=rnd(3.5,5);eshot(e.x,e.y,a,150,'#b06aff',7,'orb',6);const b=EB[EB.length-1];b.san=4;b.t=RGL[Math.floor(Math.random()*RGL.length)]}else e.ct=1;return true;
-  case 'jstun':if(d<90){e.ct=4;tele(e.x,e.y,80,.7,()=>{if(e.dead)return;FX.push({k:'ring',x:e.x,y:e.y,R:80,l:.4,c:'#7ff0ff'});if((P.x-e.x)**2+(P.y-e.y)**2<80*80&&P.inv<=0&&G.buf.shield<=0){P.stuckT=Math.max(P.stuckT,.6);hurt(e.dmg);toast('被水母電到，麻了一下')}})}else e.ct=.6;return true;
+  case 'jstun':if(d<90){e.ct=4;tele(e.x,e.y,80,.7,()=>{if(e.dead)return;FX.push({k:'ring',x:e.x,y:e.y,R:80,l:.4,c:'#7ff0ff'});if((P.x-e.x)**2+(P.y-e.y)**2<80*80&&P.inv<=0&&G.buf.shield<=0){P.stuckT=Math.max(P.stuckT,.4);hurt(e.dmg);toast('被水母電到，麻了一下')}})}else e.ct=.6;return true;
   case 'edash':if(d<320){e.ct=rnd(3,4.5);e.tele=.5;e.dvx=Math.cos(a)*520;e.dvy=Math.sin(a)*520;e.dd=.4;teleL(e.x,e.y,a,210,.5)}else e.ct=.6;return true;
   case 'shog':{e.ct=.8;let best=null,bd=140*140;for(const o of E){if(o===e||o.dead||o.boss||o.elite||o.fake)continue;const q=(o.x-e.x)**2+(o.y-e.y)**2;if(q<bd){bd=q;best=o}}
-    if(best){best.dead=true;e.r=Math.min(46,e.r+1.5);e.mhp+=30;e.hp+=30;e.dmg*=1.03;FX.push({k:'ex',x:best.x,y:best.y,R:30,l:.3,c:'#4a8a6a'});if(G.t-(e.say||-9)>6){e.say=G.t;if(NUM.length<70)NUM.push({x:e.x,y:e.y-e.r-10,v:'Tekeli-li!',l:1.2,L0:1.2,hurt:1})}sfx(90,.15,'sawtooth',.03,.5)}return true}
+    if(best){best.dead=true;e.r=Math.min(46,e.r+1.5);e.mhp+=30;e.hp+=30;if(!e.d0)e.d0=e.dmg;e.dmg=Math.min(e.d0*2,e.dmg*1.03);FX.push({k:'ex',x:best.x,y:best.y,R:30,l:.3,c:'#4a8a6a'});if(G.t-(e.say||-9)>6){e.say=G.t;if(NUM.length<70)NUM.push({x:e.x,y:e.y-e.r-10,v:'Tekeli-li!',l:1.2,L0:1.2,hurt:1})}sfx(90,.15,'sawtooth',.03,.5)}return true}
   case 'gaunt':if(d<360){e.ct=rnd(4,5.5);e.tele=.6;e.dvx=Math.cos(a)*640;e.dvy=Math.sin(a)*640;e.dd=.45;e.grab=1;teleL(e.x,e.y,a,290,.6)}else e.ct=.6;return true;
   case 'marsh':e.st++;if(e.st%2){e.ct=5;for(let i=0;i<4;i++)spawn('deep',e.x+rnd(-70,70),e.y+rnd(-70,70));FX.push({k:'ring',x:e.x,y:e.y,R:120,l:.5,c:'#e8c23a'});if(NUM.length<70)NUM.push({x:e.x,y:e.y-30,v:'孩子們，上來吧',l:1.2,L0:1.2,hurt:1})}
     else{e.ct=3;for(let i=-2;i<=2;i++){eshot(e.x,e.y,a+i*.18,190,'#e8c23a',10,'orb',5);EB[EB.length-1].t='金'}}sfx(180,.2,'triangle',.04,.6);return true;
@@ -1603,7 +1604,7 @@ function curseOpt(){if(P.lvl<8||Math.random()>(G.maxed?.55:.3))return null;const
 const EVT_T=[225,675],RUSH_T=[570,810];
 const EVS={crypt:['dark','toll'],sun:['proc','fire'],tw:['bread','exam'],cn:['lock','power'],xian:['dujie','mijing']};
 const EVN={dark:['燭火將熄','去點亮三座祭壇，不然會越來越暗'],toll:['喪鐘','鐘響時要站在光圈裡'],proc:['狐之嫁入','狐狸的迎親隊伍要經過，從缺口鑽過去'],fire:['夏祭花火','花火會炸到怪，也會炸到你'],
- bread:['福利社搶麵包','下課了！把麵包搶回來'],exam:['段考','考卷發下來了'],lock:['封城','封控區越縮越小，待在圈內'],dujie:['渡劫','天雷一道道劈下來，被劈中三次以內就能突破'],mijing:['秘境開啟','秘境裡長出了靈草，把七株都採回來'],power:['拉閘限電','停電了，撐到恢復供電']};
+ bread:['福利社搶麵包','下課了！把麵包搶回來'],exam:['段考','考卷發下來了'],lock:['封城','封控區越縮越小，待在圈內。怪物也被封在家，動作變慢'],dujie:['渡劫','天雷一道道劈下來，被劈中三次以內就能突破'],mijing:['秘境開啟','秘境裡長出了靈草，把七株都採回來'],power:['拉閘限電','停電了，撐到恢復供電']};
 const QUIZ=[['台灣最高的山是？','玉山','雪山','阿里山','合歡山'],['台北 101 地上有幾層？','101 層','88 層','120 層','99 層'],['珍珠奶茶的珍珠主要是用什麼做的？','樹薯粉','糯米','蒟蒻','西谷米'],
  ['國中會考的最高等級是？','A++','S','A+','優'],['颱風天停班停課是誰宣布的？','各縣市政府','總統府','教育部','各校校長'],['機台上放乖乖，要放什麼顏色？','綠色','紅色','黃色','藍色'],
  ['台北捷運最早通車的是哪一條？','木柵線（現在的文湖線）','淡水線','板南線','新店線'],['sin 30° 等於多少？','1/2','√3/2','1','√2/2'],['〈背影〉的作者是誰？','朱自清','魯迅','胡適','徐志摩']];
@@ -1641,7 +1642,7 @@ function evTick(dt){const v=G.ev;if(!v)return;v.t+=dt;const k=v.k;if(k==='sigil'
       tele(x,y,80,.8,()=>{FX.push({k:'ex',x,y,R:110,l:.45,c});for(let i=0;i<18;i++){const b=i/18*TAU;FX.push({k:'p',x,y,vx:Math.cos(b)*230,vy:Math.sin(b)*230,l:.7,c,sz:4})}query(x,y,90,e=>{hit(e,110+P.lvl*6,0,0,true)});if((P.x-x)**2+(P.y-y)**2<80*80)hurt(12);if(AC&&!muted)INS.noise(AC.destination,AC.currentTime,.4,.05,2500,'lowpass')})}}
   else if(k==='bread'){for(const b of v.items){if(b.got)continue;if((b.x-P.x)**2+(b.y-P.y)**2<30*30){b.got=1;v.got++;P.hp=Math.min(P.max,P.hp+6*P.heal);drop(b.x,b.y,5);sfx(880,.12,'triangle',.04,1.4)}}
     if(v.got===10&&!v.done){v.done=1;v.t=v.L;evReward('福利社的麵包被你掃光了')}}
-  else if(k==='lock'){v.R=Math.max(230,640-v.t*17);v.ht-=dt;const d=Math.hypot(P.x-v.cx,P.y-v.cy);if(d>v.R&&v.ht<=0){v.ht=.5;P.inv=0;hurt(9)}
+  else if(k==='lock'){v.R=Math.max(380,640-v.t*8);v.ht-=dt;const d=Math.hypot(P.x-v.cx,P.y-v.cy);if(d>v.R&&v.ht<=0){v.ht=.6;P.inv=0;hurt(4)}for(const e of E)if(!e.boss)e.sl=Math.max(e.sl||0,.2);
     if(v.t>=v.L-.05&&!v.done){v.done=1;evReward('解封了。沒有人道歉，但有寶箱')}}
   else if(k==='dujie'){G.evL=.78;v.nt-=dt;if(v.nt<=0&&v.t<v.L-1.5){v.nt=2.4;v.n++;const big=v.n%4===0,pts=[[P.x,P.y]];for(let i=0;i<(big?5:2);i++)pts.push([P.x+rnd(-200,200),P.y+rnd(-200,200)]);
       for(const [x,y] of pts){const R=big?95:70;tele(x,y,R,1.1,()=>{FX.push({k:'z',x,y,l:.4,seed:Math.random()*99,ev:1},{k:'ex',x,y,R,l:.35,c:'#bfe6ff'});G.flash=Math.max(G.flash,.08);if((P.x-x)**2+(P.y-y)**2<R*R&&P.inv<=0&&G.buf.shield<=0){hurt(P.max*.12);v.hitN++}query(x,y,R,e=>{if(!e.boss)hit(e,150+P.lvl*8,0,0,true)});if(AC&&!muted)try{INS.noise(AC.destination,AC.currentTime,.5,.06,1200,'lowpass')}catch(_){}})}}
