@@ -1994,7 +1994,7 @@ const QZL={keeper:['燈還亮著，腦袋也還靈光。','年紀大了……燈
 const QZR=[['lvl','多升兩級',()=>{G.pend+=2}],['chest','金色寶箱',()=>{PU.push({k:'chest',x:P.x+40,y:P.y,n:3,gold:1})}],['heal','回滿生命，無敵 5 秒',()=>{P.hp=P.max;G.buf.shield=Math.max(G.buf.shield,5)}],['ult','奧義充滿',()=>{P.ult=100;G.ultCD=0}]];
 function quiz2(){const all=MQZ[G.map],av=all.map((q,i)=>i).filter(i=>!G.qzU.includes(i));if(!av.length)G.qzU=[];const i=av.length?av[Math.floor(Math.random()*av.length)]:Math.floor(Math.random()*all.length),q=all[i];G.qzU.push(i);G.qzQ=q;
   const ans=q.slice(1,5).map((a,j)=>({t:'z',a,ok:j===0})).sort(()=>Math.random()-.5);mode='level';opts=ans;$('lvTitle').textContent=QZN[G.map]+'：'+q[0];$('lvHint').textContent='答對有獎勵，答錯要罰站一下';
-  $('cards').innerHTML=ans.map((o,j)=>`<button class="card" data-i="${j}"><span class="k">${j+1}</span><b>${o.a}</b></button>`).join('');show('levelup');sfx(660,.15,'triangle',.05,1.5);setTimeout(()=>{const b=$('cards').querySelector('button');if(b)b.focus()},30)}
+  $('cards').innerHTML=ans.map((o,j)=>`<button class="card" data-i="${j}"><span class="k">${j+1}</span><b>${o.a}</b></button>`).join('');show('levelup');sfx(660,.15,'triangle',.05,1.5);setTimeout(()=>{const b=$('cards').querySelector('button');if(b)b.focus({preventScroll:true})},30)}
 function quizAns(o){const q=G.qzQ,L=QZL[P.cls]||['答對了！','答錯了……'],nm=CLS[P.cls].n;G.qzQ=null;mode='play';show(null);
   if(o.ok){const r=QZR[Math.floor(Math.random()*QZR.length)];r[2]();G.qzOk=(G.qzOk||0)+1;banner('答對了！獎勵：'+r[1]);toast(`${nm}：「${L[0]}」`);burstFx('#ffd27a');chime()}
   else{P.stuckT=1.5;G.buf.shield=Math.max(G.buf.shield,2);P.xp+=Math.round(P.next*.1);banner('答錯了，罰站 1.5 秒');toast(`${nm}：「${L[1]}」　正解是「${q[1]}」。${q[5]}`);sfx(160,.4,'sawtooth',.04,.6)}
@@ -2035,7 +2035,7 @@ function evStart(k){const v={k,t:0,L:35,done:0};G.ev=v;warn('event',EVN[k][0],EV
 function evToll(v){v.safe=[];v.tt=5;for(let i=0;i<3;i++){const a=Math.random()*TAU,d=rnd(110,300);v.safe.push({x:P.x+Math.cos(a)*d,y:P.y+Math.sin(a)*d,r:72})}}
 function quiz(){const q=QUIZ[Math.floor(Math.random()*QUIZ.length)],ans=q.slice(1).map((a,i)=>({t:'q',a,ok:i===0})).sort(()=>Math.random()-.5);
   mode='level';opts=ans;$('lvTitle').textContent='段考：'+q[0];$('lvHint').textContent='答對了有獎勵，答錯要補考';
-  $('cards').innerHTML=ans.map((o,i)=>`<button class="card" data-i="${i}"><span class="k">${i+1}</span><b>${o.a}</b></button>`).join('');show('levelup');setTimeout(()=>{const b=$('cards').querySelector('button');if(b)b.focus()},30)}
+  $('cards').innerHTML=ans.map((o,i)=>`<button class="card" data-i="${i}"><span class="k">${i+1}</span><b>${o.a}</b></button>`).join('');show('levelup');setTimeout(()=>{const b=$('cards').querySelector('button');if(b)b.focus({preventScroll:true})},30)}
 function evTick(dt){const v=G.ev;if(!v)return;v.t+=dt;const k=v.k;if(k==='sigil'||k==='stars')rlyEvTick(v,dt);
   if(k==='dark'){const lit=v.alt.filter(a=>a.on).length;G.evL=Math.max(.3,1-Math.min(1,v.t/8)*.7)+lit*.22;
     for(const a of v.alt){if(a.on)continue;if((a.x-P.x)**2+(a.y-P.y)**2<48*48){a.p+=dt;if(a.p>=1.2){a.on=1;FX.push({k:'ex',x:a.x,y:a.y,R:140,l:.5,c:'#ffd27a'});for(let i=0;i<6;i++)drop(a.x+rnd(-30,30),a.y+rnd(-30,30),5);sfx(660,.4,'triangle',.05,1.5)}}else a.p=Math.max(0,a.p-dt*.5)}
@@ -2254,7 +2254,7 @@ const cardK=(k,i,t)=>{const ic=cardIc(t||'w',k);return ic?`<span class="k ki"><c
 function openBranch(){const k=G.brQ[0],S=MSK[k],B2=MBR[S.tpl];mode='level';opts=[0,1].map(b=>({t:'r',k,b}));
   $('lvTitle').textContent=S.n+' 5 級：選一個方向';$('lvHint').textContent='分支選了就不能改，兩邊各有代價';
   $('cards').innerHTML=opts.map((o,i)=>`<button class="card fuse" data-i="${i}">${cardK(k,i)}<b>${S.n}・${B2[i][0]}<span>分支</span></b><small>${B2[i][1]}</small></button>`).join('');
-  icoPaint($('cards'));show('levelup');sfx(660,.15,'triangle',.05,1.5);setTimeout(()=>sfx(990,.2,'triangle',.05,1.5),120);setTimeout(()=>{const b=$('cards').querySelector('button');if(b)b.focus()},30)}
+  icoPaint($('cards'));show('levelup');sfx(660,.15,'triangle',.05,1.5);setTimeout(()=>sfx(990,.2,'triangle',.05,1.5),120);setTimeout(()=>{const b=$('cards').querySelector('button');if(b)b.focus({preventScroll:true})},30)}
 function openLevel(){if(mode!=='play')return;if(G.brQ&&G.brQ.length){openBranch();return}mode='level';$('lvTitle').textContent=G.map==='xian'?'修為精進・'+realmOf(P.lvl).n:G.map==='rlyeh'?'又往下潛了 20 尺':G.map==='sun'?'參道上又亮起一盞燈':G.map==='tw'?'段考進步了':G.map==='cn'?'學習強國・打卡成功':'燭火變亮了';$('lvHint').textContent='選一項強化（也可以按數字鍵）';sfx(520,.12,'triangle',.05,1.5);setTimeout(()=>sfx(780,.2,'triangle',.05,1.5),110);
   const c=[],nw=Object.keys(G.w).length,np=Object.keys(G.p).length;
   for(const k in WEP){const l=G.w[k]||0;if(WEP[k].ex&&!l)continue;if(!l&&!skillOk(k,G.map))continue;if(l<WMAX&&(l||nw<SLOTS+G.xslot))c.push({t:'w',k,l,wt:l?(WEP[k].ex?5:4):2})}
@@ -2277,7 +2277,7 @@ function openLevel(){if(mode!=='play')return;if(G.brQ&&G.brQ.length){openBranch(
       if(own.length)hint='<br><em class="fzk">融合：'+own.map(k=>`${WEP[k].n}（${G.w[k]}/10 級）→「${FUSE[k].n}」`).join('、')+'</em>';else if(fs.length)hint='<br>可搭配：'+fs.map(k=>WEP[k].n).join('、')+'（都還沒帶）'}
     const pr=o.t==='p'?Object.keys(G.w).filter(k=>FUSE[k]&&FUSE[k].p===o.k&&!G.evo[k]).map(k=>WEP[k].n):o.t==='w'&&FUSE[o.k]&&!G.evo[o.k]&&G.p[FUSE[o.k].p]?[PAS[FUSE[o.k].p].n]:[];
     return `<button class="card${ex?' exw':''}${pr.length?' pair':''}" data-i="${i}"${pr.length?` aria-description="可以跟你的${pr.join('、')}融合"`:''}>${pr.length?`<span class="pairB" aria-hidden="true"><i></i>可跟${pr.join('、')}融合</span>`:''}${cardK(o.k,i,o.t)}<b>${D.n}${tag}</b><small>${o.t==='w'?(o.l?D.u:D.d):D.d}${hint}</small></button>`}).join('');
-  icoPaint($('cards'));show('levelup');setTimeout(()=>{const b=$('cards').querySelector('button');if(b)b.focus()},30)}
+  icoPaint($('cards'));show('levelup');setTimeout(()=>{const b=$('cards').querySelector('button');if(b)b.focus({preventScroll:true})},30)}
 function choose(i){const o=opts[i];if(!o||mode!=='level')return;
   if(o.t==='r'){G.brQ.shift();G.br[o.k]='ab'[o.b];const S=MSK[o.k];banner(S.n+'・'+MBR[S.tpl][o.b][0]);burstFx(S.c);chime();G.hs=Math.max(G.hs||0,.05);kit();mode='play';show(null);if(G.pend>0||G.brQ.length)openLevel();return}
   if(o.t==='z'){quizAns(o);return}
@@ -2299,7 +2299,7 @@ function kit(){const dots=l=>'●'.repeat(l)+'○'.repeat(5-l);
 /* ---------- screens ---------- */
 let codexBack='title';
 const SCR=['title','maps','classes','levelup','paused','over','codex','won','gacha','saveS'];
-let lvShownAt=0;function show(id){if(id==='over'&&$('over').hidden){$('over').classList.add('lock');setTimeout(()=>$('over').classList.remove('lock'),800)}if(id==null||id==='title'||id==='classes')try{unzoom()}catch(e){}if(id==='levelup'&&$('levelup').hidden)lvShownAt=performance.now();for(const s of SCR)$(s).hidden=s!==id;$('bgart').hidden=!['title','maps','classes','gacha','saveS'].includes(id)&&!(id==='codex'&&codexBack==='title');$('hud').hidden=['title','maps','classes','gacha','saveS'].includes(id)||(id==='codex'&&codexBack==='title')}
+let lvShownAt=0;function show(id){if(id==='over'&&$('over').hidden){$('over').classList.add('lock');setTimeout(()=>$('over').classList.remove('lock'),800)}if(id==null||id==='title'||id==='classes')try{unzoom()}catch(e){}if(id==='levelup'&&$('levelup').hidden)lvShownAt=performance.now();if(['over','won','levelup','paused'].includes(id)&&$(id).hidden){const el=$(id);el.scrollTop=0;for(const t of el.querySelectorAll('*'))if(t.scrollTop)t.scrollTop=0}for(const s of SCR)$(s).hidden=s!==id;$('bgart').hidden=!['title','maps','classes','gacha','saveS'].includes(id)&&!(id==='codex'&&codexBack==='title');$('hud').hidden=['title','maps','classes','gacha','saveS'].includes(id)||(id==='codex'&&codexBack==='title')}
 function openCodex(from){codexBack=from;const cm=from==='paused'&&G&&MAPS[G.map]?G.map:null,on=m=>!cm||m===cm,cM=k=>{const c=CLS[k];if(k==='cdman')return cm||'crypt';return c.jp?'sun':c.tw?'tw':c.cn?'cn':c.xn?'xian':c.rl?'rlyeh':'crypt'},li=(b,s,sm,ic)=>`<li${ic?' class="pic"':''}>${ic?`<canvas class="ic" width="96" height="96" data-ic="${ic}" aria-hidden="true"></canvas>`:''}<div><b>${b}</b>${s?`<span>${s}</span>`:''}<small>${sm}</small></div></li>`;
   $('codexBody').innerHTML=`${cm?`<p class="lore">遊戲中只顯示這張地圖（${MAPS[cm].n}）的資料。完整圖鑑請從標題畫面打開。</p>`:''}<h3>角色</h3><p class="lore">每個角色都有自己的故事。地圖限定角色只能在自己的地圖選。</p><ul class="cx">${Object.keys(CLS).filter(k=>(k!=='cdman'||store.get('cdPlay',false))&&on(cM(k))).map(k=>li(CLS[k].n,k==='cdman'?'隱藏・金手指':CLS[k].jp?'日之國':CLS[k].tw?'台灣學校':CLS[k].cn?'阿共國':CLS[k].xn?'修仙界':CLS[k].rl?'拉萊耶':'地窖',(BIO[k]?BIO[k][0]+`<br><i style="color:var(--bone);font-style:normal">「${BIO[k][1]}」</i>`:CLS[k].d),'c:'+k)).join('')}</ul>
   <h3>職業奧義</h3><p class="lore">擊殺怪物會累積奧義，精英怪和王給得特別多。集滿後按空白鍵或右下角按鈕施放。放完之後 15 秒內不會再累積。每個角色的奧義都有自己的畫面特效。</p><ul class="cx">${Object.keys(CLS).filter(k=>(k!=='cdman'||store.get('cdPlay',false))&&on(cM(k))).map(k=>li(CLS[k].u,CLS[k].n+(k==='cdman'?'・隱藏':CLS[k].jp?'・日之國限定':CLS[k].tw?'・台灣學校限定':CLS[k].cn?'・阿共國限定':CLS[k].xn?'・修仙界限定':CLS[k].rl?'・拉萊耶限定':''),CLS[k].ud+(CLS[k].fav?`（愛用：${IT[CLS[k].fav[0]].n}、${(SNACK[CLS[k].fav[1]]||CNS[CLS[k].fav[1]])[0]}）`:''),'u:'+k)).join('')}</ul>
@@ -2554,10 +2554,10 @@ function openClasses(){mode='title';const M=MAPS[selMap],last=store.get('candleC
 function start(cls){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}else{try{AC.resume()}catch(e){}}
   store.set('candleCls',cls);store.set('candleMap',selMap);reset(cls,selMap);pasNames(G.map);kit();mode='play';show(null);banner(CLS[cls].n+'，撐住');if(BIO[cls])setTimeout(()=>{if(mode==='play'&&G.t<4)toast(`${CLS[cls].n}：「${BIO[cls][1]}」`)},900);if(selMap==='tw')setTimeout(bell,400);bgmStart(G.map);sfx(330,.4,'triangle',.05,2);
   G.aura=store.get('candleAura','none');const gs=gwPick(G.map),gst=gwStars();if(gs&&GW[gs]&&(GW[gs].m===G.map||GW[gs].m==='all')&&gst[gs]>0){G.gw=gs;G.gwc=gwCfg(gs,gst[gs]);G.gws={t:.6,a:0,b:[],r:[],w:[],bm:null};G.gwIn=3.9}}
-function pause(on){if(on&&mode==='play'){mode='pause';show('paused');$('resumeB').focus()}else if(!on&&mode==='pause'){mode='play';show(null)}}
+function pause(on){if(on&&mode==='play'){mode='pause';show('paused');$('resumeB').focus({preventScroll:true})}else if(!on&&mode==='pause'){mode='play';show(null)}}
 function wonPrompt(){mode='won';const M=MAPS[G.map];
   $('wonL').textContent=`${CLS[P.cls].n}${/[0-9A-Za-z]$/.test(CLS[P.cls].n)?' ':''}在 ${fmt(G.t)} 打倒了${ET[M.bosses[1]].name}，這局已經算通關。要現在結算，還是繼續撐下去，看看能活多久？`+(G.cdNew?'　打倒他的那一刻，西南方的天空好像有什麼東西起飛了……':'');
-  show('won');setTimeout(()=>$('contB').focus(),50)}
+  show('won');setTimeout(()=>$('contB').focus({preventScroll:true}),50)}
 function finish(win){if(mode==='over')return;win=win||!!G.won;mode='over';bgmStop();const M=MAPS[G.map];
   const rec={t:Math.floor(G.t),lvl:P.lvl,kills:G.kills,win,cls:P.cls,map:G.map};const bests=store.get('candleBests',{}),best=bests[G.map];
   const better=!best||(win&&!best.win)||(win===best.win&&(win?rec.t<best.t:rec.t>best.t));
@@ -2567,7 +2567,7 @@ function finish(win){if(mode==='over')return;win=win||!!G.won;mode='over';bgmSto
   if(G.cdKill)$('overL').textContent=`${CLS[P.cls].n}${/[0-9A-Za-z]$/.test(CLS[P.cls].n)?' ':''}在${M.n}撐到了 ${fmt(G.t)}，然後成都超人從天而降。他拍了拍肩上的灰，說你在成都只算是一個……蘿莉。${win?'（這局仍然算通關。）':''}獲得：紫色勳章（毫無用處）。`;
   $('overS').innerHTML=[[fmt(G.t),'存活時間'],[lvName(P.lvl).replace('Lv ',''),G.map==='xian'?'境界':G.map==='rlyeh'?'深度':'等級'],[G.kills,'擊殺'],[Math.round(G.dealt).toLocaleString(),'總傷害'],[G.chests,'打開的遺物箱'],[G.fused,'融合與覺醒'],[G.ults,'施放奧義'],[G.items,'撿到的道具']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
   const earn=Math.floor(G.t/45)*2+Math.floor(G.kills/150)+(win?20:0)+(G.cdKill?30:0)+(G.cm?Math.min(30,G.cm.tears):0);if(earn>0){store.set('candleTears',tears()+earn);$('overL').textContent+=`　獲得燭淚 +${earn}（共 ${tears()}），可以去抽卡。`}
-  show('over');sfx(win?660:120,.8,win?'triangle':'sawtooth',.06,win?1.5:.3);setTimeout(()=>$('againB').focus(),50);bestLine()}
+  show('over');sfx(win?660:120,.8,win?'triangle':'sawtooth',.06,win?1.5:.3);setTimeout(()=>$('againB').focus({preventScroll:true}),50);bestLine()}
 function bestLine(){const bs=store.get('candleBests',{}),s=Object.keys(MAPS).filter(m=>bs[m]).map(m=>{const b=bs[m],c=CLS[b.cls]?CLS[b.cls].n:'';return `${MAPS[m].n}：${b.win?fmt(b.t)+' 通關':'撐到 '+fmt(b.t)}（${c}，${lvName(b.lvl,m)}）`});
   $('bestT').textContent=s.length?'最佳紀錄　'+s.join('　'):'第一次來？蠟燭只有一根，別浪費。'}
 bestLine();
@@ -3541,7 +3541,7 @@ const vibL=()=>{$('vibB').textContent='手機震動：'+(store.get('candleVib',t
 $('g1').addEventListener('click',()=>gPull(1));$('gInv').addEventListener('click',e=>{const b=e.target.closest('.gcard');if(!b)return;gSel=b.dataset.k;gRender();const n=$('gInv').querySelector(`[data-k="${gSel}"]`);if(n)n.focus()});$('gDet').addEventListener('click',e=>{const b=e.target.closest('.gx');if(b&&!b.disabled)gSwap(b.dataset.x)});$('gAura').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)gAuraPick(b.dataset.a)});$('g10').addEventListener('click',()=>gPull(10));
 $('gBan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gBan=b.dataset.m;$('gRes').innerHTML='';$('gMsg').textContent='';gRender()});
 $('gwSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;store.set('gwSel',b.dataset.g);store.set('gwOff',!b.dataset.g);gwSegRender()});$('codexP').addEventListener('click',()=>openCodex('paused'));
-$('codexClose').addEventListener('click',()=>{show(codexBack);if(codexBack==='paused')$('resumeB').focus()});
+$('codexClose').addEventListener('click',()=>{show(codexBack);if(codexBack==='paused')$('resumeB').focus({preventScroll:true})});
 $('againB').addEventListener('click',()=>start(P.cls));
 $('menuB').addEventListener('click',()=>{mode='title';reset(store.get('candleCls','keeper'),selMap);show('title');bestLine()});
 $('quitB').addEventListener('click',()=>finish(false));
