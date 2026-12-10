@@ -97,6 +97,7 @@ p{margin:12px 0}
 .card small{color:var(--mute);font-size:14px}.card small em.fzk{font-style:normal;color:var(--gold)}
 .card.fuse{border-color:#c9a23a;background:linear-gradient(135deg,#3a2a18,#2a2030)}.card.fuse b span,.card.fuse .k{color:var(--gold)}
 .card.exw{border-color:#b0507a}
+.card{position:relative}.card.pair{border-color:#ff4d5e;box-shadow:0 0 0 1px #ff4d5e55,0 0 16px #ff4d5e33}.pairB{position:absolute;right:10px;top:-10px;display:flex;align-items:center;gap:5px;padding:2px 9px 2px 6px;border-radius:999px;background:#c8243a;color:#fff;font:800 12px/1.4 "Noto Sans TC",sans-serif;box-shadow:0 2px 6px #0008;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pairB i{flex:none;width:8px;height:8px;border-radius:50%;background:#fff;animation:pairP 1s ease-in-out infinite alternate}@keyframes pairP{from{opacity:.4}to{opacity:1}}@media (prefers-reduced-motion:reduce){.pairB i{animation:none}}
 .cxnav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.cxnav button{font:inherit;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--edge);background:#2a2030;color:var(--bone);cursor:pointer}
 .cxtop{position:fixed;right:16px;bottom:18px;z-index:30;box-shadow:0 4px 14px #0008}
 .card.brk{border-color:#5fd4c4;background:linear-gradient(135deg,#183030,#2a2030)}
@@ -2225,7 +2226,8 @@ function openLevel(){if(mode!=='play')return;if(G.brQ&&G.brQ.length){openBranch(
     let hint='';if(ex&&!G.evo[o.k])hint=`<br>滿 10 級自動覺醒成「${D.aw}」`;else if(o.t==='w'&&FUSE[o.k]&&!G.evo[o.k]){const fp=FUSE[o.k].p,hv=G.p[fp];hint=`<br>滿 10 級＋${PAS[fp].n}${hv?'<em class="fzk">（已有 ✓）</em>':'（還沒有）'} 可融合成「${FUSE[o.k].n}」`}
     else if(o.t==='p'){const fs=Object.keys(FUSE).filter(k=>FUSE[k].p===o.k&&!G.evo[k]&&skillOk(k,G.map)),own=fs.filter(k=>G.w[k]);
       if(own.length)hint='<br><em class="fzk">融合：'+own.map(k=>`${WEP[k].n}（${G.w[k]}/10 級）→「${FUSE[k].n}」`).join('、')+'</em>';else if(fs.length)hint='<br>可搭配：'+fs.map(k=>WEP[k].n).join('、')+'（都還沒帶）'}
-    return `<button class="card${ex?' exw':''}" data-i="${i}">${cardK(o.k,i,o.t)}<b>${D.n}${tag}</b><small>${o.t==='w'?(o.l?D.u:D.d):D.d}${hint}</small></button>`}).join('');
+    const pr=o.t==='p'?Object.keys(G.w).filter(k=>FUSE[k]&&FUSE[k].p===o.k&&!G.evo[k]).map(k=>WEP[k].n):o.t==='w'&&FUSE[o.k]&&!G.evo[o.k]&&G.p[FUSE[o.k].p]?[PAS[FUSE[o.k].p].n]:[];
+    return `<button class="card${ex?' exw':''}${pr.length?' pair':''}" data-i="${i}"${pr.length?` aria-description="可以跟你的${pr.join('、')}融合"`:''}>${pr.length?`<span class="pairB" aria-hidden="true"><i></i>可跟${pr.join('、')}融合</span>`:''}${cardK(o.k,i,o.t)}<b>${D.n}${tag}</b><small>${o.t==='w'?(o.l?D.u:D.d):D.d}${hint}</small></button>`}).join('');
   icoPaint($('cards'));show('levelup');setTimeout(()=>{const b=$('cards').querySelector('button');if(b)b.focus()},30)}
 function choose(i){const o=opts[i];if(!o||mode!=='level')return;
   if(o.t==='r'){G.brQ.shift();G.br[o.k]='ab'[o.b];const S=MSK[o.k];banner(S.n+'・'+MBR[S.tpl][o.b][0]);burstFx(S.c);chime();G.hs=Math.max(G.hs||0,.05);kit();mode='play';show(null);if(G.pend>0||G.brQ.length)openLevel();return}
