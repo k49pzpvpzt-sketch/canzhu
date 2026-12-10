@@ -362,7 +362,7 @@ const fmt=t=>{t=Math.max(0,Math.floor(t));return String(Math.floor(t/60)).padSta
 const TAU=Math.PI*2;
 
 /* ---------- audio ---------- */
-let AC=null,muted=!!store.get('candleMute',false),lastHitS=0;
+const COARSE=matchMedia('(pointer:coarse)').matches;let AC=null,muted=!!store.get('candleMute',false),lastHitS=0;
 function OUT(){if(!AC.__m){try{const c=AC.createDynamicsCompressor();c.threshold.value=-16;c.knee.value=12;c.ratio.value=5;c.attack.value=.003;c.release.value=.2;c.connect(AC.destination);AC.__m=c}catch(e){return AC.destination}}return AC.__m}
 const SFXW={t:0,n:0};function sfxCap(){const n=AC.currentTime;if(n-SFXW.t>.06){SFXW.t=n;SFXW.n=0}return ++SFXW.n>7}
 function sfx(f,d=.08,type='square',v=.04,slide=0){if(!AC||muted)return;if(sfxCap())return;
@@ -3299,7 +3299,7 @@ const SWC={};function sw(id,v){v=Math.round(v*2)/2;if(SWC[id]!==v){SWC[id]=v;$(i
 function hud(){sw('xpf',P.xp/P.next*100);rlyHud();sw('hpf',P.hp/P.max*100);{const hb=$('hpb'),pc=Math.max(0,P.hp/P.max*100);if(hud.pc===undefined||Math.abs(pc-hud.pc)>.3){if(pc>(hud.pc||0)+.5){hb.classList.add('heal');clearTimeout(hud.ht);hud.ht=setTimeout(()=>hb.classList.remove('heal'),250)}$('hpl').style.width=pc+'%';hud.pc=pc;hb.setAttribute('aria-valuenow',Math.round(pc));hb.classList.toggle('low',pc<30);const seg=Math.max(4,Math.min(25,2000/P.max));hb.style.setProperty('--seg',seg+'%')}}
   const s=`${Math.ceil(P.hp)}|${P.max}|${fmt(G.t)}|${P.lvl}|${G.kills}`;if(s!==hudLast){hudLast=s;$('hpt').textContent=`${Math.ceil(P.hp)} / ${P.max}`;$('clock').textContent=fmt(G.t);$('lvn').textContent=lvName(P.lvl);$('kn').textContent='擊殺 '+G.kills}
   const b=G.boss||(G.miniB&&!G.miniB.dead?G.miniB:null);$('boss').hidden=!b;if(b){$('bossN').textContent=b.type==='zxz'&&G.t%7<1.4?'404：該內容已被刪除':(b.mini?'小王・':'')+(ET[b.type].name||MOBN[b.type][0]);sw('bossF',Math.max(0,b.hp/b.mhp*100))}
-  const u=$('ultB'),up=Math.floor(P.ult);if(SWC.u!==up){SWC.u=up;u.style.setProperty('--p',up)}u.classList.toggle('full',up>=100);$('ultP').textContent=up>=100?'空白鍵':up+'%';
+  const u=$('ultB'),up=Math.floor(P.ult);if(SWC.u!==up){SWC.u=up;u.style.setProperty('--p',up)}u.classList.toggle('full',up>=100);{const cd=G.ultCD>0?Math.ceil(G.ultCD):0,tx=up>=100?(COARSE?'施放':'空白鍵'):cd?'冷卻 '+cd:up+'%';if(SWC.ut!==tx){SWC.ut=tx;$('ultP').textContent=tx}}
   const parts=[];if(G.fz)parts.push(['fz',MAPS[G.map].fz]);else if(G.fzT>0&&G.fzT-G.t<=30&&G.fzT>G.t)parts.push(['fz','狂暴倒數 '+Math.ceil(G.fzT-G.t)]);
   if(G.frz>0)parts.push(['frz','時間停止 '+G.frz.toFixed(1)]);for(const k in BUFF)if(G.buf[k]>0)parts.push([k,BUFF[k].n+' '+G.buf[k].toFixed(1)]);
   for(const [k,n] of [['angel','天使'],['meteor','隕石'],['barrage','銀彈'],['clones','分身'],['smoke','煙玉'],['cannonU','艦砲'],['petal','櫻吹雪'],['rain','飛刃'],['moto','機車'],['boba','珍奶'],['cram','熬夜'],['mates','全班'],['typh','颱風'],['panda','熊貓'],['allin','梭哈'],['lazyU','擺爛'],['paperU','白紙'],['swordR','萬劍'],['jinshen','金身'],['leijie','雷劫'],['fengyin','封印'],['jindan','金丹']])if(G[k]>0)parts.push(['ult',n+' '+G[k].toFixed(1)]);
