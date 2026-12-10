@@ -87,8 +87,9 @@ p{margin:12px 0}
 .alt{width:100%;min-height:48px;margin-top:10px;border:1px solid var(--edge);border-radius:14px;background:transparent;color:var(--bone);font:700 16px "Noto Sans TC",sans-serif;cursor:pointer}
 .best{font-size:14px;color:var(--mute);margin-top:14px;text-align:center}
 .cards{display:grid;gap:10px;margin-top:14px}
+.tbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 14px}.tbtn .go,.tbtn .best{grid-column:1/-1}.tbtn .alt{margin:0}.tbtn .best:empty{display:none}
 #over.lock button{pointer-events:none;opacity:.55;transition:opacity .2s}#over button{transition:opacity .25s}
-@media(orientation:landscape) and (max-height:520px){#levelup .tab{width:min(1100px,100%);padding:12px 16px;max-height:calc(100dvh - 16px)}#levelup .scr,#levelup{padding:8px}#levelup h2{font-size:20px;margin:0}#lvHint{font-size:13px}#levelup .cards{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}#levelup .card{grid-template-columns:1fr;justify-items:start;padding:10px;align-content:start}#levelup .card .k{grid-row:auto}#levelup .card .k.ki,#levelup .card .k.ki canvas{width:44px;height:44px}#levelup .card b{font-size:16px}#levelup .card small{font-size:12.5px;line-height:1.4}#paused .tab{width:min(760px,100%);padding:14px 20px}#paused h2{font-size:22px;margin:0}#paused .lore{margin:2px 0 8px}#paused .tab{display:grid;grid-template-columns:1fr 1fr;gap:8px}#paused h2,#paused .lore,#paused .go{grid-column:1/-1}#paused .alt{margin-top:0;min-height:42px}#paused .go{min-height:48px}#over .tab{width:min(980px,100%);padding:12px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:center}#over h2,#over .lore,#over .stats,#over .credit{grid-column:1/-1}#over h2{font-size:22px;margin:0}#over .lore{margin:0;font-size:13px}#over .stats{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:4px 0}#over .stats div{padding:5px 8px}#over .stats b{font-size:17px}#over .stats span{font-size:11px}#over .go,#over .alt{margin:0;min-height:46px;font-size:16px;letter-spacing:1px}#over .credit{display:none}#gacha .tab{padding:12px 18px}#gacha h2{font-size:22px;margin:0}#gacha .codex-head+.lore{font-size:12px;line-height:1.45;margin:4px 0 6px}#gacha .seg button{min-height:36px;padding:4px 10px}#gacha .gwal b{font-size:24px}}
+@media(orientation:landscape) and (max-height:520px){#levelup .tab{width:min(1100px,100%);padding:12px 16px;max-height:calc(100dvh - 16px)}#levelup .scr,#levelup{padding:8px}#levelup h2{font-size:20px;margin:0}#lvHint{font-size:13px}#levelup .cards{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}#levelup .card{grid-template-columns:1fr;justify-items:start;padding:10px;align-content:start}#levelup .card .k{grid-row:auto}#levelup .card .k.ki,#levelup .card .k.ki canvas{width:44px;height:44px}#levelup .card b{font-size:16px}#levelup .card small{font-size:12.5px;line-height:1.4}#paused .tab{width:min(760px,100%);padding:14px 20px}#paused h2{font-size:22px;margin:0}#paused .lore{margin:2px 0 8px}#paused .tab{display:grid;grid-template-columns:1fr 1fr;gap:8px}#paused h2,#paused .lore,#paused .go{grid-column:1/-1}#paused .alt{margin-top:0;min-height:42px}#paused .go{min-height:48px}#title .tab{width:min(1100px,100%);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);column-gap:22px;align-items:start;padding:14px 20px}#title .keyart{display:none}#title h1{grid-column:1;grid-row:1;margin:0;font-size:44px}#title .tbtn{grid-column:1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:8px}#title .tbtn .go{grid-column:1/-1;min-height:48px}#title .tbtn .alt{margin:0;min-height:40px}#title .tbtn .best{grid-column:1/-1}#title .lore{grid-column:2;grid-row:1;margin:0 0 6px;font-size:13px}#title .how{grid-column:2;grid-row:2;font-size:12.5px}#over .tab{width:min(980px,100%);padding:12px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:center}#over h2,#over .lore,#over .stats,#over .credit{grid-column:1/-1}#over h2{font-size:22px;margin:0}#over .lore{margin:0;font-size:13px}#over .stats{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:4px 0}#over .stats div{padding:5px 8px}#over .stats b{font-size:17px}#over .stats span{font-size:11px}#over .go,#over .alt{margin:0;min-height:46px;font-size:16px;letter-spacing:1px}#over .credit{display:none}#gacha .tab{padding:12px 18px}#gacha h2{font-size:22px;margin:0}#gacha .codex-head+.lore{font-size:12px;line-height:1.45;margin:4px 0 6px}#gacha .seg button{min-height:36px;padding:4px 10px}#gacha .gwal b{font-size:24px}}
 .card{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;text-align:left;width:100%;padding:14px;border-radius:14px;border:1px solid var(--edge);background:#2a2030;color:var(--bone);cursor:pointer;font:inherit}
 .card:hover{border-color:var(--soul)}
 .card .k{grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#0006;color:var(--soul);font-weight:900}
@@ -219,6 +220,14 @@ button.gcard{cursor:pointer}button.gcard:hover{transform:translateY(-2px)}
   <div class="tab">
     <div class="keyart" aria-hidden="true"></div>
     <h1>殘燭<small>地窖倖存者</small></h1>
+    <div class="tbtn">
+    <button class="go" id="startB">點燃蠟燭</button>
+    <button class="alt" id="gachaB">抽卡</button>
+    <button class="alt" id="codexB">圖鑑</button>
+    <button class="alt" id="saveB">備份存檔</button>
+    <button class="alt" id="cheatB">金手指</button>
+    <div class="best" id="bestT"></div>
+    </div>
     <p class="lore">守夜人的最後一根蠟燭還在燒。地窖深處的亡者醒了，日之國的百鬼在夜裡遊行，台灣某間學校的晚自習燈還亮著；阿共國的監視器一盞盞轉過來，修仙界的魔修出了山門，拉萊耶從海底浮了上來。撐下去，直到你把牠們的主人拖進光裡。</p>
     <div class="how">
       <b>移動</b><span>WASD 或方向鍵；手機按住畫面任一處拖動</span>
@@ -228,12 +237,6 @@ button.gcard{cursor:pointer}button.gcard:hover{transform:translateY(-2px)}
       <b>抽卡</b><span>每局結束拿到燭淚，可以抽各地圖的限定武器，帶進對應的地圖用一場</span>
       <b>目標</b><span>7:30 和 15:00 各出現一隻王，打倒第二隻就算通關，之後可以選擇繼續撐下去；怪物會隨時間越來越強、越來越多，你打得越快牠們來得越兇；開局 3 分鐘後別一直站著不動，腳下的黑影會吞掉你（躺平青年除外）</span>
     </div>
-    <button class="go" id="startB">點燃蠟燭</button>
-    <button class="alt" id="gachaB">抽卡</button>
-    <button class="alt" id="codexB">圖鑑</button>
-    <button class="alt" id="saveB">備份／還原紀錄</button>
-    <button class="alt" id="cheatB">金手指</button>
-    <div class="best" id="bestT"></div>
   </div>
 </div>
 
