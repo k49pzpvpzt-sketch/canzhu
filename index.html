@@ -952,7 +952,7 @@ function mapW(dt,w,v,cd,A){
       if(br==='a')dirs=dirs.flatMap(a=>[a-.3,a,a+.3]);const dm=(16+6*L)*(ev?1.5:1)*(br==='a'?.5:br==='b'?1.15:1),sz=16*A*(ev?1.3:1)*(br==='a'?.8:1);
       for(const a of dirs){const o={k:'mwave',ev,c:S.c,c2:S.c2,x:P.x,y:P.y,vx:Math.cos(a)*430,vy:Math.sin(a)*430,dmg:dm,pierce:99,l:.85,sz,gr:30*A,hit:new Set()};if(br==='b'){o.boom=1;o.age=0;o.l=1.8;o.hit=new Map();o.sz*=1.5;o.gr=0}B.push(o)}sfx(1500,.1,'sawtooth',.025,.35)}
     else if(S.tpl==='chain'){if(!ready(k,dt))continue;const t0=nearest(P.x,P.y,420);if(!t0){G.wt[k]=.15;continue}G.wt[k]=Math.max(.55,1.6-.08*L)*cd;
-      const br=brOf(k),n=((3+Math.floor(L/2))*(ev?2:1))+(br==='a'?3:br==='b'?-1:0),hs=new Set(),pts=[{x:P.x,y:P.y-10}],dmg=(13+5*L)*(ev?1.3:1)*(br?.85:1);let c=t0;const rt=hasT('root');
+      const br=brOf(k),n=((3+Math.floor(L/2))*(ev?2:1))+(br==='a'?3:br==='b'?-1:0),hs=new Set(),pts=[{x:P.x,y:P.y-10}],dmg=(20+7.5*L)*(ev?1.3:1)*(br?.85:1);let c=t0;const rt=hasT('root');
       for(let i=0;i<n&&c;i++){hs.add(c);pts.push({x:c.x,y:c.y});const cx=c.x,cy=c.y;let sm=1;if(rt&&c.root>G.t){sm=2;synHit('webfire')}hit(c,dmg*(1-i*.04)*sm);
         if(br==='b'){query(cx,cy,40*A,o=>{if(o!==c)hit(o,dmg*.18)});if(FX.length<500)FX.push({k:'ex',x:cx,y:cy,R:40*A,l:.22,c:S.c})}
         if(ev&&i%2===0)FX.push({k:'w',elec:1,x:cx,y:cy,r:38*A,dps:10+3*L,l:1.8*P.dur,L0:1.8*P.dur,tk:0});c=nearest(cx,cy,170*A,hs)}
@@ -969,8 +969,8 @@ function mapW(dt,w,v,cd,A){
         FX.push({k:'pb',vis:S.vis,x,y,R:(62+5*L)*A*(ev?1.2:1)*mR,dmg:(20+7.5*L)*mD,l:br==='b'?.5+i*.06:l,L0:br==='b'?.5+i*.06:l,fire:S.vis==='meteor',met:1,stn:br==='a',onEnd:boomP,c:S.c})}sfx(200,.3,'sawtooth',.03,.4)}
     else if(S.tpl==='bell'){G.bk=k;const mx=(ev?2:1)+(brOf(k)==='b'?1:0);G.bell=G.bell||0;if(G.bell<mx){G.bellT=(G.bellT||0)-dt;if(G.bellT<=0){G.bell++;G.bellT=Math.max(3.5,10-.55*L)*cd*(brOf(k)==='a'?1.2:1);FX.push({k:'ring',x:P.x,y:P.y,R:40,l:.35,c:S.c});sfx(880,.3,'sine',.03,1)}}}
     else if(S.tpl==='root'){if(!ready(k,dt))continue;const br=brOf(k);G.wt[k]=Math.max(1.2,3-.12*L)*cd;const n=Math.floor((2+L/2)*(ev?1.6:1))-(br==='a'?1:0),c=E.filter(e=>!e.dead&&!(e.root>G.t)&&(e.x-P.x)**2+(e.y-P.y)**2<380*380),tt=(1.3+.08*L)*P.dur;
-      for(let i=0;i<n&&c.length;i++){const e=c.splice(Math.floor(Math.random()*c.length),1)[0],d=e.boss?tt:tt*(e.elite?.4:1);if(e.boss)e.sl=tt;else{e.stun=Math.max(e.stun||0,d);e.root=G.t+d}if(br==='a')e.thorn=G.t+d;if(br==='b'){e.spr={vis:S.vis,c:S.c,c2:S.c2,d:d*.6,dps:(9+4*L)*(ev?1.5:1)}}
-        FX.push({k:'vine',vis:S.vis,c:S.c,c2:S.c2,e,x:e.x,y:e.y,r:e.r,l:Math.max(.6,d),L0:Math.max(.6,d),dps:(9+4*L)*(ev?1.5:1),tk:0});if(ev)P.hp=Math.min(P.max,P.hp+1)}sfx(260,.15,'triangle',.03,.6)}
+      for(let i=0;i<n&&c.length;i++){const e=c.splice(Math.floor(Math.random()*c.length),1)[0],d=e.boss?tt:tt*(e.elite?.4:1);if(e.boss)e.sl=tt;else{e.stun=Math.max(e.stun||0,d);e.root=G.t+d}if(br==='a')e.thorn=G.t+d;if(br==='b'){e.spr={vis:S.vis,c:S.c,c2:S.c2,d:d*.6,dps:(14+6*L)*(ev?1.5:1)}}
+        FX.push({k:'vine',vis:S.vis,c:S.c,c2:S.c2,e,x:e.x,y:e.y,r:e.r,l:Math.max(.6,d),L0:Math.max(.6,d),dps:(14+6*L)*(ev?1.5:1),tk:0});if(ev)P.hp=Math.min(P.max,P.hp+1)}sfx(260,.15,'triangle',.03,.6)}
     else if(S.tpl==='vortex'){if(!ready(k,dt))continue;const br=brOf(k);G.wt[k]=Math.max(3,6.5-.3*L)*cd*(br==='a'?1.2:1);const base=Math.atan2(P.dy,P.dx),R=(75+5*L)*A*(ev?1.2:1)*(br==='a'?1.3:br==='b'?.85:1),l=(2.2+.12*L)*P.dur;
       for(const o of ev?[-.9,.9]:[0]){const x=P.x+Math.cos(base+o)*(R+60),y=P.y+Math.sin(base+o)*(R+60);FX.push({k:'xvort',vis:S.vis,c:S.c,c2:S.c2,x,y,R,pull:br==='a'?2:1,fol:br==='b'?{x:x-P.x,y:y-P.y}:null,dps:(8+3.5*L)*(ev?2:1),l,L0:l,tk:0,bd:20+7*L,onEnd:f=>boomP({x:f.x,y:f.y,R:f.R,dmg:f.bd,c:f.c})})}sfx(160,.4,'sine',.04,.5)}
     else if(S.tpl==='pair'){const pc=pairCfg(k),n=pc.n,sp=pc.sp,r=pc.r,sz=13*A*(ev?1.3:1)*pc.big,dmg=(8+3.5*L)*(ev?1.6:1)*pc.dm;
@@ -1026,13 +1026,13 @@ const NT={
      ntLine(ox,oy,P.x,P.y,28*P.area,e=>{if(D.hit.has(e))return;D.hit.add(e);hit(e,D.dm,D.ux*25,D.uy*25);ntSpark(e.x,e.y,MSK[D.k].c,3)});ntFx({k:D.k,v:'slash',x0:ox,y0:oy,x1:P.x,y1:P.y,l:.35,L0:.35,c:MSK[D.k].c});
      if(D.go>=D.len-.1){G.dashK=null;const k=D.k,ev=G.evo[k];if(brOf(k)==='b'){const R=90*P.area;query(P.x,P.y,R,e=>hit(e,D.dm));ntFx({k,v:'spin',x:P.x,y:P.y,R,l:.35,L0:.35,c:MSK[k].c})}
        if(ev)FX.push({k:'w',x:(D.x0+P.x)/2,y:(D.y0+P.y)/2,r:D.len*.45,dps:D.dm*.3,l:2*P.dur,L0:2*P.dur,tk:0})}}},
- cone:{f(k,S,L,ev,br,A,cd){const d=fdir(),rng=(120+8*L)*A*(br==='a'?1.3:br==='b'?.6:1),ha=br==='a'?.32:br==='b'?Math.PI:.52;G.cone=G.cone||{};G.cone[k]={a:d.a,rng,ha};if(!ready(k,DT))return;G.wt[k]=.2*cd;
-   const dm=(4.5+1.9*L)*(ev?1.6:1)*(br==='a'?1.4:br==='b'?.55:1),fz=ev&&(G.t%2<.2);
+ cone:{f(k,S,L,ev,br,A,cd){const d=fdir(),rng=(135+9*L)*A*(br==='a'?1.3:br==='b'?.6:1),ha=br==='a'?.32:br==='b'?Math.PI:.52;G.cone=G.cone||{};G.cone[k]={a:d.a,rng,ha};if(!ready(k,DT))return;G.wt[k]=.2*cd;
+   const dm=(7.5+3.2*L)*(ev?1.6:1)*(br==='a'?1.4:br==='b'?.55:1),fz=ev&&(G.t%2<.2);
    query(P.x,P.y,rng,e=>{const a=Math.atan2(e.y-P.y,e.x-P.x),df=Math.abs(((a-d.a)%TAU+TAU*1.5)%TAU-Math.PI);if(df>ha)return;hit(e,dm);e.sl=.5;if(fz&&!e.boss)e.stun=Math.max(e.stun||0,.5)});
    if(FX.length<500)for(let i=0;i<3;i++){const a=d.a+ntR(-ha,ha),s=ntR(.5,1)*rng*2.2;FX.push({k:'p',x:P.x,y:P.y-4,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.45,c:i?S.c:S.c2,sz:4})}}},
  bounce:{f(k,S,L,ev,br,A,cd){const n=(1+Math.floor(L/4))+(ev?2:0)+(br==='b'?2:0);while(ntCnt('rock',k)<n){const a=Math.random()*TAU;NTO.push({t:'rock',k,x:P.x,y:P.y,vx:Math.cos(a),vy:Math.sin(a),l:1e9,rot:0})}
    let i=0;for(const o of NTO)if(o.t==='rock'&&o.k===k&&++i>n)o.l=0},
-   u(o,dt){const k=o.k,L=G.w[k];if(!L){o.l=0;return}const ev=G.evo[k],br=brOf(k),A=P.area,sp=380*(br==='a'?.75:1),sz=14*A*(br==='a'?1.6:br==='b'?.7:1),dm=(13+5*L)*(ev?1.4:1)*(br==='a'?1.5:br==='b'?.62:1);o.sz=sz;
+   u(o,dt){const k=o.k,L=G.w[k];if(!L){o.l=0;return}const ev=G.evo[k],br=brOf(k),A=P.area,sp=380*(br==='a'?.75:1),sz=14*A*(br==='a'?1.6:br==='b'?.7:1),dm=(10+3.8*L)*(ev?1.4:1)*(br==='a'?1.5:br==='b'?.62:1);o.sz=sz;
      o.x+=o.vx*sp*dt;o.y+=o.vy*sp*dt;o.rot+=dt*8;const hw=Math.min(W/S/2,420)-sz,hh=Math.min(H/S/2,320)-sz;if(o.x<P.x-hw){o.x=P.x-hw;o.vx=Math.abs(o.vx)}if(o.x>P.x+hw){o.x=P.x+hw;o.vx=-Math.abs(o.vx)}if(o.y<P.y-hh){o.y=P.y-hh;o.vy=Math.abs(o.vy)}if(o.y>P.y+hh){o.y=P.y+hh;o.vy=-Math.abs(o.vy)}
      query(o.x,o.y,sz,e=>{if(!eCD(e,'rk'+k,.4))return;hit(e,dm,o.vx*12,o.vy*12)})}},
  ward:{f(k,S,L,ev,br,A,cd){if(!ready(k,DT))return;G.wt[k]=Math.max(6,10.5-.35*L)*cd;for(const o of NTO)if(o.t==='ward'&&o.k===k)o.l=Math.min(o.l,.3);
@@ -1040,16 +1040,16 @@ const NT={
    u(o,dt){const k=o.k,L=G.w[k]||1,ev=G.evo[k],br=brOf(k);if(o.fol){o.x=P.x;o.y=P.y}const dm=(7+2.8*L)*(ev?2:1);
      query(o.x,o.y,o.R,e=>{if(e.boss)return;const dx=e.x-o.x,dy=e.y-o.y,d=Math.hypot(dx,dy)||1;if(d<o.R){if(!e.elite){e.x=o.x+dx/d*(o.R+2);e.y=o.y+dy/d*(o.R+2)}if(eCD(e,'wd'+k,.7))hit(e,dm)}});
      for(const b of EB)if(b.l>0&&(b.x-o.x)**2+(b.y-o.y)**2<o.R*o.R)b.l=0;if(br==='a'&&(P.x-o.x)**2+(P.y-o.y)**2<o.R*o.R)P.hp=Math.min(P.max,P.hp+P.max*.015*dt)}},
- execute:{f(k,S,L,ev,br,A,cd){if(!ready(k,DT))return;G.wt[k]=Math.max(.8,2-.1*L)*cd*(br==='a'?1.3:1);const th=(.15+.02*L)+(br==='a'?.1:0),n=1+Math.floor(L/3);
+ execute:{f(k,S,L,ev,br,A,cd){if(!ready(k,DT))return;G.wt[k]=Math.max(.8,2-.1*L)*cd*(br==='a'?1.3:1);const th=(.18+.025*L)+(br==='a'?.1:0),n=2+Math.floor(L/3);
    const c=viewE().filter(e=>!e.boss&&(!e.elite||ev)&&e.hp/e.mhp<(e.elite?th*.5:th));let m=0;
    for(const e of c){if(m>=n)break;m++;const x=e.x,y=e.y,mh=e.mhp;hit(e,e.hp+1,0,0,true);ntFx({k,v:'gate',x,y,l:.5,L0:.5,c:S.c,c2:S.c2});if(br==='b')query(x,y,70*A,o=>hit(o,Math.min(mh*.3,60+20*L)))}
-   if(!m){const v=viewE();for(let i=0;i<3&&v.length;i++){const e=v.splice(Math.floor(Math.random()*v.length),1)[0];hit(e,(12+5*L)*(ev?1.4:1));ntFx({k,v:'gate',x:e.x,y:e.y,l:.3,L0:.3,c:S.c,c2:S.c2,sm:1})}}sfx(300,.2,'sine',.03,.4)}},
+   if(m<n){const v=viewE();for(let i=0;i<5-m&&v.length;i++){const e=v.splice(Math.floor(Math.random()*v.length),1)[0];hit(e,(16+6*L)*(ev?1.4:1));ntFx({k,v:'gate',x:e.x,y:e.y,l:.3,L0:.3,c:S.c,c2:S.c2,sm:1})}}sfx(300,.2,'sine',.03,.4)}},
  summon:{f(k,S,L,ev,br,A,cd){const n=Math.max(1,(1+Math.floor(L/3))+(ev?2:0)+(br==='a'?-9:br==='b'?2:0));while(ntCnt('shiki',k)<n)NTO.push({t:'shiki',k,x:P.x+ntR(-30,30),y:P.y+ntR(-30,30),l:1e9,cd:0,ph:Math.random()*6});
    let i=0;for(const o of NTO)if(o.t==='shiki'&&o.k===k&&++i>n)o.l=0},
    u(o,dt){const k=o.k,L=G.w[k];if(!L){o.l=0;return}const ev=G.evo[k],br=brOf(k),A=P.area,big=br==='a';o.ph+=dt;o.cd-=dt;
      if(!o.tg||o.tg.dead||(o.tg.x-P.x)**2+(o.tg.y-P.y)**2>360*360)o.tg=nearest(o.x,o.y,300);let tx=P.x+Math.cos(o.ph)*40,ty=P.y-30+Math.sin(o.ph*1.3)*20;if(o.tg){tx=o.tg.x;ty=o.tg.y}
      const dx=tx-o.x,dy=ty-o.y,d=Math.hypot(dx,dy)||1,sp=(big?260:320)*dt;if(d>4){o.x+=dx/d*Math.min(d,sp);o.y+=dy/d*Math.min(d,sp)}o.fx=dx<0?-1:1;
-     if(o.tg&&d<(big?40:22)*A&&o.cd<=0){o.cd=.45;const dm=(10+4*L)*(ev?1.4:1)*(big?1.6:br==='b'?.55:1);if(big)query(o.x,o.y,40*A,e=>hit(e,dm));else hit(o.tg,dm);ntSpark(o.x,o.y,MSK[k].c,3,90)}}},
+     if(o.tg&&d<(big?40:22)*A&&o.cd<=0){o.cd=.35;const dm=(16+6.5*L)*(ev?1.4:1)*(big?1.6:br==='b'?.55:1);if(big)query(o.x,o.y,40*A,e=>hit(e,dm));else hit(o.tg,dm);ntSpark(o.x,o.y,MSK[k].c,3,90)}}},
  /* ===== 台灣學校 ===== */
  swing:{f(k,S,L,ev,br,A,cd){if(!ready(k,DT))return;const t0=nearest(P.x,P.y,(85+5*L)*A*1.2);if(!t0){G.wt[k]=.15;return}G.wt[k]=Math.max(.5,1.4-.07*L)*cd*(br==='a'?1.2:1);
    const R=(85+5*L)*A*(br==='b'?.85:1),ha=br==='a'?Math.PI:1.3,base=Math.atan2(t0.y-P.y,t0.x-P.x),dm=(18+7*L)*(ev?1.3:1)*(br==='a'?.7:br==='b'?1.4:1),kb=br==='b'?60:30;
@@ -1118,13 +1118,13 @@ const NT={
      if(!o.stay){o.x+=o.vx*dt;o.y+=o.vy*dt}o.tk-=dt;if(o.tk>0)return;o.tk=.3;o.fz-=.3;const fz=ev&&o.fz<=0;if(fz)o.fz=2;const dm=(7+3*L)*.3*(br==='a'?1.3:br==='b'?.6:1)*(ev?1.2:1);
      query(o.x,o.y,o.R,e=>{hit(e,dm);e.sl=.5;if(fz&&!e.boss)e.stun=Math.max(e.stun||0,.3)})}},
  split:{f(k,S,L,ev,br,A,cd){if(!ready(k,DT))return;const t0=nearest(P.x,P.y,460);if(!t0){G.wt[k]=.15;return}G.wt[k]=Math.max(.7,1.8-.09*L)*cd;const a=Math.atan2(t0.y-P.y,t0.x-P.x);
-   ntShot({k,v:'crys',x:P.x,y:P.y-6,vx:Math.cos(a)*480,vy:Math.sin(a)*480,l:1,sz:11*A*(br==='a'?1.4:1),dmg:(18+7*L)*(ev?1.2:1)*(br==='a'?1.8:br==='b'?.7:1),c:S.c,c2:S.c2,split:{n:(5+Math.floor(L/3))+(br==='a'?-2:br==='b'?4:0),dm:(18+7*L)*.45*(br==='b'?.8:1)*(ev?1.2:1),re:ev}});sfx(1000,.08,'triangle',.025,.5)}},
+   ntShot({k,v:'crys',x:P.x,y:P.y-6,vx:Math.cos(a)*480,vy:Math.sin(a)*480,l:1,sz:11*A*(br==='a'?1.4:1),dmg:(22+8.5*L)*(ev?1.2:1)*(br==='a'?1.8:br==='b'?.7:1),c:S.c,c2:S.c2,split:{n:(5+Math.floor(L/3))+(br==='a'?-2:br==='b'?4:0),dm:(22+8.5*L)*.45*(br==='b'?.8:1)*(ev?1.2:1),re:ev}});sfx(1000,.08,'triangle',.025,.5)}},
  dive:{f(k,S,L,ev,br,A,cd){if(G.diveT>0)return;if(!ready(k,DT))return;G.wt[k]=Math.max(3,7-.3*L)*cd*(br==='a'?1.25:br==='b'?.6:1);G.diveT=(.8+.04*L)*(br==='a'?1.6:1);G.diveK=k;ntSpark(P.x,P.y,S.c,12,160);sfx(220,.3,'sine',.04,.4)},
    tick(dt){if(!(G.diveT>0))return;G.diveT-=dt;P.inv=Math.max(P.inv,.1);if(G.diveT>0)return;const k=G.diveK,L=G.w[k]||1,ev=G.evo[k],br=brOf(k),R=(100+6*L)*P.area*(br==='a'?1.4:1),dm=(30+12*L)*(ev?1.3:1)*(br==='a'?1.15:br==='b'?.6:1);
      query(P.x,P.y,R,e=>{const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy)||1;hit(e,dm,dx/d*34,dy/d*34)});ntFx({k,v:'splash',x:P.x,y:P.y,R,l:.5,L0:.5,c:MSK[k].c});G.shake=Math.max(G.shake,.2);
      if(ev){P.hp=Math.min(P.max,P.hp+P.max*.03);FX.push({k:'w',x:P.x,y:P.y,r:R*.6,dps:dm*.25,l:2.5*P.dur,L0:2.5*P.dur,tk:0})}sfx(120,.3,'sine',.05,.3)}},
  hook:{f(k,S,L,ev,br,A,cd){if(!ready(k,DT))return;G.wt[k]=Math.max(.8,2.2-.1*L)*cd;const n=((1+Math.floor(L/4))+(br==='b'?3:0))*(ev?2:1),c=E.filter(e=>!e.dead&&!e.fake&&!e.hooked&&(e.x-P.x)**2+(e.y-P.y)**2<300*300).sort((a,b)=>((b.x-P.x)**2+(b.y-P.y)**2)-((a.x-P.x)**2+(a.y-P.y)**2));
-   if(!c.length){G.wt[k]=.2;return}const d=fdir(),kx=P.x+d.x*70,ky=P.y+d.y*70;for(let i=0;i<n&&c.length;i++){const e=c.shift();e.hooked=1;NTO.push({t:'kelp',k,e,x:e.x,y:e.y,kx,ky,l:.5,L0:.5,c:S.c,c2:S.c2,dm:(16+6*L)*(ev?1.2:1)*(br==='b'?.6:1)});hit(e,(20+8*L)*.3)}sfx(300,.2,'triangle',.03,.4)},
+   if(!c.length){G.wt[k]=.2;return}const d=fdir(),kx=P.x+d.x*70,ky=P.y+d.y*70;for(let i=0;i<n&&c.length;i++){const e=c.shift();e.hooked=1;NTO.push({t:'kelp',k,e,x:e.x,y:e.y,kx,ky,l:.5,L0:.5,c:S.c,c2:S.c2,dm:(20+7.5*L)*(ev?1.2:1)*(br==='b'?.6:1)});hit(e,(25+10*L)*.3)}sfx(300,.2,'triangle',.03,.4)},
    u(o,dt){const e=o.e;if(e.dead){o.l=0;return}if(!e.boss){const q=Math.min(1,dt*8);e.x+=(o.kx-e.x)*q;e.y+=(o.ky-e.y)*q;e.stun=Math.max(e.stun||0,.1)}o.x=e.x;o.y=e.y},
    end(o){const e=o.e;e.hooked=0;if(e.dead)return;const br=brOf(o.k);hit(e,o.dm*(br==='a'?1.5:1));if(!e.boss)e.stun=Math.max(e.stun||0,e.elite?.2:.5);if(br==='a')query(o.kx,o.ky,50*P.area,x=>{if(x!==e)hit(x,o.dm*.25)})}},
  wisp:{f(k,S,L,ev,br,A,cd){const n=Math.max(1,(2+Math.floor(L/4))+(ev?3:0)+(br==='a'?-1:br==='b'?3:0));while(ntCnt('fish',k)<n)NTO.push({t:'fish',k,x:P.x+ntR(-80,80),y:P.y+ntR(-80,80),vx:0,vy:0,l:1e9,rt:0,ph:Math.random()*6});
@@ -1393,7 +1393,7 @@ function weapons(dt){if(G.gw){if(!G.gwc||G.gwc.id!==G.gw)G.gwc=gwCfg(G.gw,gwStar
     for(let i=0;i<n;i++){const a=base+(i-(n-1)/2)*sp;B.push({k:'b',ev:v.bolt,x:P.x,y:P.y,vx:Math.cos(a)*460,vy:Math.sin(a)*460,dmg:(9+3*L)*(v.bolt?1.6:1),pierce:v.bolt?99:L>=4?2+Math.floor(L/4):1,l:1.2,sz:v.bolt?9:6,hit:new Set()})}
     sfx(720,.05,'triangle',.025,1.6)}else G.wt.bolt=.1}
   if(w.cross&&ready('cross',dt)){const L=w.cross;G.wt.cross=Math.max(.5,1.8-.12*L)*cd*(v.cross?.6:1);const n=v.cross?16:L>=5?8:4,o=G.anim;
-    for(let i=0;i<n;i++){const a=o+i/n*TAU;B.push({k:'x',x:P.x,y:P.y,vx:Math.cos(a)*380,vy:Math.sin(a)*380,dmg:(8+3.5*L)*(v.cross?1.5:1),pierce:v.cross?99:2+Math.floor(L/3),l:.9,sz:9*A,hit:new Set()})}sfx(980,.06,'triangle',.025,1.3)}
+    for(let i=0;i<n;i++){const a=o+i/n*TAU;B.push({k:'x',x:P.x,y:P.y,vx:Math.cos(a)*380,vy:Math.sin(a)*380,dmg:(11+4.8*L)*(v.cross?1.5:1),pierce:v.cross?99:2+Math.floor(L/3),l:.9,sz:9*A,hit:new Set()})}sfx(980,.06,'triangle',.025,1.3)}
   if(w.shovel&&ready('shovel',dt)){const L=w.shovel;G.wt.shovel=Math.max(.8,2.2-.12*L)*cd;const ev=v.shovel,n=ev?8:1+Math.floor((L-1)/3),base=aimA(380);
     for(let i=0;i<n;i++){const a=ev?base+i/n*TAU:base+(i-(n-1)/2)*.5;B.push({k:'s',boom:1,ev,x:P.x,y:P.y,vx:Math.cos(a)*520,vy:Math.sin(a)*520,dmg:(10+3.4*L)*(ev?2:1),l:3,age:0,sz:14*A*(ev?1.6:1),hit:new Map()})}sfx(300,.1,'square',.03,1.5)}
   if(w.nova&&ready('nova',dt)){const L=w.nova,ev=v.nova;G.wt.nova=Math.max(1,3.2-.2*L)*cd;const R=(110+12*L)*A*(ev?1.3:1);
@@ -1411,7 +1411,7 @@ function weapons(dt){if(G.gw){if(!G.gwc||G.gwc.id!==G.gw)G.gwc=gwCfg(G.gw,gwStar
   if(w.aura&&ready('aura',dt)){const L=w.aura,ev=v.aura;G.wt.aura=.3;query(P.x,P.y,(60+9*L)*A*(ev?1.4:1),e=>{hit(e,(8+4*L)*.3*(ev?2:1));e.sl=.35})}
   if(w.orb){const L=w.orb,ev=v.orb,n=ev?10:1+Math.ceil(L/2),r=(62+5*L)*A*(ev?1.3:1),sp=2.6+.12*L,sz=11*A*(ev?1.6:1);
     for(let i=0;i<n;i++){const a=G.anim*sp+i/n*TAU,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;
-      query(x,y,sz,e=>{if(G.t-e.oh>(ev?.3:.45)){e.oh=G.t;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy)||1;hit(e,(5+2.5*L)*(ev?2:1),dx/d*6,dy/d*6)}})}}
+      query(x,y,sz,e=>{if(G.t-e.oh>(ev?.3:.45)){e.oh=G.t;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy)||1;hit(e,(7+3.6*L)*(ev?2:1),dx/d*6,dy/d*6)}})}}
   if(w.shuriken){const L=w.shuriken,ev=v.shuriken;if(ready('shuriken',dt)){const t=nearest(P.x,P.y,520);if(t){G.wt.shuriken=Math.max(.35,1.1-.06*L)*cd;const n=1+Math.floor(L/3),a0=Math.atan2(t.y-P.y,t.x-P.x);
       for(let i=0;i<n;i++){const a=a0+(i-(n-1)/2)*.2;B.push({k:'sk',ev,x:P.x,y:P.y,vx:Math.cos(a)*500,vy:Math.sin(a)*500,dmg:(8+3*L)*(ev?1.5:1),bounce:1+Math.floor(L/3)+(ev?3:0),l:1.4,sz:7*(ev?1.4:1),hit:new Set()})}sfx(1100,.04,'triangle',.02,1.5)}else G.wt.shuriken=.1}
     if(ev&&ready('giant',dt)){G.wt.giant=2.4*cd;for(let i=0;i<2;i++)B.push({k:'gs',a0:i*Math.PI,age:0,x:P.x,y:P.y,l:2.2,sz:24*A,dmg:20+4*L,hit:new Map()})}}
@@ -2292,8 +2292,8 @@ let codexBack='title';
 const SCR=['title','maps','classes','levelup','paused','over','codex','won','gacha','saveS'];
 function show(id){for(const s of SCR)$(s).hidden=s!==id;$('bgart').hidden=!['title','maps','classes','gacha','saveS'].includes(id)&&!(id==='codex'&&codexBack==='title');$('hud').hidden=['title','maps','classes','gacha','saveS'].includes(id)||(id==='codex'&&codexBack==='title')}
 function openCodex(from){codexBack=from;const cm=from==='paused'&&G&&MAPS[G.map]?G.map:null,on=m=>!cm||m===cm,cM=k=>{const c=CLS[k];return c.jp?'sun':c.tw?'tw':c.cn?'cn':c.xn?'xian':c.rl?'rlyeh':'crypt'},li=(b,s,sm,ic)=>`<li${ic?' class="pic"':''}>${ic?`<canvas class="ic" width="96" height="96" data-ic="${ic}" aria-hidden="true"></canvas>`:''}<div><b>${b}</b>${s?`<span>${s}</span>`:''}<small>${sm}</small></div></li>`;
-  $('codexBody').innerHTML=`${cm?`<p class="lore">遊戲中只顯示這張地圖（${MAPS[cm].n}）的資料。完整圖鑑請從標題畫面打開。</p>`:''}<h3>角色</h3><p class="lore">每個角色都有自己的故事。地圖限定角色只能在自己的地圖選。</p><ul class="cx">${Object.keys(CLS).filter(k=>on(cM(k))).map(k=>li(CLS[k].n,CLS[k].jp?'日之國':CLS[k].tw?'台灣學校':CLS[k].cn?'阿共國':CLS[k].xn?'修仙界':CLS[k].rl?'拉萊耶':'地窖',(BIO[k]?BIO[k][0]+`<br><i style="color:var(--bone);font-style:normal">「${BIO[k][1]}」</i>`:CLS[k].d),'c:'+k)).join('')}</ul>
-  <h3>職業奧義</h3><p class="lore">擊殺怪物會累積奧義，精英怪和王給得特別多。集滿後按空白鍵或右下角按鈕施放。放完之後 15 秒內不會再累積。每個角色的奧義都有自己的畫面特效。</p><ul class="cx">${Object.keys(CLS).filter(k=>on(cM(k))).map(k=>li(CLS[k].u,CLS[k].n+(CLS[k].jp?'・日之國限定':CLS[k].tw?'・台灣學校限定':CLS[k].cn?'・阿共國限定':CLS[k].xn?'・修仙界限定':CLS[k].rl?'・拉萊耶限定':''),CLS[k].ud+(CLS[k].fav?`（愛用：${IT[CLS[k].fav[0]].n}、${(SNACK[CLS[k].fav[1]]||CNS[CLS[k].fav[1]])[0]}）`:''),'u:'+k)).join('')}</ul>
+  $('codexBody').innerHTML=`${cm?`<p class="lore">遊戲中只顯示這張地圖（${MAPS[cm].n}）的資料。完整圖鑑請從標題畫面打開。</p>`:''}<h3>角色</h3><p class="lore">每個角色都有自己的故事。地圖限定角色只能在自己的地圖選。</p><ul class="cx">${Object.keys(CLS).filter(k=>(k!=='cdman'||store.get('cdPlay',false))&&on(cM(k))).map(k=>li(CLS[k].n,k==='cdman'?'隱藏・金手指':CLS[k].jp?'日之國':CLS[k].tw?'台灣學校':CLS[k].cn?'阿共國':CLS[k].xn?'修仙界':CLS[k].rl?'拉萊耶':'地窖',(BIO[k]?BIO[k][0]+`<br><i style="color:var(--bone);font-style:normal">「${BIO[k][1]}」</i>`:CLS[k].d),'c:'+k)).join('')}</ul>
+  <h3>職業奧義</h3><p class="lore">擊殺怪物會累積奧義，精英怪和王給得特別多。集滿後按空白鍵或右下角按鈕施放。放完之後 15 秒內不會再累積。每個角色的奧義都有自己的畫面特效。</p><ul class="cx">${Object.keys(CLS).filter(k=>(k!=='cdman'||store.get('cdPlay',false))&&on(cM(k))).map(k=>li(CLS[k].u,CLS[k].n+(k==='cdman'?'・隱藏':CLS[k].jp?'・日之國限定':CLS[k].tw?'・台灣學校限定':CLS[k].cn?'・阿共國限定':CLS[k].xn?'・修仙界限定':CLS[k].rl?'・拉萊耶限定':''),CLS[k].ud+(CLS[k].fav?`（愛用：${IT[CLS[k].fav[0]].n}、${(SNACK[CLS[k].fav[1]]||CNS[CLS[k].fav[1]])[0]}）`:''),'u:'+k)).join('')}</ul>
   <h3>專屬武器覺醒</h3><p class="lore">專屬武器只能從秘寶卷軸取得（日之國、台灣學校、阿共國的角色一開始就帶著一把）。升到 10 級自動覺醒，不需要搭配能力。</p><ul class="cx">${Object.keys(WEP).filter(k=>WEP[k].ex&&Object.keys(CLS).some(c=>CLS[c].w===k&&on(cM(c)))).map(k=>li(WEP[k].aw,WEP[k].n+' 10 級',WEP[k].ad,(o=>o?'c:'+o:'g:'+WEP[k].aw[0])(Object.keys(CLS).find(c=>CLS[c].w===k)))).join('')}</ul>
   <h3>抽卡限定武器</h3><p class="lore">在抽卡抽到之後永久擁有。每張地圖有自己的五把，只能在那張地圖用；常駐卡池的三把哪裡都能帶。重複抽到會升星，最高 ★5 覺醒。</p>${(()=>{const st=gwStars();return [...Object.keys(MAPS),'all'].filter(m=>m==='all'||on(m)).map(m=>{const ks=Object.keys(GW).filter(k=>GW[k].m===m).sort((a,b)=>GW[b].r-GW[a].r);return `<p class="gmap">${gMapN(m)}・收集 ${ks.filter(k=>st[k]>0).length}/${ks.length}</p><div class="gcards">${ks.map(k=>gCard(k,st,'div')).join('')}</div>`}).join('')})()}
   <h3>地圖技能</h3><p class="lore">每張地圖有自己的 8 個技能，升級時只會抽到那張地圖的；地窖用原本的一般技能。每個技能的玩法都是獨一無二的，不會跟其他地圖重複。</p>${['sun','tw','cn','xian','rlyeh'].filter(on).map(m=>`${cm?'':`<h3>${MAPS[m].n}</h3>`}<ul class="cx">${Object.keys(MSK).filter(k=>MSK[k].m===m).map(k=>li(MSK[k].n,MAPS[m].n+'限定',MSK[k].d+'（融合：'+MSK[k].fn+'）','ms:'+k)).join('')}</ul>`).join('')}
@@ -2432,7 +2432,7 @@ function gwDraw(t){const g=G.gwc,s=G.gws,k=G.gw;if(!s||!g||g.id!==k)return;
 
 
 /* ---------- character backgrounds ---------- */
-const BIO={
+const BIO={cdman:['從成都飛過來的肌肉大叔：白色緊身衣、銀灰披風、油頭抹了三層髮油。拳頭很硬，嘴巴更硬，打怪的時候講個不停；被打到第一個心疼的是他的白衣服。用金手指解鎖之後，每張地圖都能選他。','你daddy我曾經說過：你在成都只能算個蘿莉'],
  keeper:['守了四十年的燈，燈芯換過一百多次，人沒換過。地窖第一次有東西爬出來的那晚，他是唯一沒逃的人，因為他說「燈要有人顧」。','燈還亮著，我就還在。'],
  nun:['修道院裡最晚睡、最早起的那一個。她不太會打架，但很會撐，聖餅在她手上總是特別有用。院長說她是「被祝福的頑固」。','主啊，請原諒我接下來要做的事。'],
  ash:['被學院開除的天才，理由是「把圖書館燒了兩次」。他說第二次是意外。身體差到爬兩層樓會喘，但隕石叫得比誰都準。','火是誠實的，燒到什麼就是什麼。'],
