@@ -3471,8 +3471,9 @@ function drawCD(){if(!G.cd)return;const c=G.cd,t=c.t,z=Math.max(1,S)*1.6,px=W/2,
     ctx.globalAlpha=Math.min(1,(t-8.2)*3);ctx.font=`900 ${Math.round(Math.min(64,W/7))}px "Noto Serif TC",serif`;ctx.textAlign='center';ctx.fillStyle='#000';ctx.fillText('成都超人',W/2+3,H*.32+3);ctx.fillStyle='#e0263f';ctx.fillText('成都超人',W/2,H*.32);ctx.globalAlpha=1}}
 
 /* ---------- loop ---------- */
-let last=performance.now();
-function frame(now){if(now-last<(mode==='title'?(Q===2?31:62):ECO?31:15.5)){requestAnimationFrame(frame);return}
+let last=performance.now(),nextT=0;
+function frame(now){const iv=mode==='title'?(Q===2?33.3:66.7):ECO?33.3:16.67;if(now<nextT-2.5){requestAnimationFrame(frame);return}
+  nextT+=iv;if(nextT<now-iv)nextT=now;
   if(mode==='pause'||mode==='level'||mode==='over'||mode==='won'){last=now;requestAnimationFrame(frame);return}
   const raw=Math.min(.05,(now-last)/1000);last=now;let dt=raw;
   if(G.cd&&mode==='play'){cdTick(raw);if(G.cd){render();drawCD();hud()}requestAnimationFrame(frame);return}
