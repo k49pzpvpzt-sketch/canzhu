@@ -3536,6 +3536,7 @@ $('codexClose').addEventListener('click',()=>{show(codexBack);if(codexBack==='pa
 $('againB').addEventListener('click',()=>start(P.cls));
 $('menuB').addEventListener('click',()=>{mode='title';reset(store.get('candleCls','keeper'),selMap);show('title');bestLine()});
 $('quitB').addEventListener('click',()=>finish(false));
+for(const ev of ['pointerdown','keydown'])document.addEventListener(ev,()=>{if(AC&&!muted&&AC.state!=='running')try{AC.resume()}catch(e){}},{capture:true,passive:true});
 $('pauseB').addEventListener('pointerdown',e=>{e.preventDefault();pause(true)});$('pauseB').addEventListener('click',e=>{if(e.detail===0)pause(true)});$('resumeB').addEventListener('click',()=>pause(false));
 $('snd').addEventListener('click',()=>{if(!muted&&musicOn){musicOn=false;store.set('candleMusic',false);bgmStop();setMute(false)}else if(!muted){setMute(true)}else{musicOn=true;store.set('candleMusic',true);setMute(false);if(AC)try{AC.resume()}catch(e){}if(mode==='play'||mode==='level'||mode==='pause')bgmStart(G.map)}});
 /* ===== 拉萊耶：晚定義的資料 ===== */
