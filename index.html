@@ -103,7 +103,7 @@ p{margin:12px 0}
 .card.curse{border-color:#9a3aff;background:linear-gradient(135deg,#2a0f3a,#1a0a20);box-shadow:0 0 14px #9a3aff55}
 .card.curse b span{background:#9a3aff}.card.curse em{font-style:normal;color:#ff6a7a;margin-right:6px}.card.curse em.gd{color:#ffd27a}
 .chip.cu{border-color:#9a3aff;color:#d8b0ff}
-.chip.wi{position:relative;padding:0;border:none;background:none;width:40px;height:40px}.chip.wi canvas{width:40px;height:40px;display:block}.chip.wi em{position:absolute;right:-3px;bottom:-3px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#120d16;border:1px solid var(--edge);color:#e8dcc4;font:700 10px/14px sans-serif;text-align:center;letter-spacing:0}.chip.wi.ex em{border-color:#b0507a}.chip.wi.p{width:32px;height:32px;align-self:flex-end}.chip.wi.p canvas{width:32px;height:32px}.chip.wi.fz::after{content:'';position:absolute;left:-2px;top:-2px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px #ffd27a}.chip.wi.fzr canvas{animation:fzr 1s ease-in-out infinite alternate;border-radius:12px}@keyframes fzr{from{box-shadow:0 0 0 #ffd27a00}to{box-shadow:0 0 12px #ffd27a}}@media (prefers-reduced-motion:reduce){.chip.wi.fzr canvas{animation:none;box-shadow:0 0 10px #ffd27a}}.chip.wi.evo em{border-color:#c9a23a;color:var(--gold)}.card.exw b span{color:#f2a7bb}
+.chip.wi{position:relative;padding:0;border:none;background:none;width:40px;height:40px}.chip.wi canvas{width:40px;height:40px;display:block}.chip.wi em{position:absolute;right:-3px;bottom:-3px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#120d16;border:1px solid var(--edge);color:#e8dcc4;font:700 10px/14px sans-serif;text-align:center;letter-spacing:0}.chip.wi.ex em{border-color:#b0507a}.chip.wi.p{width:32px;height:32px;align-self:flex-end}.chip.wi.p canvas{width:32px;height:32px}.chip.wi.fz::after,.chip.wi.fzr::after{content:'';position:absolute;left:-2px;top:-2px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px #ffd27a}.chip.wi.fzr canvas{animation:fzr 1s ease-in-out infinite alternate;border-radius:12px}@keyframes fzr{from{box-shadow:0 0 0 #ffd27a00}to{box-shadow:0 0 12px #ffd27a}}@media (prefers-reduced-motion:reduce){.chip.wi.fzr canvas{animation:none;box-shadow:0 0 10px #ffd27a}}.chip.wi.evo em{border-color:#c9a23a;color:var(--gold)}.card.exw b span{color:#f2a7bb}
 .cls{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}
 .cc{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;text-align:left;padding:12px;border-radius:14px;border:1px solid var(--edge);background:#2a2030;color:var(--bone);cursor:pointer;font:inherit}
 .cc:hover,.cc.last{border-color:var(--soul)}
@@ -187,7 +187,7 @@ button.gcard{cursor:pointer}button.gcard:hover{transform:translateY(-2px)}
 .codex-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .credit{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
 [hidden]{display:none!important}
-@media(max-width:480px){.row{gap:6px}.san{width:30vw}#clock{font-size:18px}#lv span{display:none}.ib{padding:0 6px;font-size:13px}.how{font-size:14px}#ultB{width:66px;height:66px}.chip.p{display:none}.chip{font-size:12px;padding:1px 6px}}
+@media(max-width:480px){.row{gap:6px}.san{width:30vw}#clock{font-size:18px}#lv span{display:none}.ib{padding:0 6px;font-size:13px}.how{font-size:14px}#ultB{width:66px;height:66px}.chip.p:not(.fz){display:none}.chip{font-size:12px;padding:1px 6px}}
 </style>
 </head>
 <body>
@@ -2232,7 +2232,12 @@ function choose(i){const o=opts[i];if(!o||mode!=='level')return;
   if(o.t==='z'){quizAns(o);return}
   if(o.t==='q'){mode='play';show(null);if(o.ok){G.pend+=2;evReward('段考滿分！多升兩級，還有寶箱');G.flash=.2}else{G.cm.hp*=1.1;warn('event','補考','答錯了：怪物生命 +10%');sfx(120,.6,'sawtooth',.06,.5)}G.ev=null;if(G.pend>0)openLevel();return}
   if(o.t==='k'){G.pk[o.k]=(G.pk[o.k]||0)+1;PERK[o.k].a();banner('天賦：'+PERK[o.k].n);toast(PERK[o.k].d);burstFx('#ffd27a');chime()}else if(o.t==='f')fuse(o.k);else if(o.t==='w')bumpW(o.k);else if(o.t==='p'){G.p[o.k]=(G.p[o.k]||0)+1;PAS[o.k].a()}else if(o.t==='b'){BRK[o.k].a();G.brk=(G.brk||0)+1}else if(o.t==='c'){G.curse[o.k]=(G.curse[o.k]||0)+1;CURSE[o.k].a();warn('curse','詛咒：'+CURSE[o.k].n+ROMAN[G.curse[o.k]],CURSE[o.k].d+'　→　'+CURSE[o.k].g);G.flash=.15}else P.hp=Math.min(P.max,P.hp+P.max*.4*G.cm.heal);
+  fuseTip(o);
   G.pend--;kit();mode='play';show(null);if(G.pend>0||G.brQ.length)openLevel()}
+function fuseTip(o){try{let m='';
+  if(o.t==='p'&&G.p[o.k]===1){const ks=Object.keys(G.w).filter(k=>FUSE[k]&&FUSE[k].p===o.k&&!G.evo[k]);if(ks.length)m=ks.map(k=>G.w[k]>=WMAX?`「${FUSE[k].n}」可以融合了！下次升級時選它`:`融合配對成功：${WEP[k].n} 練到 10 級（現在 ${G.w[k]} 級）就能融合成「${FUSE[k].n}」`).join('；')}
+  else if(o.t==='w'&&FUSE[o.k]&&!G.evo[o.k]){const f=FUSE[o.k],has=G.p[f.p],l=G.w[o.k];if(l>=WMAX)m=has?`「${f.n}」可以融合了！下次升級時選它`:`${WEP[o.k].n} 滿級了，再拿「${PAS[f.p].n}」就能融合成「${f.n}」`;else if(l===1&&has)m=`融合配對成功：${WEP[o.k].n} 練到 10 級就能融合成「${f.n}」`}
+  if(m){toast(m);if(/可以融合了/.test(m))chime()}}catch(e){}}
 function kit(){const dots=l=>'●'.repeat(l)+'○'.repeat(5-l);
   $('kit').innerHTML=Object.keys(G.w).map(k=>{const ev=G.evo[k],nm=ev?(WEP[k].ex?WEP[k].aw:FUSE[k].n):WEP[k].n+(G.br[k]&&MSK[k]?'・'+MBR[MSK[k].tpl]['ab'.indexOf(G.br[k])][0]:''),ic=ev&&!WEP[k].ex?(MSK[k]?'ms:'+k+':f':'s:f_'+k):cardIc('w',k);
     const fz=!ev&&FUSE[k]&&G.p[FUSE[k].p],fn=fz?`，搭配${PAS[FUSE[k].p].n}，10 級可融合成「${FUSE[k].n}」`:'';
