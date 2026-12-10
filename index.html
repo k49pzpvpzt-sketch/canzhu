@@ -102,7 +102,8 @@ p{margin:12px 0}
 .card.brk{border-color:#5fd4c4;background:linear-gradient(135deg,#183030,#2a2030)}
 .card.curse{border-color:#9a3aff;background:linear-gradient(135deg,#2a0f3a,#1a0a20);box-shadow:0 0 14px #9a3aff55}
 .card.curse b span{background:#9a3aff}.card.curse em{font-style:normal;color:#ff6a7a;margin-right:6px}.card.curse em.gd{color:#ffd27a}
-.chip.cu{border-color:#9a3aff;color:#d8b0ff}.card.exw b span{color:#f2a7bb}
+.chip.cu{border-color:#9a3aff;color:#d8b0ff}
+.chip.wi{position:relative;padding:0;border:none;background:none;width:40px;height:40px}.chip.wi canvas{width:40px;height:40px;display:block}.chip.wi em{position:absolute;right:-3px;bottom:-3px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#120d16;border:1px solid var(--edge);color:#e8dcc4;font:700 10px/14px sans-serif;text-align:center;letter-spacing:0}.chip.wi.ex em{border-color:#b0507a}.chip.wi.p{width:32px;height:32px;align-self:flex-end}.chip.wi.p canvas{width:32px;height:32px}.chip.wi.evo em{border-color:#c9a23a;color:var(--gold)}.card.exw b span{color:#f2a7bb}
 .cls{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}
 .cc{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;text-align:left;padding:12px;border-radius:14px;border:1px solid var(--edge);background:#2a2030;color:var(--bone);cursor:pointer;font:inherit}
 .cc:hover,.cc.last{border-color:var(--soul)}
@@ -2206,7 +2207,9 @@ function choose(i){const o=opts[i];if(!o||mode!=='level')return;
   if(o.t==='k'){G.pk[o.k]=(G.pk[o.k]||0)+1;PERK[o.k].a();banner('天賦：'+PERK[o.k].n);toast(PERK[o.k].d);burstFx('#ffd27a');chime()}else if(o.t==='f')fuse(o.k);else if(o.t==='w')bumpW(o.k);else if(o.t==='p'){G.p[o.k]=(G.p[o.k]||0)+1;PAS[o.k].a()}else if(o.t==='b'){BRK[o.k].a();G.brk=(G.brk||0)+1}else if(o.t==='c'){G.curse[o.k]=(G.curse[o.k]||0)+1;CURSE[o.k].a();warn('curse','詛咒：'+CURSE[o.k].n+ROMAN[G.curse[o.k]],CURSE[o.k].d+'　→　'+CURSE[o.k].g);G.flash=.15}else P.hp=Math.min(P.max,P.hp+P.max*.4*G.cm.heal);
   G.pend--;kit();mode='play';show(null);if(G.pend>0||G.brQ.length)openLevel()}
 function kit(){const dots=l=>'●'.repeat(l)+'○'.repeat(5-l);
-  $('kit').innerHTML=Object.keys(G.w).map(k=>G.evo[k]?`<span class="chip evo">★ ${WEP[k].ex?WEP[k].aw:FUSE[k].n}</span>`:`<span class="chip${WEP[k].ex?' ex':''}">${WEP[k].n}${G.br[k]&&MSK[k]?'・'+MBR[MSK[k].tpl]['ab'.indexOf(G.br[k])][0]:''} <em>${G.w[k]>5?'Lv '+G.w[k]:dots(G.w[k])}</em></span>`).join('')+Object.keys(G.p).map(k=>`<span class="chip p">${PAS[k].n} ${G.p[k]}</span>`).join('')+(G.brk?`<span class="chip p">突破 ${G.brk}</span>`:'')+Object.keys(G.curse||{}).map(k=>`<span class="chip cu">${CURSE[k].n}${ROMAN[G.curse[k]]||''}</span>`).join('');
+  $('kit').innerHTML=Object.keys(G.w).map(k=>{const ev=G.evo[k],nm=ev?(WEP[k].ex?WEP[k].aw:FUSE[k].n):WEP[k].n+(G.br[k]&&MSK[k]?'・'+MBR[MSK[k].tpl]['ab'.indexOf(G.br[k])][0]:''),ic=ev&&!WEP[k].ex?(MSK[k]?'ms:'+k+':f':'s:f_'+k):cardIc('w',k);
+    return `<span class="chip wi${ev?' evo':''}${WEP[k].ex?' ex':''}" role="img" aria-label="${nm} ${ev?'已覺醒':G.w[k]+' 級'}" title="${nm}"><canvas class="ic" width="96" height="96" data-ic="${ic}" aria-hidden="true"></canvas><em aria-hidden="true">${ev?'★':G.w[k]}</em></span>`}).join('')+Object.keys(G.p).map(k=>`<span class="chip wi p" role="img" aria-label="${PAS[k].n} ${G.p[k]} 級" title="${PAS[k].n}"><canvas class="ic" width="96" height="96" data-ic="s:${k}" aria-hidden="true"></canvas><em aria-hidden="true">${G.p[k]}</em></span>`).join('')+(G.brk?`<span class="chip p">突破 ${G.brk}</span>`:'')+Object.keys(G.curse||{}).map(k=>`<span class="chip cu">${CURSE[k].n}${ROMAN[G.curse[k]]||''}</span>`).join('');
+  icoPaint($('kit'));
   $('ultN').textContent=CLS[P.cls].u.length<=3?CLS[P.cls].u:'奧義';if(kit.ic!==P.cls){kit.ic=P.cls;try{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.globalAlpha=.42;sym(x,P.cls,48,48,1.9,.4);$('ultB').querySelector('span').style.background=`url(${c.toDataURL()}) center/80% no-repeat,#120d16`}catch(e){}}}
 
 /* ---------- screens ---------- */
