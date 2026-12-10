@@ -858,7 +858,7 @@ const MSK={
  lianzuo:{m:'cn',tpl:'mark',n:'連坐',d:'給身邊的怪物登記在冊；其中一隻死掉，其他被登記的一起受罰。',fn:'全家連坐',c:'#ffd0d0',c2:'#e0263f'},
  dongjie:{m:'cn',tpl:'frost',n:'凍結帳戶',d:'把身邊的怪物全部凍結；凍結中的怪物受到的傷害 +50%。',fn:'全面凍結',c:'#e8fbff',c2:'#9fd8ff'},
  chai:{m:'cn',tpl:'quake',n:'強拆',d:'朝最近的怪物震出一道裂縫，路上的怪物受傷並暈眩。',fn:'連夜強拆',c:'#e0263f'},
- gfw:{m:'cn',tpl:'wall',n:'防火長城',d:'在前方築起一道城牆，怪物過不來、碰到會受傷，敵方子彈也會被擋下。',fn:'金盾工程',c:'#c9a23a'},
+ gfw:{m:'cn',tpl:'wall',n:'防火長城',d:'在你和最近的怪物之間築起一道城牆，怪物過不來、碰到會受傷，敵方子彈也會被擋下。',fn:'金盾工程',c:'#c9a23a'},
  redcode:{m:'cn',tpl:'charm',n:'紅碼',d:'給身邊的怪物賦紅碼，牠們會轉頭去咬同伴，時間到就原地爆開。',fn:'全員紅碼',c:'#e0263f',c2:'#ff8a8a'},
  neixun:{m:'cn',tpl:'loop',n:'內循環',d:'放出幾顆光球，繞一大圈之後回到你身上，路上碰到的怪物都會受傷。',fn:'雙循環',c:'#ff6a4a',c2:'#2a0a0a'},
  cam:{m:'cn',tpl:'snipe',n:'監視器',d:'監視器鎖定畫面上血最多的怪物，接著狙擊，子彈還會打穿牠後面的怪物。',fn:'天網',c:'#d8d8e0'}
@@ -869,11 +869,11 @@ Object.assign(PAS,{
 Object.assign(MSK,{
  anchao:{m:'rlyeh',tpl:'geyser',n:'暗潮',d:'怪物腳下湧出暗潮水柱，把牠們沖上天暈眩。',fn:'大洪水',c:'#3ad8b0',c2:'#0a3a3a'},
  diyu:{m:'rlyeh',tpl:'fear',n:'低語',d:'把低語灌進身邊怪物的腦中，牠們會嚇得逃跑，並持續受傷。',fn:'萬口同聲',c:'#d8a0ff',c2:'#8a4ad8'},
- hanfeng:{m:'rlyeh',tpl:'cloud',n:'瘋狂山脈的寒風',d:'放出一團寒霧往前飄，霧裡的怪物變慢並持續受傷。',fn:'瘋狂山脈',c:'#c8f0ff',c2:'#6ab0d8'},
+ hanfeng:{m:'rlyeh',tpl:'cloud',n:'瘋狂山脈的寒風',d:'朝最近的怪物放出一團寒霧，霧裡的怪物變慢並持續受傷。',fn:'瘋狂山脈',c:'#c8f0ff',c2:'#6ab0d8'},
  yunshi:{m:'rlyeh',tpl:'split',n:'天外隕石',d:'朝最近的怪物射出一塊異色隕石，打中後碎成一圈碎片。',fn:'異域之色',c:'#e070d0',c2:'#7ff0a0'},
  kuei:{m:'rlyeh',tpl:'dive',n:'黃銅潛水盔',d:'戴上潛水盔潛入水中，潛水時無敵；浮上來時濺起水花震傷四周的怪物。',fn:'深潛裝甲',c:'#c9a23a',c2:'#6a4a1a'},
  zao:{m:'rlyeh',tpl:'hook',n:'海藻纏繞',d:'海藻抓住遠處的怪物，把牠們拖到你面前綁住。',fn:'藻海',c:'#2a8a5a',c2:'#7ff0a0'},
- xuanwo:{m:'rlyeh',tpl:'vortex',n:'大漩渦',d:'在前方捲出一個漩渦，把怪物吸進去轉，最後爆開。',fn:'深淵之口',c:'#3ad8b0',c2:'#04141a'},
+ xuanwo:{m:'rlyeh',tpl:'vortex',n:'大漩渦',d:'在最近的怪物那邊捲出一個漩渦，把怪物吸進去轉，最後爆開。',fn:'深淵之口',c:'#3ad8b0',c2:'#04141a'},
  denglong:{m:'rlyeh',tpl:'wisp',n:'燈籠魚',d:'幾隻燈籠魚在你身邊游來游去，看到怪物就衝過去自爆，過一下再游回來。',fn:'深海燈火',c:'#7ff0ff'}});
 const TPLU0={strike:'劈得更多隻、更痛、更頻繁。',needle:'針更多、更痛、射得更快。',rain:'掉得更快、更痛。',purge:'範圍更大、更痛、更頻繁。',mine:'埋得更多、炸得更痛、纏得更久。',tether:'連得更多隻、吸得更多。',
  dash:'衝得更痛、更頻繁。',cone:'吹得更遠、更痛。',bounce:'石頭更多、更痛。',ward:'結界更大、更久、更頻繁。',execute:'門檻更高、一次神隱更多隻。',summon:'式神更多、更痛。',
@@ -978,7 +978,7 @@ function mapW(dt,w,v,cd,A){
     else if(S.tpl==='root'){if(!ready(k,dt))continue;const br=brOf(k);G.wt[k]=Math.max(1.2,3-.12*L)*cd;const n=Math.floor((2+L/2)*(ev?1.6:1))-(br==='a'?1:0),c=E.filter(e=>!e.dead&&!(e.root>G.t)&&(e.x-P.x)**2+(e.y-P.y)**2<380*380),tt=(1.3+.08*L)*P.dur;
       for(let i=0;i<n&&c.length;i++){const e=c.splice(Math.floor(Math.random()*c.length),1)[0],d=e.boss?tt:tt*(e.elite?.4:1);if(e.boss)e.sl=tt;else{e.stun=Math.max(e.stun||0,d);e.root=G.t+d}if(br==='a')e.thorn=G.t+d;if(br==='b'){e.spr={vis:S.vis,c:S.c,c2:S.c2,d:d*.6,dps:(14+6*L)*(ev?1.5:1)}}
         FX.push({k:'vine',vis:S.vis,c:S.c,c2:S.c2,e,x:e.x,y:e.y,r:e.r,l:Math.max(.6,d),L0:Math.max(.6,d),dps:(14+6*L)*(ev?1.5:1),tk:0});if(ev)P.hp=Math.min(P.max,P.hp+1)}sfx(260,.15,'triangle',.03,.6)}
-    else if(S.tpl==='vortex'){if(!ready(k,dt))continue;const br=brOf(k);G.wt[k]=Math.max(3,6.5-.3*L)*cd*(br==='a'?1.2:1);const base=Math.atan2(P.dy,P.dx),R=(75+5*L)*A*(ev?1.2:1)*(br==='a'?1.3:br==='b'?.85:1),l=(2.2+.12*L)*P.dur;
+    else if(S.tpl==='vortex'){if(!ready(k,dt))continue;const br=brOf(k);G.wt[k]=Math.max(3,6.5-.3*L)*cd*(br==='a'?1.2:1);const base=adir(460).a,R=(75+5*L)*A*(ev?1.2:1)*(br==='a'?1.3:br==='b'?.85:1),l=(2.2+.12*L)*P.dur;
       for(const o of ev?[-.9,.9]:[0]){const x=P.x+Math.cos(base+o)*(R+60),y=P.y+Math.sin(base+o)*(R+60);FX.push({k:'xvort',vis:S.vis,c:S.c,c2:S.c2,x,y,R,pull:br==='a'?2:1,fol:br==='b'?{x:x-P.x,y:y-P.y}:null,dps:(8+3.5*L)*(ev?2:1),l,L0:l,tk:0,bd:20+7*L,onEnd:f=>boomP({x:f.x,y:f.y,R:f.R,dmg:f.bd,c:f.c})})}sfx(160,.4,'sine',.04,.5)}
     else if(S.tpl==='pair'){const pc=pairCfg(k),n=pc.n,sp=pc.sp,r=pc.r,sz=13*A*(ev?1.3:1)*pc.big,dmg=(8+3.5*L)*(ev?1.6:1)*pc.dm;
       for(let i=0;i<n;i++){const a=G.anim*sp+i/n*TAU,x=P.x+Math.cos(a)*r,y=P.y+Math.sin(a)*r;query(x,y,sz,e=>{if(G.t-(e.yyh||0)>.4){e.yyh=G.t;const dx=e.x-P.x,dy=e.y-P.y,d=Math.hypot(dx,dy)||1;hit(e,dmg,dx/d*10,dy/d*10)}})}
@@ -1092,7 +1092,7 @@ const NT={
    for(const a of dirs)NTO.push({t:'crack',k,x0:P.x,y0:P.y,x:P.x,y:P.y,ux:Math.cos(a),uy:Math.sin(a),go:0,len:320*A,hit:new Set(),l:2,pts:[{x:P.x,y:P.y}],dm:(22+9*L)*(ev?1.2:1)*(br==='b'?.6:1),boom:br==='a'});G.shake=Math.max(G.shake,.15);sfx(70,.3,'sawtooth',.05,.5)},
    u(o,dt){if(o.go<o.len){const st=Math.min(o.len-o.go,600*dt),ox=o.x,oy=o.y;o.go+=st;o.x+=o.ux*st;o.y+=o.uy*st;if(o.pts.length<40&&Math.random()<.6)o.pts.push({x:o.x+ntR(-6,6),y:o.y+ntR(-6,6)});
      ntLine(ox,oy,o.x,o.y,34*P.area,e=>{if(o.hit.has(e))return;o.hit.add(e);hit(e,o.dm);if(!e.boss)e.stun=Math.max(e.stun||0,e.elite?.2:.5)});if(o.go>=o.len&&o.boom)boomP({x:o.x,y:o.y,R:90*P.area,dmg:o.dm,c:MSK[o.k].c});o.l=Math.min(o.l,1.2)}}},
- wall:{f(k,S,L,ev,br,A,cd){if(!ready(k,DT))return;G.wt[k]=Math.max(3,7-.3*L)*cd*(br==='a'?1.2:1);const d=fdir(),len=(140+8*L)*A*(br==='a'?1.6:1),l=(4+.2*L)*P.dur;
+ wall:{f(k,S,L,ev,br,A,cd){if(!ready(k,DT))return;G.wt[k]=Math.max(3,7-.3*L)*cd*(br==='a'?1.2:1);const d=adir(380),len=(140+8*L)*A*(br==='a'?1.6:1),l=(4+.2*L)*P.dur;
    for(const off of ev?[-1,1]:[0]){const cx=P.x+d.x*90+(-d.y)*off*len*.6,cy=P.y+d.y*90+d.x*off*len*.6,px=-d.y,py=d.x;NTO.push({t:'wall',k,x0:cx-px*len/2,y0:cy-py*len/2,x1:cx+px*len/2,y1:cy+py*len/2,nx:d.x,ny:d.y,l,L0:l,c:S.c,fire:br==='b'});ntLine(cx-px*len/2,cy-py*len/2,cx+px*len/2,cy+py*len/2,24,e=>hit(e,(18+7.5*L)*(ev?1.5:1)))}sfx(110,.25,'square',.04,.7)},
    u(o,dt){const k=o.k,L=G.w[k]||1,ev=G.evo[k],dm=(12+5*L)*(ev?2:1),dx=o.x1-o.x0,dy=o.y1-o.y0,L2=dx*dx+dy*dy;
      query((o.x0+o.x1)/2,(o.y0+o.y1)/2,Math.sqrt(L2)/2+30,e=>{const u=((e.x-o.x0)*dx+(e.y-o.y0)*dy)/L2;if(u<0||u>1)return;const px=o.x0+dx*u,py=o.y0+dy*u,s=(e.x-px)*o.nx+(e.y-py)*o.ny,w=e.r+8;if(Math.abs(s)>w)return;
@@ -1119,7 +1119,7 @@ const NT={
  fear:{f(k,S,L,ev,br,A,cd){if(!ready(k,DT))return;G.wt[k]=Math.max(1.5,3.6-.17*L)*cd;const R=(140+8*L)*A*(br==='a'?.8:br==='b'?1.3:1),l=(1.5+.1*L)*P.dur*(br==='b'?1.4:1);
    query(P.x,P.y,R,e=>{if(!e.boss)e.fear=G.t+l*(e.elite?.4:1);e.fearK=k;e.fearE=G.t+l});ntFx({k,v:'whis',x:P.x,y:P.y,R,l:.6,L0:.6,c:S.c,c2:S.c2});whisper()},
    tick(dt){if(!ready('_fear',dt))return;G.wt._fear=.3;for(const e of E){if(e.dead||!(e.fearE>G.t))continue;const k=e.fearK,L=G.w[k]||1,ev=G.evo[k],br=brOf(k);hit(e,(4+1.7*L)*.3*(ev?1.3:1)*(br==='a'?1.7:br==='b'?.6:1))}}},
- cloud:{f(k,S,L,ev,br,A,cd){if(!ready(k,DT))return;G.wt[k]=Math.max(1.4,3.2-.15*L)*cd;const d=fdir();for(let i=0;i<(ev?2:1);i++){const a=d.a+(i?Math.PI:0);
+ cloud:{f(k,S,L,ev,br,A,cd){if(!ready(k,DT))return;G.wt[k]=Math.max(1.4,3.2-.15*L)*cd;const d=adir(420);for(let i=0;i<(ev?2:1);i++){const a=d.a+(i?Math.PI:0);
    NTO.push({t:'cloud',k,x:P.x+Math.cos(a)*60,y:P.y+Math.sin(a)*60,vx:Math.cos(a)*60,vy:Math.sin(a)*60,R:(70+4*L)*A*(br==='a'?.8:br==='b'?1.3:1),l:4*P.dur,L0:4*P.dur,tk:0,fz:0,c:S.c,c2:S.c2,seek:br==='a',stay:br==='b'})}},
    u(o,dt){const k=o.k,L=G.w[k]||1,ev=G.evo[k],br=brOf(k);if(o.seek){const e=nearest(o.x,o.y,400);if(e){const dx=e.x-o.x,dy=e.y-o.y,d=Math.hypot(dx,dy)||1;o.vx+=(dx/d*110-o.vx)*dt*2;o.vy+=(dy/d*110-o.vy)*dt*2}}
      if(!o.stay){o.x+=o.vx*dt;o.y+=o.vy*dt}o.tk-=dt;if(o.tk>0)return;o.tk=.3;o.fz-=.3;const fz=ev&&o.fz<=0;if(fz)o.fz=2;const dm=(7+3*L)*.3*(br==='a'?1.3:br==='b'?.6:1)*(ev?1.2:1);
