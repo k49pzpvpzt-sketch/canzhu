@@ -2361,7 +2361,7 @@ const gMapN=m=>m==='all'?'常駐':MAPS[m].n;
 const PITY=50,SHARD_GET={1:2,2:5,3:15},SHARD_COST={1:20,2:50,3:120};
 const AURA={none:{n:'無',c:'#888',p:0},ember:{n:'燭光',c:'#ffb347',p:80},soul:{n:'冥火',c:'#5fffa0',p:80},sakura:{n:'櫻吹雪',c:'#ff9ac8',p:120},neon:{n:'霓虹',c:'#4ae8ff',p:120},gold:{n:'金輝',c:'#ffe066',p:200}};
 const gwStars=()=>store.get('gwStar',{});
-(()=>{if(localStorage.getItem('gwStar')!=null)return;const inv=store.get('gwInv',{}),sn=store.get('gwSeen',{}),st={};for(const k in GW){const v=Math.min(5,Math.max(sn[k]?1:0,inv[k]||0));if(v)st[k]=v}store.set('gwStar',st)})();
+(()=>{if(store.get('gwStar',null)!=null)return;const inv=store.get('gwInv',{}),sn=store.get('gwSeen',{}),st={};for(const k in GW){const v=Math.min(5,Math.max(sn[k]?1:0,inv[k]||0));if(v)st[k]=v}store.set('gwStar',st)})();
 function gwCfg(k,st){const g={...GW[k]};g.id=k;st=Math.max(1,Math.min(5,st||1));g.s=st;g.dmg*=1+.25*(st-1);
   if(st>=3){if(g.q)g.q+=g.tpl==='rain'?2:1;if(g.k)g.k+=1;if(g.tpl==='wave')g.R*=1.15;if(g.tpl==='beam')g.w*=1.3}
   if(st>=5){if(g.cd)g.cd*=.75;if(g.R)g.R*=1.2;if(g.L)g.L*=1.2;if(g.w)g.w*=1.4;if(g.boom)g.boom*=1.25;if(g.pierce)g.pierce+=2;g.aw=1}return g}
@@ -3518,7 +3518,7 @@ $('mapBack').addEventListener('click',()=>show('title'));$('clsBack').addEventLi
 $('codexB').addEventListener('click',()=>openCodex('title'));
 /* ---------- 存檔備份：把 candle、cd、gw 開頭的 localStorage 打包成一串文字 ---------- */
 const SAVE_RE=/^(candle|cd|gw)/;
-function saveDump(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(SAVE_RE.test(k))o[k]=localStorage.getItem(k)}return o}
+function saveDump(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(SAVE_RE.test(k))o[k]=localStorage.getItem(k)}}catch(e){}return o}
 function saveCode(){const j=JSON.stringify({v:1,t:Date.now(),d:saveDump()});return 'CZ1:'+btoa(unescape(encodeURIComponent(j)))}
 function saveParse(c){c=String(c||'').replace(/\s+/g,'');if(!c.startsWith('CZ1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(c.slice(4)))));if(!o||o.v!==1||typeof o.d!=='object')throw 0;for(const k in o.d)if(!SAVE_RE.test(k)||typeof o.d[k]!=='string')throw 0;return o}
 function saveSum(d){const g=k=>{try{return JSON.parse(d[k])}catch(e){return null}};const b=g('candleBests')||{},n=Object.keys(b).length,t=g('candleTears')??30,inv=g('gwStar')||g('gwInv');const ni=inv&&typeof inv==='object'?Object.values(inv).filter(v=>v>0).length:0;return `${n} 張地圖有紀錄・燭淚 ${t}・限定武器 ${ni} 種`}
@@ -3529,7 +3529,7 @@ $('saveCopy').addEventListener('click',async()=>{const c=$('saveCode').value;let
 $('saveFile').addEventListener('click',()=>{const a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([$('saveCode').value],{type:'text/plain'}));a.download=`殘燭存檔-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.txt`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);$('saveMsg').textContent='已下載存檔檔案。'});
 $('saveLoad').addEventListener('click',()=>{const c=prompt('把存檔碼貼在這裡（CZ1: 開頭）');if(c==null)return;let o;try{o=saveParse(c)}catch(e){$('saveMsg').textContent='存檔碼看不懂，請確認有完整貼上。';return}
   if(!confirm('要用這份存檔取代目前的紀錄嗎？\n存檔：'+saveSum(o.d)+'\n目前：'+saveSum(saveDump())))return;
-  for(const k of Object.keys(saveDump()))localStorage.removeItem(k);for(const k in o.d)localStorage.setItem(k,o.d[k]);location.reload()});
+  const old=saveDump();try{for(const k in o.d)localStorage.setItem(k,o.d[k]);for(const k in old)if(!(k in o.d))localStorage.removeItem(k)}catch(e){let back=true;try{for(const k in old)localStorage.setItem(k,old[k])}catch(_){back=false}$('saveMsg').textContent=back?'還原失敗：手機的儲存空間不足或瀏覽器不允許存資料，原本的紀錄沒有被動到。':'還原失敗：手機的儲存空間不足，紀錄可能只還原了一部分。請清出空間後再貼一次存檔碼。';return}location.reload()});
 $('gachaB').addEventListener('click',openGacha);
 $('codex').addEventListener('scroll',e=>{const y=e.target.scrollTop||0;$('codexTop').hidden=y<300},true);$('codexTop').addEventListener('click',()=>{for(const el of [$('codex'),$('codex').querySelector('.tab'),$('codexBody')])if(el)el.scrollTo({top:0,behavior:'smooth'});window.scrollTo({top:0,behavior:'smooth'})});
 $('codexNav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const h=$('codexBody').querySelectorAll('h3')[+b.dataset.h];if(h)h.scrollIntoView({behavior:'smooth',block:'start'})});
