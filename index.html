@@ -3557,11 +3557,11 @@ function cdBubble(){if(!G||!P||P.cls!=='cdman'||!G.qs||G.qs.t<=0)return;const a=
   ctx.fillStyle='#2a1a10';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(G.qs.s,x,y-11);ctx.textBaseline='alphabetic';ctx.restore()}
 const STILL_R=120;
 function stillTick(dt){if(G.stA&&P.mv)G.stA.md+=dt;if(!G.stA||G.stA.md>.8){if(G.stA&&G.stA.w)toast('離開黑影了');G.stA={x:P.x,y:P.y,t:G.t,w:0,sp:0,md:0};return}G.stA.x+=(P.x-G.stA.x)*Math.min(1,dt*4);G.stA.y+=(P.y-G.stA.y)*Math.min(1,dt*4);
-  const T=G.t*TS,el=G.t-G.stA.t;if(T<150||G.cut||G.cd){G.stA.t=G.t;return}const A=G.stA;
+  const T=G.t*TS;if(T<150||G.cut||G.cd||P.cls==='tangp'||P.stuckT>0){G.stA.t=G.t;G.stA.w=0;return}const A=G.stA,lz=G.w.lazy?10:0,el=G.t-A.t-lz;
   if(el>5&&!A.w){A.w=1;toast('站太久了，腳下的黑影開始蔓延，快離開那一圈');sfx(220,.3,'sawtooth',.04,.5)}
-  if(el>8){if(!G.god){P.hp-=P.max*Math.min(.12,.035+.012*(el-8))*dt;if(Math.random()<dt*2)FX.push({k:'p',x:P.x+rnd(-14,14),y:P.y+8,vx:0,vy:-40,l:.5,c:'#3a1a4a',sz:4})}
+  if(el>8){if(!G.god){P.hp-=P.max*Math.min(.12,.035+.012*(el-8))*(lz?.5:1)*dt;if(Math.random()<dt*2)FX.push({k:'p',x:P.x+rnd(-14,14),y:P.y+8,vx:0,vy:-40,l:.5,c:'#3a1a4a',sz:4})}
     A.sp-=dt;if(A.sp<=0){A.sp=3;const n=8+Math.min(10,Math.floor((el-8)/3)*2),D=230,tp=pick(G.t*TS);for(let i=0;i<n;i++){const a=i/n*TAU;const e=spawn(tp,P.x+Math.cos(a)*D,P.y+Math.sin(a)*D);if(e){e.hp*=1.5;e.mhp=e.hp}}}}}
-function drawStill(t){const A=G.stA;if(!A||!A.w)return;const el=G.t-A.t,k=Math.min(1,(el-5)/3),R=STILL_R;ctx.save();
+function drawStill(t){const A=G.stA;if(!A||!A.w)return;const el=G.t-A.t-(G.w.lazy?10:0),k=Math.min(1,(el-5)/3),R=STILL_R;ctx.save();
   const g=ctx.createRadialGradient(A.x,A.y,R*.2,A.x,A.y,R);g.addColorStop(0,`rgba(20,6,30,${.15+.45*k})`);g.addColorStop(1,'rgba(20,6,30,0)');ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(A.x,A.y,R,R*.8,0,0,7);ctx.fill();
   ctx.strokeStyle=el>8?`rgba(255,61,85,${.5+.4*Math.sin(t*10)})`:`rgba(255,200,120,${.35+.3*Math.sin(t*6)})`;ctx.lineWidth=3;ctx.setLineDash([10,8]);ctx.lineDashOffset=-t*30;ctx.beginPath();ctx.ellipse(A.x,A.y,R,R*.8,0,0,7);ctx.stroke();ctx.restore()}
 let CHOK=false;
