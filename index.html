@@ -33,9 +33,9 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:16px/
 .xp{height:8px;background:#0008;border:1px solid var(--edge);border-radius:6px;overflow:hidden}
 .xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f9c90,var(--soul))}
 .row{display:flex;align-items:center;gap:10px;margin-top:8px}
-.hp{position:relative;width:min(38vw,220px);height:18px;background:#0009;border:1px solid var(--edge);border-radius:6px;overflow:hidden}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0}.hpx{position:relative;width:min(38vw,220px);height:18px;background:#0009;border:1px solid var(--edge);border-radius:6px;overflow:hidden}
 .hp i{position:absolute;inset:0 auto 0 0;background:linear-gradient(180deg,#ff6a7a,var(--blood) 55%,#7d1424);transition:width .12s}.hp b{position:absolute;inset:0 auto 0 0;background:#fff3c4cc;transition:width .5s .25s ease-in}.hp::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,#0000 0 calc(var(--seg,10%) - 2px),#000a calc(var(--seg,10%) - 2px) var(--seg,10%));pointer-events:none}.hp.low{animation:hpLow .8s ease-in-out infinite}.hp.heal i{filter:brightness(1.5) hue-rotate(80deg)}@keyframes hpLow{50%{box-shadow:0 0 14px #ff3d55,0 0 0 2px #ff3d5588}}
-.hpw{position:relative}.san{position:absolute;left:0;top:calc(100% + 3px);width:100%;height:12px;background:#0009;border:1px solid #6a3a9a;border-radius:5px;overflow:hidden}.san i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#4a1a7a,#b06aff)}.san.low i{background:linear-gradient(90deg,#7a1a4a,#ff5a9a)}.san span{position:relative;display:block;text-align:center;font-size:10px;line-height:11px;font-weight:700}
+.hpw{position:relative}.san{position:absolute;left:0;top:2px;width:min(38vw,220px);height:12px;background:#0009;border:1px solid #6a3a9a;border-radius:5px;overflow:hidden}.san i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#4a1a7a,#b06aff)}.san.low i{background:linear-gradient(90deg,#7a1a4a,#ff5a9a)}.san span{position:relative;display:block;text-align:center;font-size:10px;line-height:11px;font-weight:700}
 .hp span{position:relative;display:block;text-align:center;font-size:13px;line-height:16px;font-weight:700}
 #clock{flex:1;text-align:center;font:900 22px/1 "Noto Serif TC",serif;font-variant-numeric:tabular-nums;text-shadow:0 2px 6px #000}
 #lv{font-size:13px;color:var(--mute);white-space:nowrap;text-align:right}
@@ -165,7 +165,7 @@ p{margin:12px 0}
 .codex-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .credit{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
 [hidden]{display:none!important}
-@media(max-width:480px){.row{gap:6px}.hp{width:30vw}#clock{font-size:18px}#lv span{display:none}.ib{padding:0 6px;font-size:13px}.how{font-size:14px}#ultB{width:66px;height:66px}.chip.p{display:none}.chip{font-size:12px;padding:1px 6px}}
+@media(max-width:480px){.row{gap:6px}.san{width:30vw}#clock{font-size:18px}#lv span{display:none}.ib{padding:0 6px;font-size:13px}.how{font-size:14px}#ultB{width:66px;height:66px}.chip.p{display:none}.chip{font-size:12px;padding:1px 6px}}
 </style>
 </head>
 <body>
@@ -3000,7 +3000,10 @@ function render(){
   for(const f of FX)if(f.k==='ghost'&&f.e){if(f.dz){const q=1-f.l/.2,sc=1+q*.45;f.e.fl=1;ctx.save();ctx.globalAlpha=Math.max(0,1-q)*.85;ctx.translate(f.x,f.y);ctx.scale(sc,2-sc);drawEnemy(f.e,t,0,0);ctx.restore()}else{ctx.globalAlpha=f.l*2;drawEnemy(f.e,t,f.x,f.y);ctx.globalAlpha=1}}
   const vis=E.filter(e=>e.x>camX-90&&e.x<camX+vw+90&&e.y>camY-90&&e.y<camY+vh+90).sort((a,b)=>a.y-b.y);
   let pd=false;const dp=()=>{pd=true;if(!playing)return;auraDraw(t);if(G.smoke>0)ctx.globalAlpha=.45;if(G.moto>0)drawMoto(ctx,P.x,P.y+4,P.face,t);drawPlayer(ctx,P.x,P.y,t,P.cls,P.face,P.mv,P.inv>0&&G.buf.shield<=0&&Math.floor(t*20)%2);ctx.globalAlpha=1;
-    if(P.hp<P.max){const w=36,f=Math.max(0,P.hp/P.max),x0=P.x-w/2,y0=P.y+18;ctx.fillStyle='#000b';ctx.fillRect(x0-1,y0-1,w+2,6);ctx.fillStyle=f<.3?(Math.floor(t*6)%2?'#ff3d55':'#b0182c'):'#e0263f';ctx.fillRect(x0,y0,w*f,4);ctx.fillStyle='#ffffff55';ctx.fillRect(x0,y0,w*f,1.5)}
+    {const f=Math.max(0,Math.min(1,P.hp/P.max));if(P.hpLag===undefined||P.hpLag<f)P.hpLag=f;else P.hpLag=Math.max(f,P.hpLag-.6*(1/60));if(f<(P.hpLast??f)-.001)P.hpHit=.25;P.hpLast=f;if(P.hpHit>0)P.hpHit-=1/60;
+      const w=46,h=6,sh=P.hpHit>0?Math.sin(t*90)*2.5:0,x0=P.x-w/2+sh,y0=P.y+20,low=f<.3;ctx.fillStyle='#000c';ctx.fillRect(x0-1.5,y0-1.5,w+3,h+3);
+      ctx.fillStyle='#fff3c4';ctx.fillRect(x0,y0,w*P.hpLag,h);ctx.fillStyle=low?(Math.floor(t*6)%2?'#ff3d55':'#b0182c'):'#e0263f';ctx.fillRect(x0,y0,w*f,h);ctx.fillStyle='#ffffff55';ctx.fillRect(x0,y0,w*f,2);
+      const n=Math.max(1,Math.min(12,Math.round(P.max/25)));ctx.fillStyle='#000a';for(let i=1;i<n;i++)ctx.fillRect(x0+w*i/n-.5,y0,1,h);if(low){ctx.strokeStyle=`rgba(255,61,85,${.4+.4*Math.sin(t*10)})`;ctx.lineWidth=1.5;ctx.strokeRect(x0-2.5,y0-2.5,w+5,h+5)}}
     if(G.clones>0)for(let i=0;i<3;i++){const a=G.anim*2+i/3*TAU;ctx.globalAlpha=.55;drawPlayer(ctx,P.x+Math.cos(a)*55,P.y+Math.sin(a)*55,t,P.cls,P.face,true,false);ctx.globalAlpha=1}
     if(G.panda>0){const px=P.x+Math.cos(G.pAng)*80,py=P.y+Math.sin(G.pAng)*80;ctx.save();ctx.translate(px,py);ctx.rotate(Math.sin(G.pAng*3)*.4);drawCN(ctx,.1,0,0);ctx.restore()}};
   const BKL={crypt:'#ffd9a014',sun:'#b8c8ff14',xian:'#a8f0ff14',rlyeh:'#5fffe014'}[map];
