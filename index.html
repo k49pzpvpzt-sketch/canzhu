@@ -1506,6 +1506,7 @@ function sanTick(dt){if(!sanOn())return;
   if(G.lightH>0)G.lightH-=dt}
 
 /* 專屬武器 */
+function sweepHit(a0,da,len,w,dmg,slow){const T2=Math.PI*2;for(const q of E){if(q.dead)continue;const px=q.x-P.x,py=q.y-P.y,d=Math.hypot(px,py);if(d>len+q.r)continue;const mg=Math.min(Math.PI,(w+q.r)/Math.max(d,1));let dl=(Math.atan2(py,px)-a0)%T2;if(dl<0)dl+=T2;if(dl<=da+mg||dl>=T2-mg){hit(q,dmg);if(slow)q.sl=.6}}}
 function beamHit(a,len,w,dmg,slow){const ux=Math.cos(a),uy=Math.sin(a);for(const q of E){if(q.dead)continue;const px=q.x-P.x,py=q.y-P.y,tt=px*ux+py*uy;if(tt<0||tt>len)continue;if((px-ux*tt)**2+(py-uy*tt)**2<(w+q.r)**2){hit(q,dmg);if(slow)q.sl=.6}}}
 function rlyW(dt,w,v,cd,A){
   if(w.harpoon&&ready('harpoon',dt)){const L=w.harpoon,ev=v.harpoon,t=nearest(P.x,P.y,600);if(t){G.wt.harpoon=Math.max(.6,1.35-.07*L)*cd;const n=ev?3:1+(L>=4?1:0)+(L>=8?1:0),a0=Math.atan2(t.y-P.y,t.x-P.x);
@@ -1516,7 +1517,7 @@ function rlyW(dt,w,v,cd,A){
   if(w.tommy&&ready('tommy',dt)){const L=w.tommy,ev=v.tommy,t=nearest(P.x,P.y,520);if(t){G.wt.tommy=Math.max(.07,.16-.006*L)*cd;const n=ev?2:1,a0=Math.atan2(t.y-P.y,t.x-P.x);
     for(let i=0;i<n;i++){const a=a0+rnd(-.09,.09)+(n>1?(i?.16:-.16):0);B.push({k:'tg',rl:1,ev,x:P.x+P.face*8,y:P.y-4,vx:Math.cos(a)*720,vy:Math.sin(a)*720,dmg:(4+1.5*L)*(ev?1.4:1),pierce:ev?2:1,l:.8,sz:5,hit:new Set()})}if(Math.random()<.5)sfx(900+Math.random()*200,.03,'square',.014,.4)}else G.wt.tommy=.12}
   if(w.beacon&&ready('beacon',dt)){const L=w.beacon,ev=v.beacon;
-    if(ev){G.wt.beacon=.12;G.bcA=(G.bcA||0)+.29;const len=(330+12*L)*A;for(let j=0;j<2;j++)beamHit(G.bcA+j*Math.PI,len,18*Math.sqrt(A),(10+3*L)*.55,true);G.bcL=len}
+    if(ev){G.wt.beacon=.12;const a0=G.bcA||0;G.bcA=a0+.29;const len=(330+12*L)*A;for(let j=0;j<2;j++)sweepHit(a0+j*Math.PI,.29,len,18*Math.sqrt(A),20+6*L,true);G.bcL=len}
     else{const t=nearest(P.x,P.y,420);if(t){G.wt.beacon=Math.max(.6,1.5-.07*L)*cd;const a=Math.atan2(t.y-P.y,t.x-P.x),len=(280+10*L)*A,bw=16*Math.sqrt(A);beamHit(a,len,bw,16+5.5*L,true);FX.push({k:'r_beam',x:P.x,y:P.y,a,len,w:bw,l:.3,L0:.3});sfx(1200,.15,'sine',.025,.5)}else G.wt.beacon=.15}}
   if(w.tent&&ready('tent',dt)){const L=w.tent,ev=v.tent;G.wt.tent=Math.max(.55,1.4-.07*L)*cd;const R=(95+8*L)*A,fa=aimA(R+60),dm=(16+6.5*L)*(ev?1.5:1),arc=ev?TAU:2.4;
     query(P.x,P.y,R,e=>{const da=Math.atan2(e.y-P.y,e.x-P.x)-fa,dd=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(dd)>arc/2)return;const d=Math.hypot(e.x-P.x,e.y-P.y)||1,k=ev?-9:9;hit(e,dm,(e.x-P.x)/d*k,(e.y-P.y)/d*k)});
