@@ -94,7 +94,7 @@ p{margin:12px 0}
 .card b{font:900 18px "Noto Serif TC",serif}
 .card b span{font:700 13px "Noto Sans TC",sans-serif;color:var(--soul);margin-left:8px}
 .card b span.new{color:#ff8a98}
-.card small{color:var(--mute);font-size:14px}
+.card small{color:var(--mute);font-size:14px}.card small em.fzk{font-style:normal;color:var(--gold)}
 .card.fuse{border-color:#c9a23a;background:linear-gradient(135deg,#3a2a18,#2a2030)}.card.fuse b span,.card.fuse .k{color:var(--gold)}
 .card.exw{border-color:#b0507a}
 .cxnav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.cxnav button{font:inherit;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--edge);background:#2a2030;color:var(--bone);cursor:pointer}
@@ -103,7 +103,7 @@ p{margin:12px 0}
 .card.curse{border-color:#9a3aff;background:linear-gradient(135deg,#2a0f3a,#1a0a20);box-shadow:0 0 14px #9a3aff55}
 .card.curse b span{background:#9a3aff}.card.curse em{font-style:normal;color:#ff6a7a;margin-right:6px}.card.curse em.gd{color:#ffd27a}
 .chip.cu{border-color:#9a3aff;color:#d8b0ff}
-.chip.wi{position:relative;padding:0;border:none;background:none;width:40px;height:40px}.chip.wi canvas{width:40px;height:40px;display:block}.chip.wi em{position:absolute;right:-3px;bottom:-3px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#120d16;border:1px solid var(--edge);color:#e8dcc4;font:700 10px/14px sans-serif;text-align:center;letter-spacing:0}.chip.wi.ex em{border-color:#b0507a}.chip.wi.p{width:32px;height:32px;align-self:flex-end}.chip.wi.p canvas{width:32px;height:32px}.chip.wi.evo em{border-color:#c9a23a;color:var(--gold)}.card.exw b span{color:#f2a7bb}
+.chip.wi{position:relative;padding:0;border:none;background:none;width:40px;height:40px}.chip.wi canvas{width:40px;height:40px;display:block}.chip.wi em{position:absolute;right:-3px;bottom:-3px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#120d16;border:1px solid var(--edge);color:#e8dcc4;font:700 10px/14px sans-serif;text-align:center;letter-spacing:0}.chip.wi.ex em{border-color:#b0507a}.chip.wi.p{width:32px;height:32px;align-self:flex-end}.chip.wi.p canvas{width:32px;height:32px}.chip.wi.fz::after{content:'';position:absolute;left:-2px;top:-2px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 6px #ffd27a}.chip.wi.fzr canvas{animation:fzr 1s ease-in-out infinite alternate;border-radius:12px}@keyframes fzr{from{box-shadow:0 0 0 #ffd27a00}to{box-shadow:0 0 12px #ffd27a}}@media (prefers-reduced-motion:reduce){.chip.wi.fzr canvas{animation:none;box-shadow:0 0 10px #ffd27a}}.chip.wi.evo em{border-color:#c9a23a;color:var(--gold)}.card.exw b span{color:#f2a7bb}
 .cls{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}
 .cc{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;text-align:left;padding:12px;border-radius:14px;border:1px solid var(--edge);background:#2a2030;color:var(--bone);cursor:pointer;font:inherit}
 .cc:hover,.cc.last{border-color:var(--soul)}
@@ -2198,8 +2198,9 @@ function openLevel(){if(mode!=='play')return;if(G.brQ&&G.brQ.length){openBranch(
     if(o.t==='f')return `<button class="card fuse" data-i="${i}"><span class="k ki"><canvas class="ic" width="96" height="96" data-ic="${MSK[o.k]?'ms:'+o.k+':f':'s:f_'+o.k}"></canvas><i>${i+1}</i></span><b>${FUSE[o.k].n}<span>融合</span></b><small>${WEP[o.k].n} + ${PAS[FUSE[o.k].p].n}：${FUSE[o.k].d}</small></button>`;
     const D=o.t==='w'?WEP[o.k]:PAS[o.k],max=o.t==='w'?WMAX:PMAX,ex=o.t==='w'&&D.ex;
     const tag=o.l?`<span>等級 ${o.l} → ${o.l+1}${o.l+1===max?(ex?'（覺醒）':'（滿級）'):''}</span>`:`<span class="new">${o.t==='w'?'新技能':'新能力'}</span>`;
-    let hint='';if(ex&&!G.evo[o.k])hint=`<br>滿 10 級自動覺醒成「${D.aw}」`;else if(o.t==='w'&&FUSE[o.k]&&!G.evo[o.k])hint=`<br>滿 10 級＋${PAS[FUSE[o.k].p].n} 可融合成「${FUSE[o.k].n}」`;
-    else if(o.t==='p'){const fw=Object.keys(FUSE).find(k=>FUSE[k].p===o.k&&G.w[k]&&!G.evo[k]);if(fw&&G.w[fw]&&!G.evo[fw])hint=`<br>搭配 ${WEP[fw].n} 10 級可融合`}
+    let hint='';if(ex&&!G.evo[o.k])hint=`<br>滿 10 級自動覺醒成「${D.aw}」`;else if(o.t==='w'&&FUSE[o.k]&&!G.evo[o.k]){const fp=FUSE[o.k].p,hv=G.p[fp];hint=`<br>滿 10 級＋${PAS[fp].n}${hv?'<em class="fzk">（已有 ✓）</em>':'（還沒有）'} 可融合成「${FUSE[o.k].n}」`}
+    else if(o.t==='p'){const fs=Object.keys(FUSE).filter(k=>FUSE[k].p===o.k&&!G.evo[k]&&skillOk(k,G.map)),own=fs.filter(k=>G.w[k]);
+      if(own.length)hint='<br><em class="fzk">融合：'+own.map(k=>`${WEP[k].n}（${G.w[k]}/10 級）→「${FUSE[k].n}」`).join('、')+'</em>';else if(fs.length)hint='<br>可搭配：'+fs.map(k=>WEP[k].n).join('、')+'（都還沒帶）'}
     return `<button class="card${ex?' exw':''}" data-i="${i}">${cardK(o.k,i,o.t)}<b>${D.n}${tag}</b><small>${o.t==='w'?(o.l?D.u:D.d):D.d}${hint}</small></button>`}).join('');
   icoPaint($('cards'));show('levelup');setTimeout(()=>{const b=$('cards').querySelector('button');if(b)b.focus()},30)}
 function choose(i){const o=opts[i];if(!o||mode!=='level')return;
@@ -2210,7 +2211,8 @@ function choose(i){const o=opts[i];if(!o||mode!=='level')return;
   G.pend--;kit();mode='play';show(null);if(G.pend>0||G.brQ.length)openLevel()}
 function kit(){const dots=l=>'●'.repeat(l)+'○'.repeat(5-l);
   $('kit').innerHTML=Object.keys(G.w).map(k=>{const ev=G.evo[k],nm=ev?(WEP[k].ex?WEP[k].aw:FUSE[k].n):WEP[k].n+(G.br[k]&&MSK[k]?'・'+MBR[MSK[k].tpl]['ab'.indexOf(G.br[k])][0]:''),ic=ev&&!WEP[k].ex?(MSK[k]?'ms:'+k+':f':'s:f_'+k):cardIc('w',k);
-    return `<span class="chip wi${ev?' evo':''}${WEP[k].ex?' ex':''}" role="img" aria-label="${nm} ${ev?'已覺醒':G.w[k]+' 級'}" title="${nm}"><canvas class="ic" width="96" height="96" data-ic="${ic}" aria-hidden="true"></canvas><em aria-hidden="true">${ev?'★':G.w[k]}</em></span>`}).join('')+Object.keys(G.p).map(k=>`<span class="chip wi p" role="img" aria-label="${PAS[k].n} ${G.p[k]} 級" title="${PAS[k].n}"><canvas class="ic" width="96" height="96" data-ic="s:${k}" aria-hidden="true"></canvas><em aria-hidden="true">${G.p[k]}</em></span>`).join('')+(G.brk?`<span class="chip p">突破 ${G.brk}</span>`:'')+Object.keys(G.curse||{}).map(k=>`<span class="chip cu">${CURSE[k].n}${ROMAN[G.curse[k]]||''}</span>`).join('');
+    const fz=!ev&&FUSE[k]&&G.p[FUSE[k].p],fn=fz?`，搭配${PAS[FUSE[k].p].n}，10 級可融合成「${FUSE[k].n}」`:'';
+    return `<span class="chip wi${ev?' evo':''}${WEP[k].ex?' ex':''}${fz?(G.w[k]>=WMAX?' fzr':' fz'):''}" role="img" aria-label="${nm} ${ev?'已覺醒':G.w[k]+' 級'}${fn}" title="${nm}${fn}"><canvas class="ic" width="96" height="96" data-ic="${ic}" aria-hidden="true"></canvas><em aria-hidden="true">${ev?'★':G.w[k]}</em></span>`}).join('')+Object.keys(G.p).map(k=>{const fw=Object.keys(G.w).filter(w=>FUSE[w]&&FUSE[w].p===k&&!G.evo[w]),fn=fw.length?'，可讓 '+fw.map(w=>WEP[w].n).join('、')+' 融合':'';return `<span class="chip wi p${fw.length?' fz':''}" role="img" aria-label="${PAS[k].n} ${G.p[k]} 級${fn}" title="${PAS[k].n}${fn}"><canvas class="ic" width="96" height="96" data-ic="s:${k}" aria-hidden="true"></canvas><em aria-hidden="true">${G.p[k]}</em></span>`}).join('')+(G.brk?`<span class="chip p">突破 ${G.brk}</span>`:'')+Object.keys(G.curse||{}).map(k=>`<span class="chip cu">${CURSE[k].n}${ROMAN[G.curse[k]]||''}</span>`).join('');
   icoPaint($('kit'));
   $('ultN').textContent=CLS[P.cls].u.length<=3?CLS[P.cls].u:'奧義';if(kit.ic!==P.cls){kit.ic=P.cls;try{const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.globalAlpha=.42;sym(x,P.cls,48,48,1.9,.4);$('ultB').querySelector('span').style.background=`url(${c.toDataURL()}) center/80% no-repeat,#120d16`}catch(e){}}}
 
