@@ -1225,6 +1225,7 @@ function spawn(type,x,y){const d=ET[type],a=Math.random()*TAU,D=spawnD();const T
   if(type==='skel'&&G.t>90&&Math.random()<.18)e.sk='bone';
   if(type==='ghoul'&&G.t>120&&Math.random()<.3)e.sk='lunge';
   if(!d.boss&&!d.el&&!d.wave&&G.t>480&&Math.random()<Math.min(.3,.06+(G.t-480)/1800)){e.vet=1;e.hp*=2.6;e.mhp=e.hp;e.sp*=1.2;e.xp*=3;e.r*=1.15}
+  if(!e.boss&&!e.elite&&E.length>=(ECO?220:Q===1?290:380)*1.25){let far=null,fd=-1;for(const o of E){if(o.dead||o.boss||o.elite||o.mini||o.kid||o.wife)continue;const q=(o.x-P.x)**2+(o.y-P.y)**2;if(q>fd){fd=q;far=o}}if(far)far.dead=true}
   E.push(e);return e}
 function banner(t){const b=$('banner');b.textContent=t;b.style.opacity=1;clearTimeout(banner.h);banner.h=setTimeout(()=>b.style.opacity=0,2200)}
 function toast(t){const b=$('toast');b.textContent=t;b.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>b.style.opacity=0,2800)}
