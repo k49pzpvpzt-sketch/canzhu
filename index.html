@@ -129,6 +129,7 @@ p{margin:12px 0}
 .stats div{background:#0005;border:1px solid var(--edge);border-radius:12px;padding:10px 12px}
 .stats b{display:block;font:900 24px "Noto Serif TC",serif}
 .stats span{font-size:13px;color:var(--mute)}
+@media (max-width:520px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}.stats div{padding:7px 8px;border-radius:10px}.stats b{font-size:18px}.stats span{font-size:11px}}
 .cx{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .cx li{background:#0005;border:1px solid var(--edge);border-radius:12px;padding:8px 12px}
 .cx b{font:900 16px "Noto Serif TC",serif;margin-right:8px}.cx span{font-size:13px;color:var(--gold)}.cx small{display:block;color:var(--mute);font-size:14px}
@@ -2467,15 +2468,15 @@ function start(cls){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioC
   G.aura=store.get('candleAura','none');const gs=gwPick(G.map),gst=gwStars();if(gs&&GW[gs]&&(GW[gs].m===G.map||GW[gs].m==='all')&&gst[gs]>0){G.gw=gs;G.gwc=gwCfg(gs,gst[gs]);G.gws={t:.6,a:0,b:[],r:[],w:[],bm:null};setTimeout(()=>{if(mode==='play'&&G.gw===gs)gwEnter()},3900)}}
 function pause(on){if(on&&mode==='play'){mode='pause';show('paused');$('resumeB').focus()}else if(!on&&mode==='pause'){mode='play';show(null)}}
 function wonPrompt(){mode='won';const M=MAPS[G.map];
-  $('wonL').textContent=`${CLS[P.cls].n}在 ${fmt(G.t)} 打倒了${ET[M.bosses[1]].name}，這局已經算通關。要現在結算，還是繼續撐下去，看看能活多久？`+(G.cdNew?'　打倒他的那一刻，西南方的天空好像有什麼東西起飛了……':'');
+  $('wonL').textContent=`${CLS[P.cls].n}${/[0-9A-Za-z]$/.test(CLS[P.cls].n)?' ':''}在 ${fmt(G.t)} 打倒了${ET[M.bosses[1]].name}，這局已經算通關。要現在結算，還是繼續撐下去，看看能活多久？`+(G.cdNew?'　打倒他的那一刻，西南方的天空好像有什麼東西起飛了……':'');
   show('won');setTimeout(()=>$('contB').focus(),50)}
 function finish(win){if(mode==='over')return;win=win||!!G.won;mode='over';bgmStop();const M=MAPS[G.map];
   const rec={t:Math.floor(G.t),lvl:P.lvl,kills:G.kills,win,cls:P.cls,map:G.map};const bests=store.get('candleBests',{}),best=bests[G.map];
   const better=!best||(win&&!best.win)||(win===best.win&&(win?rec.t<best.t:rec.t>best.t));
   if(better){bests[G.map]=rec;store.set('candleBests',bests)}
   $('overT').textContent=G.cdKill?'隱藏結局：成都超人':win?'黎明到來':'燭火熄滅';
-  $('overL').textContent=win?`${CLS[P.cls].n}在${M.n}打倒了${ET[M.bosses[1]].name}。${better?'這是這張地圖最好的一次。':''}`:`${CLS[P.cls].n}在${M.n}的 ${fmt(G.t)} 倒下。${better?'但這是這張地圖撐得最久的一次。':'再來一次吧。'}`;
-  if(G.cdKill)$('overL').textContent=`${CLS[P.cls].n}在${M.n}撐到了 ${fmt(G.t)}，然後成都超人從天而降。他拍了拍肩上的灰，說你在成都只算是一個……蘿莉。${win?'（這局仍然算通關。）':''}獲得：紫色勳章（毫無用處）。`;
+  $('overL').textContent=win?`${CLS[P.cls].n}${/[0-9A-Za-z]$/.test(CLS[P.cls].n)?' ':''}在${M.n}打倒了${ET[M.bosses[1]].name}。${better?'這是這張地圖最好的一次。':''}`:`${CLS[P.cls].n}${/[0-9A-Za-z]$/.test(CLS[P.cls].n)?' ':''}在${M.n}的 ${fmt(G.t)} 倒下。${better?'但這是這張地圖撐得最久的一次。':'再來一次吧。'}`;
+  if(G.cdKill)$('overL').textContent=`${CLS[P.cls].n}${/[0-9A-Za-z]$/.test(CLS[P.cls].n)?' ':''}在${M.n}撐到了 ${fmt(G.t)}，然後成都超人從天而降。他拍了拍肩上的灰，說你在成都只算是一個……蘿莉。${win?'（這局仍然算通關。）':''}獲得：紫色勳章（毫無用處）。`;
   $('overS').innerHTML=[[fmt(G.t),'存活時間'],[lvName(P.lvl).replace('Lv ',''),G.map==='xian'?'境界':G.map==='rlyeh'?'深度':'等級'],[G.kills,'擊殺'],[Math.round(G.dealt).toLocaleString(),'總傷害'],[G.chests,'打開的遺物箱'],[G.fused,'融合與覺醒'],[G.ults,'施放奧義'],[G.items,'撿到的道具']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
   const earn=Math.floor(G.t/45)*2+Math.floor(G.kills/150)+(win?20:0)+(G.cdKill?30:0)+(G.cm?Math.min(30,G.cm.tears):0);if(earn>0){store.set('candleTears',tears()+earn);$('overL').textContent+=`　獲得燭淚 +${earn}（共 ${tears()}），可以去抽卡。`}
   show('over');sfx(win?660:120,.8,win?'triangle':'sawtooth',.06,win?1.5:.3);setTimeout(()=>$('againB').focus(),50);bestLine()}
