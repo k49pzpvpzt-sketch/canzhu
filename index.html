@@ -1272,7 +1272,7 @@ function kill(e){e.dead=true;G.kills++;G.kf++;if(e.mark>G.t)ntMarkDie(e);
   drop(e.x,e.y,e.xp*(e.elite&&!ET[e.type].el?6:1)*(G.cm?G.cm.xp:1));
   if(e.elite){sanGain(5);PU.push(Math.random()<.55?{k:'chest',x:e.x,y:e.y,n:Math.random()<.2?2:1}:{k:'heal',x:e.x,y:e.y,n:1});if(Math.random()<.35)PU.push({k:'relic',x:e.x+20,y:e.y});if(G.map==='tw'&&Math.random()<.6)PU.push({k:twPick(),x:e.x-20,y:e.y});if(G.map==='cn'&&Math.random()<.5)PU.push({k:cnPick(),x:e.x-20,y:e.y});return}
   const r=Math.random();let acc=0;
-  for(const k in IT){if((IT[k].tw&&G.map!=='tw')||(IT[k].cn&&G.map!=='cn'))continue;acc+=IT[k].p*PK*P.luck*(G.map==='cn'&&!IT[k].cn?.6:1);if(r<acc){if(PU.length<50||k==='chest'||k==='relic'){const u={k,x:e.x,y:e.y,n:1,l:40};if(k==='heal'&&G.map==='tw')u.v=SNK[Math.floor(Math.random()*SNK.length)];else if(k==='heal'&&G.map==='cn')u.v=Math.random()<.5?'mantou':'noodle';else if(k==='heal'&&G.map==='xian')u.v='pill';else if(k==='heal'&&G.map==='rlyeh')u.v=Math.random()<.5?'rum':'sardine';PU.push(u)}break}}}
+  for(const k in IT){if((IT[k].tw&&G.map!=='tw')||(IT[k].cn&&G.map!=='cn'))continue;acc+=IT[k].p*P.luck*(G.map==='cn'&&!IT[k].cn?.6:1);if(r<acc){if(PU.length<50||k==='chest'||k==='relic'){const u={k,x:e.x,y:e.y,n:1,l:40};if(k==='heal'&&G.map==='tw')u.v=SNK[Math.floor(Math.random()*SNK.length)];else if(k==='heal'&&G.map==='cn')u.v=Math.random()<.5?'mantou':'noodle';else if(k==='heal'&&G.map==='xian')u.v='pill';else if(k==='heal'&&G.map==='rlyeh')u.v=Math.random()<.5?'rum':'sardine';PU.push(u)}break}}}
 function pcol(e){return e.elite?'#ff4a5e':({jiang:'#9ab8a0',wolf:'#6a7080',bee:'#e0b020',moxiu:'#b06aff',fox:'#e8e4f0',kui:'#8a6a4a',dizi:'#d8dce4',xinmo:'#6a2aa8',bat:'#6b3d78',ghoul:'#7d8a63',wraith:'#a9d8e0',kappa:'#5a9a5a',onibi:'#8fd0ff',ittan:'#efeae0',kasa:'#9a4a8a',chochin:'#ffb347',virus:'#5a9a4a',dabai:'#f4f6f8',pink:'#ff8ab0',tank:'#4a5a3a',mosq:'#2a2a2a',zombie:'#7a9a6a',janitor:'#4a6a8a',guard:'#2a3a5a',paper:'#f4efe8',roach:'#6a3a1a'})[e.type]||'#e3dccb'}
 function drop(x,y,v){if(G.map==='cn')v*=.9;if(GEM.length>350){GEM[Math.floor(Math.random()*GEM.length)].v+=v;return}GEM.push({x,y,v,m:0})}
 function aimA(r){const e=nearest(P.x,P.y,r||320);if(e&&!(e.hid>0))return Math.atan2(e.y-P.y,e.x-P.x);return Math.atan2(P.dy,P.dx)}
@@ -1926,7 +1926,7 @@ function update(dt){
     b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt;
     if((b.x-P.x)**2+(b.y-P.y)**2<(P.r+b.r)**2&&P.inv<=0&&G.buf.shield<=0){if(FX.length<500){const bc=b.c||'#ff3d55';FX.push({k:'ex',x:b.x,y:b.y,R:20+b.r,l:.35,c:bc});for(let i=0;i<5;i++){const a=Math.random()*TAU;FX.push({k:'p',x:b.x,y:b.y,vx:Math.cos(a)*150,vy:Math.sin(a)*150,l:.3,c:bc,sz:3})}}hurt(b.dmg);if(b.slow)P.slowT=2;if(b.san)sanHit(b.san,true);if(b.k!=='tornado')b.l=0}}
   EB=EB.filter(b=>b.l>0);
-  const xm=PK*P.xpm*(G.buf.wisdom>0?2:1)*(sanOn()&&P.san<40?1.2:1);
+  const xm=P.xpm*(G.buf.wisdom>0?2:1)*(sanOn()&&P.san<40?1.2:1);
   for(const g of GEM){const dx=P.x-g.x,dy=P.y-g.y,d=Math.hypot(dx,dy);if(d<P.mag)g.m=1;
     if(g.m){const s=Math.max(300,700-d)*dt;g.x+=dx/(d||1)*Math.min(s,d);g.y+=dy/(d||1)*Math.min(s,d)}
     if(d<P.r+8){g.got=1;P.xp+=g.v*xm;{const n=performance.now();if(n-lastXpS>90){xpCombo=n-lastXpS<400?Math.min(xpCombo+1,12):0;lastXpS=n;blip(mf(76+[0,2,4,7,9,12,14,16,19,21,24,26,28][xpCombo]),.09,.014,3000)}}}}
