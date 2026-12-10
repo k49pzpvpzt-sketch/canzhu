@@ -135,8 +135,28 @@ p{margin:12px 0}
 .cx b{font:900 16px "Noto Serif TC",serif;margin-right:8px}.cx span{font-size:13px;color:var(--gold)}.cx small{display:block;color:var(--mute);font-size:14px}
 .gwal{display:flex;align-items:baseline;gap:8px;margin:14px 0 10px}.gwal b{font:900 34px "Noto Serif TC",serif;color:var(--gold)}.gwal span{color:var(--mute)}
 .gbtn{display:flex;gap:10px}.gbtn .go{flex:1;font-size:18px;letter-spacing:1px}.gbtn .go:disabled{opacity:.45;cursor:not-allowed}
+.gcards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:8px 0 12px}@media (max-width:560px){.gcards{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.gcard{padding:10px 4px 6px}.gcard b{font-size:12px}.gcard i{font-size:9px;letter-spacing:0}}
+.gcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px 8px;border-radius:14px;border:2px solid #3a3046;background:linear-gradient(180deg,#221a2e,#120d18);color:#efe6d6;font:inherit;overflow:hidden;min-width:0}
+button.gcard{cursor:pointer}button.gcard:hover{transform:translateY(-2px)}
+.gcard canvas{width:min(84px,100%);height:auto;aspect-ratio:1}.gcard.r3:not(.own){border-color:#ffd27a3a}.gcard.r2:not(.own){border-color:#c99bff33}.gcard.r1:not(.own){border-color:#8ad4ff2e}
+.gcard b{font:800 13px "Noto Serif TC",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.gcard i{font-style:normal;font-size:11px;letter-spacing:1px;color:#7a6f86}
+.gcard .grb{position:absolute;left:6px;top:5px;font:900 10px sans-serif;padding:1px 5px;border-radius:6px;background:#0009}
+.gcard.r3 .grb{color:#ffd27a}.gcard.r2 .grb{color:#c99bff}.gcard.r1 .grb{color:#8ad4ff}
+.gcard.r3.own{border-color:#ffd27a;background:linear-gradient(180deg,#3d2e12,#150f0a);box-shadow:inset 0 0 18px #ffd27a33}
+.gcard.r2.own{border-color:#c99bff;background:linear-gradient(180deg,#2e2044,#120d18)}
+.gcard.r1.own{border-color:#8ad4ff;background:linear-gradient(180deg,#1a2c3e,#0e1218)}
+.gcard.own i{color:#ffd27a}
+.gcard.r3.own::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,#fff3 50%,transparent 62%);background-size:260% 100%;animation:gsh 3.2s linear infinite;pointer-events:none}
+@keyframes gsh{from{background-position:160% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.gcard.r3.own::after{animation:none;display:none}button.gcard:hover{transform:none}}
+.gcard[aria-pressed=true]{outline:3px solid #5fd4c4;outline-offset:2px}
+.gprog{font:700 13px sans-serif;color:var(--mute);margin-left:6px}
+.gmap{margin:12px 0 0;font-weight:800;color:var(--gold)}
+.gdet{border:1px solid var(--edge);border-radius:14px;padding:12px 14px;background:#0007;margin:0 0 14px}
+.gdet b{font:800 17px "Noto Serif TC",serif}.gdet .gdr{font-size:12px;color:var(--mute);margin-left:6px}.gdet small{display:block;color:var(--mute);font-size:13px;margin:6px 0 10px;line-height:1.6}
 .gres{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:12px 0}
-.gc{position:relative;overflow:hidden;border:2px solid var(--edge);border-radius:12px;padding:8px 6px;text-align:center;background:#0006;animation:gIn2 .9s both}
+.gc{position:relative;overflow:hidden;border:2px solid var(--edge);border-radius:12px;padding:8px 6px;text-align:center;background:#0006;animation:gIn2 .9s both}.gres .gc canvas.ic[data-ic^="gc:"]{width:min(76px,100%);height:auto;aspect-ratio:1;display:block;margin:0 auto;background:none;border:0;border-radius:0}.gc .grb{position:absolute;left:5px;top:4px;font:900 10px sans-serif;padding:1px 5px;border-radius:6px;background:#0009;z-index:4}.gc.r3 .grb{color:#ffd27a}.gc.r2 .grb{color:#c99bff}.gc.r1 .grb{color:#8ad4ff}.gc.r3{background:linear-gradient(180deg,#3d2e12,#150f0a)}.gc.r2{background:linear-gradient(180deg,#2e2044,#120d18)}.gc.r1{background:linear-gradient(180deg,#1a2c3e,#0e1218)}
 .gc>*{position:relative;z-index:1}.gc .bk{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#5a3a6a,#1a1022 70%);border-radius:10px;font:900 30px "Noto Serif TC",serif;color:#ffd27a55;animation:gBk .9s both;animation-delay:inherit}
 .gc.r2 .bk{box-shadow:inset 0 0 18px #c99bff}.gc.r3 .bk{box-shadow:inset 0 0 26px #ffd27a;color:#ffd27acc}
 .gc.r2::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(115deg,#0000 35%,#ffffff40 50%,#0000 65%);transform:translateX(-130%);animation:gShim 1.8s ease-in-out infinite;animation-delay:inherit;pointer-events:none}
@@ -289,8 +309,9 @@ p{margin:12px 0}
     <div class="gbtn"><button class="go" id="g1">單抽・10</button><button class="go" id="g10">十連・100</button></div>
     <p class="lore" id="gMsg" aria-live="polite"></p>
     <div id="gOrb" hidden><i></i></div><div class="gres" id="gRes"></div>
-    <h3>這個卡池的武器</h3>
-    <ul class="cx" id="gInv"></ul>
+    <h3>這個卡池的武器 <span id="gProg" class="gprog"></span></h3>
+    <div class="gcards" id="gInv"></div>
+    <div class="gdet" id="gDet" aria-live="polite"></div>
     <h3>外觀：腳下光環</h3>
     <p class="lore">用燭淚買，永久擁有，進場時自動套用。只是好看，不影響強度。</p>
     <div class="seg" id="gAura"></div>
@@ -2227,7 +2248,7 @@ function openCodex(from){codexBack=from;const cm=from==='paused'&&G&&MAPS[G.map]
   $('codexBody').innerHTML=`${cm?`<p class="lore">遊戲中只顯示這張地圖（${MAPS[cm].n}）的資料。完整圖鑑請從標題畫面打開。</p>`:''}<h3>角色</h3><p class="lore">每個角色都有自己的故事。地圖限定角色只能在自己的地圖選。</p><ul class="cx">${Object.keys(CLS).filter(k=>on(cM(k))).map(k=>li(CLS[k].n,CLS[k].jp?'日之國':CLS[k].tw?'台灣學校':CLS[k].cn?'阿共國':CLS[k].xn?'修仙界':CLS[k].rl?'拉萊耶':'地窖',(BIO[k]?BIO[k][0]+`<br><i style="color:var(--bone);font-style:normal">「${BIO[k][1]}」</i>`:CLS[k].d),'c:'+k)).join('')}</ul>
   <h3>職業奧義</h3><p class="lore">擊殺怪物會累積奧義，精英怪和王給得特別多。集滿後按空白鍵或右下角按鈕施放。放完之後 15 秒內不會再累積。每個角色的奧義都有自己的畫面特效。</p><ul class="cx">${Object.keys(CLS).filter(k=>on(cM(k))).map(k=>li(CLS[k].u,CLS[k].n+(CLS[k].jp?'・日之國限定':CLS[k].tw?'・台灣學校限定':CLS[k].cn?'・阿共國限定':CLS[k].xn?'・修仙界限定':CLS[k].rl?'・拉萊耶限定':''),CLS[k].ud+(CLS[k].fav?`（愛用：${IT[CLS[k].fav[0]].n}、${(SNACK[CLS[k].fav[1]]||CNS[CLS[k].fav[1]])[0]}）`:''),'u:'+k)).join('')}</ul>
   <h3>專屬武器覺醒</h3><p class="lore">專屬武器只能從秘寶卷軸取得（日之國、台灣學校、阿共國的角色一開始就帶著一把）。升到 10 級自動覺醒，不需要搭配能力。</p><ul class="cx">${Object.keys(WEP).filter(k=>WEP[k].ex&&Object.keys(CLS).some(c=>CLS[c].w===k&&on(cM(c)))).map(k=>li(WEP[k].aw,WEP[k].n+' 10 級',WEP[k].ad,(o=>o?'c:'+o:'g:'+WEP[k].aw[0])(Object.keys(CLS).find(c=>CLS[c].w===k)))).join('')}</ul>
-  <h3>抽卡限定武器</h3><p class="lore">在抽卡抽到之後永久擁有。每張地圖有自己的五把，只能在那張地圖用；常駐卡池的三把哪裡都能帶。重複抽到會升星，最高 ★5 覺醒。</p><ul class="cx">${(()=>{const sn=gSeen(),st=gwStars();return Object.keys(GW).filter(k=>GW[k].m==='all'||on(GW[k].m)).map(k=>{const w=GW[k],v=st[k]||0,lab=GR[w.r][0]+'・'+gMapN(w.m)+(w.m==='all'?'':'限定');return v||sn[k]?li(w.n,lab+(v?'・★'+v:''),w.d,'w:'+k):li('？？？',lab,'還沒抽到。','g:？')}).join('')})()}</ul>
+  <h3>抽卡限定武器</h3><p class="lore">在抽卡抽到之後永久擁有。每張地圖有自己的五把，只能在那張地圖用；常駐卡池的三把哪裡都能帶。重複抽到會升星，最高 ★5 覺醒。</p>${(()=>{const st=gwStars();return [...Object.keys(MAPS),'all'].filter(m=>m==='all'||on(m)).map(m=>{const ks=Object.keys(GW).filter(k=>GW[k].m===m).sort((a,b)=>GW[b].r-GW[a].r);return `<p class="gmap">${gMapN(m)}・收集 ${ks.filter(k=>st[k]>0).length}/${ks.length}</p><div class="gcards">${ks.map(k=>gCard(k,st,'div')).join('')}</div>`}).join('')})()}
   <h3>地圖技能</h3><p class="lore">每張地圖有自己的 8 個技能，升級時只會抽到那張地圖的；地窖用原本的一般技能。每個技能的玩法都是獨一無二的，不會跟其他地圖重複。</p>${['sun','tw','cn','xian','rlyeh'].filter(on).map(m=>`${cm?'':`<h3>${MAPS[m].n}</h3>`}<ul class="cx">${Object.keys(MSK).filter(k=>MSK[k].m===m).map(k=>li(MSK[k].n,MAPS[m].n+'限定',MSK[k].d+'（融合：'+MSK[k].fn+'）','ms:'+k)).join('')}</ul>`).join('')}
   <h3>技能分支</h3><p class="lore">地圖技能升到 5 級時，要從兩個方向選一個。分支是換一種打法，兩邊都有代價。每個技能都有自己的兩個分支。</p><ul class="cx">${Object.keys(MSK).filter(k=>on(MSK[k].m)).map(k=>{const B2=MBR[MSK[k].tpl];return B2?B2.map(b=>li(b[0],MAPS[MSK[k].m].n+'・'+MSK[k].n,b[1])).join(''):''}).join('')}</ul>
   <h3>技能連動</h3><p class="lore">每張地圖都有一組技能可以互相連動，同時帶著就有機會觸發。第一次觸發會在畫面上公布，之後就會記在這裡。</p><ul class="cx">${(()=>{const sn=store.get('synSeen',{});return Object.keys(SYN).filter(id=>on(SYN[id].m)).map(id=>sn[id]?li(SYN[id].n,'已發現',SYN[id].d):li('？？？',MAPS[SYN[id].m].n+'・尚未發現','在這張地圖帶著不同技能試試看。')).join('')})()}</ul>
@@ -2302,10 +2323,15 @@ function openGacha(){if(!MAPS[gBan]&&gBan!=='all')gBan=selMap;$('gRes').innerHTM
 function gRender(){const t=tears(),st=gwStars(),sh=store.get('gwShard',0),pc=(store.get('gwPity',{})[gBan])||0;$('gTears').textContent=t;$('gShard').textContent=sh;$('g1').disabled=t<10;$('g10').disabled=t<100;
   $('gPity').textContent=`這個卡池再抽 ${PITY-pc} 次，必出 SSR。`;
   $('gBan').innerHTML=[...Object.keys(MAPS),'all'].map(m=>`<button data-m="${m}" aria-pressed="${m===gBan}">${gMapN(m)}</button>`).join('');
-  $('gInv').innerHTML=Object.keys(GW).filter(k=>GW[k].m===gBan).sort((a,b)=>GW[b].r-GW[a].r).map(k=>{const w=GW[k],v=st[k]||0,ok=v>0,cost=SHARD_COST[w.r];return `<li class="pic"><canvas class="ic" width="96" height="96" data-ic="${ok?'w:'+k:'g:？'}" aria-hidden="true"></canvas><div><b>${ok?w.n:'？？？'}</b><span style="color:${GR[w.r][1]}">${GR[w.r][0]}${ok?`・${'★'.repeat(v)}${'☆'.repeat(5-v)}`:''}</span><small>${ok?w.d+'<br>'+gwStarTxt(v,k)+(v<5?`；下一星：${gwStarTxt(v+1,k).split('：')[1]}`:''):'還沒抽到。'}</small><button class="ib gx" data-x="${k}" ${v>=5||sh<cost?'disabled':''}>${v>=5?'已滿星':`用 ${cost} 碎片兌換 ${ok?'★+1':'這把'}`}</button></div></li>`}).join('');
+  const ks=Object.keys(GW).filter(k=>GW[k].m===gBan).sort((a,b)=>GW[b].r-GW[a].r||((st[b]||0)>0)-((st[a]||0)>0));if(!ks.includes(gSel))gSel=ks.find(k=>st[k]>0)||ks[0];
+  $('gProg').textContent=`收集 ${ks.filter(k=>st[k]>0).length}/${ks.length}`;
+  $('gInv').innerHTML=ks.map(k=>gCard(k,st,'button')).join('');
+  {const k=gSel,w=GW[k],v=st[k]||0,ok=v>0,cost=SHARD_COST[w.r];$('gDet').innerHTML=`<b style="color:${GR[w.r][1]}">${ok?w.n:'？？？'}</b> <span class="gdr">${GR[w.r][0]}・${gMapN(w.m)}${w.m==='all'?'':'限定'}${ok?'・'+'★'.repeat(v)+'☆'.repeat(5-v):''}</span><small>${ok?w.d+'<br>'+gwStarTxt(v,k)+(v<5?`；下一星：${gwStarTxt(v+1,k).split('：')[1]}`:''):'還沒抽到。抽到之後會顯示它的效果。'}</small><button class="ib gx" data-x="${k}" ${v>=5||sh<cost?'disabled':''}>${v>=5?'已滿星':`用 ${cost} 碎片兌換 ${ok?'★+1':'這把'}（有 ${sh}）`}</button>`}
   const own=store.get('candleAuras',{none:1}),eq=store.get('candleAura','none');
   $('gAura').innerHTML=Object.keys(AURA).map(k=>{const a=AURA[k],has=k==='none'||own[k];return `<button data-a="${k}" aria-pressed="${k===eq}" style="border-left:6px solid ${a.c}" ${!has&&t<a.p?'disabled':''}>${a.n}${has?'':`・${a.p} 燭淚`}</button>`}).join('');
   icoPaint($('gInv'))}
+let gSel='';
+function gCard(k,st,tag){const w=GW[k],v=st[k]||0,own=v>0,lab=`${own?w.n:'未取得的武器'}，${GR[w.r][0]}${own?'，'+v+' 星':''}`;return `<${tag} ${tag==='button'?`type="button" aria-pressed="${k===gSel}" `:'role="img" '}class="gcard r${w.r}${own?' own':''}" data-k="${k}" aria-label="${lab}" title="${own?w.n+'：'+w.d:'還沒抽到'}"><span class="grb" aria-hidden="true">${GR[w.r][0]}</span><canvas class="ic" width="192" height="192" data-ic="gc:${k}:${own?1:0}" aria-hidden="true"></canvas><b aria-hidden="true">${own?w.n:'？？？'}</b><i aria-hidden="true">${own?'★'.repeat(v)+'☆'.repeat(5-v):'未取得'}</i></${tag}>`}
 function gConf(){const cs=['#ffd27a','#fff6d8','#ff8a3a','#c99bff'];for(let i=0;i<46;i++){const d=document.createElement('i');d.className='gcf';d.style.left=Math.random()*100+'vw';d.style.background=cs[i%4];d.style.setProperty('--dx',(Math.random()*160-80)+'px');d.style.setProperty('--r',(Math.random()*900-450)+'deg');d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),4000)}}
 function gFlash(sr){const f=$('gFlash');f.querySelector('b').textContent=sr?'SR':'SSR';f.style.filter=sr?'hue-rotate(220deg) saturate(.8)':'';f.hidden=true;void f.offsetWidth;f.hidden=false;clearTimeout(gFlash.h);gFlash.h=setTimeout(()=>{f.hidden=true},1300)}
 function gPull(n){const cost=n===10?100:10;let t=tears();if(t<cost){$('gMsg').textContent='燭淚不夠，再去撐幾場吧。';return}
@@ -2320,7 +2346,7 @@ function gPull(n){const cost=n===10?100:10;let t=tears();if(t<cost){$('gMsg').te
   const best=Math.max(...res.map(k=>GW[k].r)),rm=matchMedia('(prefers-reduced-motion: reduce)').matches,dl=0;
   const orb=$('gOrb');$('gRes').innerHTML='';$('g1').disabled=$('g10').disabled=true;if(!rm){orb.className='r'+best;orb.style.setProperty('--oc',GR[best][1]);orb.hidden=false;const i=orb.querySelector('i');i.style.animation='none';void i.offsetWidth;i.style.animation='';if(best===3){orb.style.setProperty('--oc','#c99bff');setTimeout(()=>orb.style.setProperty('--oc','#ffd27a'),520)}}
   setTimeout(()=>{orb.hidden=true;if(best===3){gFlash();gConf()}else if(best===2&&!rm)gFlash(1);
-  $('gRes').innerHTML=res.map((k,i)=>`<div class="gc r${GW[k].r}" style="animation-delay:${dl+i*.12+(GW[k].r===3?.35:0)}s"><i class="bk">燭</i><canvas class="ic" width="96" height="96" data-ic="w:${k}" aria-hidden="true"></canvas><b>${GW[k].n}</b><span>${GR[GW[k].r][0]}・${tag[i]}</span></div>`).join('');
+  $('gRes').innerHTML=res.map((k,i)=>`<div class="gc r${GW[k].r}" style="animation-delay:${dl+i*.12+(GW[k].r===3?.35:0)}s"><i class="bk">燭</i><span class="grb" aria-hidden="true">${GR[GW[k].r][0]}</span><canvas class="ic" width="192" height="192" data-ic="gc:${k}:1" aria-hidden="true"></canvas><b>${GW[k].n}</b><span>${GR[GW[k].r][0]}・${tag[i]}</span></div>`).join('');
   icoPaint($('gRes'));$('gMsg').textContent=best===3?'出金了！':best===2?'有 SR。':'都是 R，下次會更好。';gRender()},rm?0:950);
   if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&!muted)try{AC.resume();const o=OUT(),t0=AC.currentTime+(rm?0:.95);if(!rm)INS.noise(o,AC.currentTime,.9,.05,best===3?1800:900,'bandpass');if(best===3){INS.gong(o,t0,.08,130,2);[72,76,79,84].forEach((m,i)=>INS.bell(o,mf(m),t0+.25+i*.09,1.2,.05))}else[60,64,67].forEach((m,i)=>INS.bell(o,mf(m+(best-1)*5),t0+i*.08,.8,.04))}catch(e){}
 }
@@ -2409,6 +2435,12 @@ function icoPaint(root){const cs=[...(root||$('codexBody')).querySelectorAll('ca
     try{
       if(kind==='g'){icoGlyph(c,key);continue}
       if(kind==='w'){const w=GW[key],rc=GR[w.r][1];icoTile(c,rc,icoA(w.c,'88'),74,w.r===3?4:2.5);gwArt(c,key,48,43,['nail','hama','muramasa','whiteout','chalk','match','qianjian','feizhen','tgjx'].includes(key)?-Math.PI/4:0,1,key==='ruler'?1.3:2.3);c.fillStyle=rc;c.font='900 13px "Noto Sans TC",sans-serif';c.fillText(GR[w.r][0],48,92);continue}
+      if(kind==='gc'){const w=GW[key],rc=GR[w.r][1],own=mp==='1',sc=el.width/96;c.clearRect(0,0,el.width,el.height);c.setTransform(sc,0,0,sc,0,0);
+        c.save();gwArt(c,key,48,46,['nail','hama','muramasa','whiteout','chalk','match','qianjian','feizhen','tgjx'].includes(key)?-Math.PI/4:0,1,key==='ruler'?1.6:2.7);c.restore();
+        if(!own){c.globalCompositeOperation='source-atop';c.fillStyle='#2a2238';c.fillRect(0,0,96,96)}
+        c.globalCompositeOperation='destination-over';const g=c.createRadialGradient(48,46,4,48,46,50);g.addColorStop(0,own?icoA(w.c,'55'):'#ffffff0d');g.addColorStop(1,'#0000');c.fillStyle=g;c.fillRect(0,0,96,96);
+        if(own&&w.r===3){c.save();c.translate(48,46);c.fillStyle='#ffd27a22';for(let i=0;i<12;i++){c.rotate(TAU/12);c.beginPath();c.moveTo(0,0);c.lineTo(-5,-48);c.lineTo(5,-48);c.closePath();c.fill()}c.restore()}
+        c.globalCompositeOperation='source-over';if(!own){c.fillStyle=icoA(rc,'cc');c.font='900 28px "Noto Serif TC",serif';c.textAlign='center';c.textBaseline='middle';c.fillText('？',48,48);c.textBaseline='alphabetic'}continue}
       if(kind==='u'){ultIcon(c,key);continue}
       if(kind==='wi'){wIcon(c,key);continue}
       if(kind==='ms'){mskIcon(c,key,mp==='f');continue}
@@ -3425,7 +3457,7 @@ $('codexTop').addEventListener('click',()=>{for(const el of [$('codex'),$('codex
 $('codexNav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const h=$('codexBody').querySelectorAll('h3')[+b.dataset.h];if(h)h.scrollIntoView({behavior:'smooth',block:'start'})});
 const ecoL=()=>{$('ecoB').textContent='畫質：'+['省電（30 FPS、最省電）','平衡（手機建議）','高（電腦建議）'][Q]};ecoL();$('ecoB').addEventListener('click',()=>{Q=(Q+2)%3;ECO=Q===0;store.set('candleQ',Q);resize();if(mode!=='title')try{render()}catch(e){}ecoL()});
 const vibL=()=>{$('vibB').textContent='手機震動：'+(store.get('candleVib',true)?'開':'關')};vibL();$('vibB').addEventListener('click',()=>{store.set('candleVib',!store.get('candleVib',true));vibL();buzz(40)});$('gachaClose').addEventListener('click',()=>{show('title');bestLine()});
-$('g1').addEventListener('click',()=>gPull(1));$('gInv').addEventListener('click',e=>{const b=e.target.closest('.gx');if(b&&!b.disabled)gSwap(b.dataset.x)});$('gAura').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)gAuraPick(b.dataset.a)});$('g10').addEventListener('click',()=>gPull(10));
+$('g1').addEventListener('click',()=>gPull(1));$('gInv').addEventListener('click',e=>{const b=e.target.closest('.gcard');if(!b)return;gSel=b.dataset.k;gRender();const n=$('gInv').querySelector(`[data-k="${gSel}"]`);if(n)n.focus()});$('gDet').addEventListener('click',e=>{const b=e.target.closest('.gx');if(b&&!b.disabled)gSwap(b.dataset.x)});$('gAura').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)gAuraPick(b.dataset.a)});$('g10').addEventListener('click',()=>gPull(10));
 $('gBan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gBan=b.dataset.m;$('gRes').innerHTML='';$('gMsg').textContent='';gRender()});
 $('gwSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;store.set('gwSel',b.dataset.g);store.set('gwOff',!b.dataset.g);gwSegRender()});$('codexP').addEventListener('click',()=>openCodex('paused'));
 $('codexClose').addEventListener('click',()=>{show(codexBack);if(codexBack==='paused')$('resumeB').focus()});
