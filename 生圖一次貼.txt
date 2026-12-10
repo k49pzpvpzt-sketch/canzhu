@@ -1,0 +1,28 @@
+請幫我依序生成下面 9 張圖。一次生一張，生完一張就直接接著生下一張，不用問我。每張圖都要是正方形，圖上不要有任何文字。每張生完時，告訴我它的編號和檔名。
+
+【第 1 張：floor_tw.png】
+Taiwanese school corridor terrazzo floor, dark speckled grey terrazzo with brass divider lines, slightly worn, night fluorescent tint, seamless tileable top-down game floor texture, 1024x1024, flat even lighting, muted dark colors, subtle detail, no objects, no characters, no shadows from above, no text
+
+【第 2 張：floor_cn.png】
+Chinese plaza floor, dark red and gold patterned stone tiles, faint cracks, slightly dusty, imperial style, seamless tileable top-down game floor texture, 1024x1024, flat even lighting, muted dark colors, subtle detail, no objects, no characters, no shadows from above, no text
+
+【第 3 張：floor_xian.png】
+Chinese immortal cultivation sect courtyard, dark teal jade-green stone tiles with faint engraved cloud patterns, light mist, seamless tileable top-down game floor texture, 1024x1024, flat even lighting, muted dark colors, subtle detail, no objects, no characters, no shadows from above, no text
+
+【第 4 張：floor_rlyeh.png】
+sunken ancient alien city floor, wet dark green-black stone slabs with carved strange runes, shallow water puddles, barnacles, seamless tileable top-down game floor texture, 1024x1024, flat even lighting, muted dark colors, subtle detail, no objects, no characters, no shadows from above, no text
+
+【第 5 張：icon_xian.png】
+game skill icon sheet, 8 icons in a 4x2 grid, each icon a rounded square with a dark background and a single clear centered subject, evenly spaced, same size, same style: 1) a glowing pale-blue crescent sword energy slash, 2) an open palm with a lightning bolt striking down into it, 3) a fan of icy crystal needles flying forward, 4) small fiery shooting stars falling diagonally, 5) a translucent golden bell-shaped barrier with ripples, 6) a glowing green seed sprouting curling vines, 7) purple spirit threads draining a wisp of soul, 8) black and white koi fish circling as a yin-yang. cute chibi dark-fantasy game art, soft painterly shading, clean dark outline, glowing magical accents, consistent lighting from top-left, high detail, no text, no numbers, no watermark
+
+【第 6 張：icon_sun.png】
+game skill icon sheet, 8 icons in a 4x2 grid, each icon a rounded square with a dark background and a single clear centered subject, evenly spaced, same size, same style: 1) a weasel made of wind dashing with sickle blades, 2) blue-white fox fire flames jumping in a chain, 3) a pale ghostly woman breathing icy wind in a cone, 4) a rough rock bouncing with a small tengu feather, 5) a red omamori charm projecting a pink circular ward, 6) a sticky silver spider web, 7) a dark torii spirit gate swallowing a shadow, 8) a white paper doll shikigami flying. cute chibi dark-fantasy game art, soft painterly shading, clean dark outline, glowing magical accents, consistent lighting from top-left, high detail, no text, no numbers, no watermark
+
+【第 7 張：icon_tw.png】
+game skill icon sheet, 8 icons in a 4x2 grid, each icon a rounded square with a dark background and a single clear centered subject, evenly spaced, same size, same style: 1) a school broom sweeping a dust cloud, 2) a folded paper note flying, 3) an air conditioner blowing cold blue air, 4) a blue-and-white flip-flop slipper flying, 5) a yellow scooter helmet with a shield glow, 6) a pink bubble gum blob stretching sticky strings, 7) a bubble tea cup spraying tapioca pearls in a spiral, 8) a small Taiwanese temple stone lion statue roaring. cute chibi dark-fantasy game art, soft painterly shading, clean dark outline, glowing magical accents, consistent lighting from top-left, high detail, no text, no numbers, no watermark
+
+【第 8 張：icon_cn.png】
+game skill icon sheet, 8 icons in a 4x2 grid, each icon a rounded square with a dark background and a single clear centered subject, evenly spaced, same size, same style: 1) a rotating red-white laser beam, 2) red ink stamps linked by chains, 3) a frozen bank card encased in ice, 4) a demolition crack splitting the ground with rubble, 5) a short golden great wall segment blocking arrows, 6) a glowing red QR code, 7) glowing orbs orbiting in a closed loop, 8) a surveillance camera with a red targeting reticle. cute chibi dark-fantasy game art, soft painterly shading, clean dark outline, glowing magical accents, consistent lighting from top-left, high detail, no text, no numbers, no watermark
+
+【第 9 張：icon_rlyeh.png】
+game skill icon sheet, 8 icons in a 4x2 grid, each icon a rounded square with a dark background and a single clear centered subject, evenly spaced, same size, same style: 1) a dark water geyser erupting from the ground, 2) purple whispering mouths and runes in the air, 3) a cold fog cloud with icy mountains behind, 4) a strange colored meteor crystal shattering into shards, 5) an old brass diving helmet with bubbles, 6) dark green kelp tentacles grabbing, 7) a deep green-black whirlpool, 8) a deep sea anglerfish with a glowing lure. cute chibi dark-fantasy game art, soft painterly shading, clean dark outline, glowing magical accents, consistent lighting from top-left, high detail, no text, no numbers, no watermark
