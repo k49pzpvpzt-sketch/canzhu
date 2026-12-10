@@ -1843,7 +1843,7 @@ if(e.type==='xi'&&!e.term&&e.hp<e.mhp*.3){e.term=1;e.hp=e.mhp*.7;G.stamp={t:0};$
 /* ---------- update ---------- */
 const keys=new Set(),joy={on:false,ox:0,oy:0,x:0,y:0,id:null};
 function update(dt){
-  G.t+=dt;G.anim+=dt;G.frz=Math.max(0,G.frz-dt);G.flash=Math.max(0,G.flash-dt);const frz=G.frz>0;
+  G.t+=dt;G.anim+=dt;if(G.gwIn>0&&(G.gwIn-=dt)<=0&&G.gw)gwEnter();G.frz=Math.max(0,G.frz-dt);G.flash=Math.max(0,G.flash-dt);const frz=G.frz>0;
   for(const k in G.buf)G.buf[k]=Math.max(0,G.buf[k]-dt);
   const M=MAPS[G.map];
   if(G.bossI<2&&G.t>=BOSS_T[G.bossI]){const b=spawn(M.bosses[G.bossI]);G.boss=b;warn('boss',ET[b.type].name+' 現身',{crypt:'黑暗深處有東西醒了',sun:'百鬼之主降臨',tw:'全校師生請注意，請立即到司令台集合',cn:'請廣大群眾保持社會穩定',xian:'天地變色，大能現身',rlyeh:'祂從海底醒來了'}[G.map]);G.bossI++}
@@ -2553,7 +2553,7 @@ function openClasses(){mode='title';const M=MAPS[selMap],last=store.get('candleC
   setTimeout(()=>{const b=$('clsList').querySelector('.last')||$('clsList').querySelector('button');if(b)b.focus()},30)}
 function start(cls){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}else{try{AC.resume()}catch(e){}}
   store.set('candleCls',cls);store.set('candleMap',selMap);reset(cls,selMap);pasNames(G.map);kit();mode='play';show(null);banner(CLS[cls].n+'，撐住');if(BIO[cls])setTimeout(()=>{if(mode==='play'&&G.t<4)toast(`${CLS[cls].n}：「${BIO[cls][1]}」`)},900);if(selMap==='tw')setTimeout(bell,400);bgmStart(G.map);sfx(330,.4,'triangle',.05,2);
-  G.aura=store.get('candleAura','none');const gs=gwPick(G.map),gst=gwStars();if(gs&&GW[gs]&&(GW[gs].m===G.map||GW[gs].m==='all')&&gst[gs]>0){G.gw=gs;G.gwc=gwCfg(gs,gst[gs]);G.gws={t:.6,a:0,b:[],r:[],w:[],bm:null};setTimeout(()=>{if(mode==='play'&&G.gw===gs)gwEnter()},3900)}}
+  G.aura=store.get('candleAura','none');const gs=gwPick(G.map),gst=gwStars();if(gs&&GW[gs]&&(GW[gs].m===G.map||GW[gs].m==='all')&&gst[gs]>0){G.gw=gs;G.gwc=gwCfg(gs,gst[gs]);G.gws={t:.6,a:0,b:[],r:[],w:[],bm:null};G.gwIn=3.9}}
 function pause(on){if(on&&mode==='play'){mode='pause';show('paused');$('resumeB').focus()}else if(!on&&mode==='pause'){mode='play';show(null)}}
 function wonPrompt(){mode='won';const M=MAPS[G.map];
   $('wonL').textContent=`${CLS[P.cls].n}${/[0-9A-Za-z]$/.test(CLS[P.cls].n)?' ':''}在 ${fmt(G.t)} 打倒了${ET[M.bosses[1]].name}，這局已經算通關。要現在結算，還是繼續撐下去，看看能活多久？`+(G.cdNew?'　打倒他的那一刻，西南方的天空好像有什麼東西起飛了……':'');
