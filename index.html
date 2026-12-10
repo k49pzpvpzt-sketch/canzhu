@@ -3352,9 +3352,9 @@ function warnSnd(m,boss){if(!AC||muted)return;const o=OUT(),t=AC.currentTime;try
   else if(m==='xian'){INS.gong(o,t,.08,98,3);for(let i=0;i<(boss?4:2);i++)INS.bell(o,mf(boss?69-i*5:76-i*3),t+.4+i*.3,1.6,.05)}
   else{for(let i=0;i<(boss?3:2);i++)tone(o,420,t+i*.9,.85,.05,'sawtooth',.05,(x,t0)=>{x.frequency.linearRampToValueAtTime(760,t0+.45);x.frequency.linearRampToValueAtTime(420,t0+.85)})}}catch(e){}}
 const WST={curse:{bg:'#1a0828ee',fg:'#c07aff',st:'#9a3aff',hd:'詛 咒'},crypt:{bg:'#14060aee',fg:'#ff3d55',st:'#ff3d55',hd:'WARNING'},sun:{bg:'#0e1230ee',fg:'#ff5a7a',st:'#e8dcc0',hd:'妖 警 報'},tw:{bg:'#14140cee',fg:'#ffd22a',st:'#ffd22a',hd:'校園廣播'},cn:{bg:'#7a0a10ee',fg:'#ffe066',st:'#ffe066',hd:'緊急通知'},xian:{bg:'#08161eee',fg:'#7fe0ff',st:'#c9a23a',hd:'天 象 示 警'}};
-function drawWarn(t){const w=G.warn;if(!w)return;const q=w.t/w.L;if(q>=1){G.warn=null;return}
-  const a=q<.1?q/.1:q>.82?(1-q)/.18:1,m=w.curse?'curse':G.map,S2=WST[m]||WST.crypt,bh=w.boss?110:94,by=Math.round(H*(w.boss?.2:.16)),sl=q<.1?(1-q/.1)*W*.4:0;
-  ctx.save();if(w.boss)vig((.3+Math.sin(t*10)*.15)*a,'230,20,40');ctx.globalAlpha=a;ctx.translate(-sl,0);
+function drawWarn(t){const w=G.warn,tE=$('toast');if(!w){if(tE.style.top)tE.style.top='';return}const q=w.t/w.L;if(q>=1){G.warn=null;tE.style.top='';return}
+  const a=q<.1?q/.1:q>.82?(1-q)/.18:1,m=w.curse?'curse':G.map,S2=WST[m]||WST.crypt,bh=w.boss?110:94,bE=$('boss'),bU=$('buffs'),bB=Math.max(bE&&!bE.hidden?bE.getBoundingClientRect().bottom+8:0,bU&&bU.childElementCount?bU.getBoundingClientRect().bottom+8:0),by=Math.round(Math.max(H*(w.boss?.2:.16),bB)),sl=q<.1?(1-q/.1)*W*.4:0;
+  {const tp=(by+bh+10)+'px';if(tE.style.top!==tp)tE.style.top=tp}ctx.save();if(w.boss)vig((.3+Math.sin(t*10)*.15)*a,'230,20,40');ctx.globalAlpha=a;ctx.translate(-sl,0);
   ctx.fillStyle=S2.bg;ctx.fillRect(0,by,W,bh);
   if(m==='tw'){for(const yy of [by,by+bh-8]){ctx.save();ctx.beginPath();ctx.rect(0,yy,W,8);ctx.clip();for(let x=-40+((t*60)%32);x<W+40;x+=32){ctx.fillStyle=S2.st;ctx.beginPath();ctx.moveTo(x,yy+8);ctx.lineTo(x+16,yy+8);ctx.lineTo(x+24,yy);ctx.lineTo(x+8,yy);ctx.fill()}ctx.restore()}}
   else{ctx.fillStyle=S2.st;ctx.fillRect(0,by,W,3);ctx.fillRect(0,by+bh-3,W,3);ctx.globalAlpha=a*.5;ctx.font='900 9px "Noto Sans TC",sans-serif';ctx.textAlign='left';const tk=(S2.hd+'　▲　').repeat(30);ctx.fillText(tk,-((t*50)%160),by+13);ctx.fillText(tk,-160+((t*50)%160),by+bh-5);ctx.globalAlpha=a}
