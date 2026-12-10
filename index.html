@@ -1431,8 +1431,8 @@ function weapons(dt){if(G.gw){if(!G.gwc||G.gwc.id!==G.gw)G.gwc=gwCfg(G.gw,gwStar
   if(w.cannon&&ready('cannon',dt)){const L=w.cannon,ev=v.cannon;G.wt.cannon=Math.max(1,3-.18*L)*cd;const n=(1+Math.floor(L/4))*(ev?3:1),c=E.filter(e=>!e.dead&&(e.x-P.x)**2+(e.y-P.y)**2<380*380);
     for(let i=0;i<n;i++){const t=c.length?c[Math.floor(Math.random()*c.length)]:null,x=t?t.x+rnd(-20,20):P.x+rnd(-200,200),y=t?t.y+rnd(-20,20):P.y+rnd(-200,200),l=.6+i*.08;
       FX.push({k:'pb',vis:'ball',x0:P.x,y0:P.y,x,y,R:(55+5*L)*A,dmg:25+10*L,l,L0:l,fire:ev,onEnd:boomP,c:'#ff8a3a'})}sfx(120,.2,'sawtooth',.05,.5)}
-  if(w.fan){const L=w.fan,ev=v.fan;if(ready('fan',dt)){G.wt.fan=Math.max(.8,2-.1*L)*cd;const n=2+Math.floor(L/3);
-      for(let i=0;i<n;i++){const a=G.anim*2+i/n*TAU;B.push({k:'fan',boom:1,ev,x:P.x,y:P.y,vx:Math.cos(a)*380,vy:Math.sin(a)*380,dmg:(9+3.5*L)*(ev?1.5:1),l:2.6,age:0,sz:12*A,hit:new Map()})}sfx(800,.08,'sine',.03,1.4)}
+  if(w.fan){const L=w.fan,ev=v.fan;if(ready('fan',dt)){G.wt.fan=Math.max(.8,2-.1*L)*cd;const n=3+Math.floor(L/3);
+      for(let i=0;i<n;i++){const a=G.anim*2+i/n*TAU;B.push({k:'fan',boom:1,out:.55,ev,x:P.x,y:P.y,vx:Math.cos(a)*430,vy:Math.sin(a)*430,dmg:(12+4.5*L)*(ev?1.5:1),l:2.6,age:0,sz:14*A,hit:new Map()})}sfx(800,.08,'sine',.03,1.4)}
     if(ev&&ready('vortex',dt)){G.wt.vortex=.25;query(P.x,P.y,150*A,e=>{hit(e,(15+3*L)*.6);e.sl=.3})}}
   if(w.ball){const L=w.ball,ev=v.ball;if(ready('ball',dt)){const t=nearest(P.x,P.y,480);if(t){G.wt.ball=Math.max(.5,1.4-.07*L)*cd;const n=1+Math.floor(L/4),a0=Math.atan2(t.y-P.y,t.x-P.x);
       for(let i=0;i<n;i++){const a=a0+(i-(n-1)/2)*.25;B.push({k:'ball',x:P.x,y:P.y,vx:Math.cos(a)*430,vy:Math.sin(a)*430,dmg:(12+4*L)*(ev?1.4:1),bounce:2+Math.floor(L/3),l:1.6,sz:10*A,kb:1,hit:new Set()})}sfx(220,.06,'square',.03,.7)}else G.wt.ball=.1}
@@ -1907,7 +1907,7 @@ function update(dt){
   weapons(dt);ultTick(dt);sanTick(dt);
   for(const b of B){b.l-=dt;if(b.l<=0)continue;
     if(b.boom){b.age+=dt;
-      if(b.age>.35){const dx=P.x-b.x,dy=P.y-b.y,d=Math.hypot(dx,dy)||1;b.vx+=dx/d*1500*dt;b.vy+=dy/d*1500*dt;const sp=Math.hypot(b.vx,b.vy);if(sp>540){b.vx*=540/sp;b.vy*=540/sp}if(d<22&&b.age>.6){b.l=0;continue}}
+      if(b.age>(b.out||.35)){const dx=P.x-b.x,dy=P.y-b.y,d=Math.hypot(dx,dy)||1;b.vx+=dx/d*1500*dt;b.vy+=dy/d*1500*dt;const sp=Math.hypot(b.vx,b.vy);if(sp>540){b.vx*=540/sp;b.vy*=540/sp}if(d<22&&b.age>.6){b.l=0;continue}}
       else{b.vx*=1-1.6*dt;b.vy*=1-1.6*dt}
       if(b.k==='fan'){const s=Math.sin(b.age*10)*120*dt,sp=Math.hypot(b.vx,b.vy)||1;b.x+=-b.vy/sp*s;b.y+=b.vx/sp*s;if(FX.length<520&&Math.random()<.4)FX.push({k:'pet',x:b.x,y:b.y,vx:rnd(-20,20),vy:rnd(10,40),l:.8,a:Math.random()*6})}
       b.x+=b.vx*dt;b.y+=b.vy*dt;
