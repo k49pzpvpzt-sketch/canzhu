@@ -90,6 +90,7 @@ p{margin:12px 0}
 .card{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;text-align:left;width:100%;padding:14px;border-radius:14px;border:1px solid var(--edge);background:#2a2030;color:var(--bone);cursor:pointer;font:inherit}
 .card:hover{border-color:var(--soul)}
 .card .k{grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#0006;color:var(--soul);font-weight:900}
+.card .k.ki{width:60px;height:60px;background:none;position:relative}.card .k.ki canvas{width:60px;height:60px;display:block}.card .k.ki i{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#000c;font:900 12px/20px sans-serif;font-style:normal;text-align:center}
 .card b{font:900 18px "Noto Serif TC",serif}
 .card b span{font:700 13px "Noto Sans TC",sans-serif;color:var(--soul);margin-left:8px}
 .card b span.new{color:#ff8a98}
@@ -605,7 +606,7 @@ function lightPass(map,camX,camY,vw,vh,playing,t){const M=MAPS[map],k=4,lw=Math.
   n=0;for(const f of FX){if(n>40)break;if(typeof f.x==='number'&&f.r>8&&f.r<420&&f.l>0){n++;L(f.x,f.y,f.r*1.3,Math.min(.8,f.l*2))}}
   c.globalAlpha=1;c.globalCompositeOperation='source-over';ctx.save();ctx.setTransform(DPR,0,0,DPR,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(LM,0,0,W,H);ctx.restore()}
 const PAT={crypt:mkTile('crypt'),sun:mkTile('sun'),tw:mkTile('tw'),cn:mkTile('cn'),xian:mkTile('xian'),rlyeh:mkTile('rlyeh')};
-const FLR={crypt:448,sun:520};for(const m in FLR){const im=new Image();im.onload=()=>{try{const p=ctx.createPattern(im,'repeat');if(p.setTransform)p.setTransform(new DOMMatrix().scaleSelf(FLR[m]/im.width));PAT[m]=p}catch(e){}};im.src='art/floor_'+m+'.webp'}
+const FLR={crypt:448,sun:520,rlyeh:480,xian:560,cn:440,tw:330};for(const m in FLR){const im=new Image();im.onload=()=>{try{const p=ctx.createPattern(im,'repeat');if(p.setTransform)p.setTransform(new DOMMatrix().scaleSelf(FLR[m]/im.width));PAT[m]=p}catch(e){}};im.src='art/floor_'+m+'.webp'}
 const decoAt=(cx,cy)=>Math.abs(Math.sin(cx*12.9898+cy*78.233)*43758.5453)%1;
 
 /* ---------- data ---------- */
@@ -2116,10 +2117,11 @@ function symIcon(c,k,col){icoTile(c,col||'#ffd27a99',icoA(col||'#ffd27a','33'));
 
 /* ---------- level up ---------- */
 let opts=[];
+const cardK=(k,i)=>MSK[k]?`<span class="k ki"><canvas class="ic" width="96" height="96" data-ic="ms:${k}:"></canvas><i>${i+1}</i></span>`:`<span class="k">${i+1}</span>`;
 function openBranch(){const k=G.brQ[0],S=MSK[k],B2=MBR[S.tpl];mode='level';opts=[0,1].map(b=>({t:'r',k,b}));
   $('lvTitle').textContent=S.n+' 5 級：選一個方向';$('lvHint').textContent='分支選了就不能改，兩邊各有代價';
-  $('cards').innerHTML=opts.map((o,i)=>`<button class="card fuse" data-i="${i}"><span class="k">${i+1}</span><b>${S.n}・${B2[i][0]}<span>分支</span></b><small>${B2[i][1]}</small></button>`).join('');
-  show('levelup');sfx(660,.15,'triangle',.05,1.5);setTimeout(()=>sfx(990,.2,'triangle',.05,1.5),120);setTimeout(()=>{const b=$('cards').querySelector('button');if(b)b.focus()},30)}
+  $('cards').innerHTML=opts.map((o,i)=>`<button class="card fuse" data-i="${i}">${cardK(k,i)}<b>${S.n}・${B2[i][0]}<span>分支</span></b><small>${B2[i][1]}</small></button>`).join('');
+  icoPaint($('cards'));show('levelup');sfx(660,.15,'triangle',.05,1.5);setTimeout(()=>sfx(990,.2,'triangle',.05,1.5),120);setTimeout(()=>{const b=$('cards').querySelector('button');if(b)b.focus()},30)}
 function openLevel(){if(mode!=='play')return;if(G.brQ&&G.brQ.length){openBranch();return}mode='level';$('lvTitle').textContent=G.map==='xian'?'修為精進・'+realmOf(P.lvl).n:G.map==='rlyeh'?'又往下潛了 20 尺':'燭火變亮了';$('lvHint').textContent='選一項強化（也可以按數字鍵）';sfx(520,.12,'triangle',.05,1.5);setTimeout(()=>sfx(780,.2,'triangle',.05,1.5),110);
   const c=[],nw=Object.keys(G.w).length,np=Object.keys(G.p).length;
   for(const k in WEP){const l=G.w[k]||0;if(WEP[k].ex&&!l)continue;if(!l&&!skillOk(k,G.map))continue;if(l<WMAX&&(l||nw<SLOTS+G.xslot))c.push({t:'w',k,l,wt:l?(WEP[k].ex?5:4):2})}
@@ -2139,8 +2141,8 @@ function openLevel(){if(mode!=='play')return;if(G.brQ&&G.brQ.length){openBranch(
     const tag=o.l?`<span>等級 ${o.l} → ${o.l+1}${o.l+1===max?(ex?'（覺醒）':'（滿級）'):''}</span>`:`<span class="new">${o.t==='w'?'新技能':'新能力'}</span>`;
     let hint='';if(ex&&!G.evo[o.k])hint=`<br>滿 10 級自動覺醒成「${D.aw}」`;else if(o.t==='w'&&FUSE[o.k]&&!G.evo[o.k])hint=`<br>滿 10 級＋${PAS[FUSE[o.k].p].n} 可融合成「${FUSE[o.k].n}」`;
     else if(o.t==='p'){const fw=Object.keys(FUSE).find(k=>FUSE[k].p===o.k&&G.w[k]&&!G.evo[k]);if(fw&&G.w[fw]&&!G.evo[fw])hint=`<br>搭配 ${WEP[fw].n} 10 級可融合`}
-    return `<button class="card${ex?' exw':''}" data-i="${i}"><span class="k">${i+1}</span><b>${D.n}${tag}</b><small>${o.t==='w'?(o.l?D.u:D.d):D.d}${hint}</small></button>`}).join('');
-  show('levelup');setTimeout(()=>{const b=$('cards').querySelector('button');if(b)b.focus()},30)}
+    return `<button class="card${ex?' exw':''}" data-i="${i}">${o.t==='w'?cardK(o.k,i):`<span class="k">${i+1}</span>`}<b>${D.n}${tag}</b><small>${o.t==='w'?(o.l?D.u:D.d):D.d}${hint}</small></button>`}).join('');
+  icoPaint($('cards'));show('levelup');setTimeout(()=>{const b=$('cards').querySelector('button');if(b)b.focus()},30)}
 function choose(i){const o=opts[i];if(!o||mode!=='level')return;
   if(o.t==='r'){G.brQ.shift();G.br[o.k]='ab'[o.b];const S=MSK[o.k];banner(S.n+'・'+MBR[S.tpl][o.b][0]);burstFx(S.c);chime();G.hs=Math.max(G.hs||0,.05);kit();mode='play';show(null);if(G.pend>0||G.brQ.length)openLevel();return}
   if(o.t==='z'){quizAns(o);return}
@@ -2677,7 +2679,10 @@ function drawBellShape(c,S,al,t){c.strokeStyle=S.c;c.lineWidth=2;c.fillStyle=S.c
     else if(S.vis==='omamori'){c.globalAlpha=al;c.beginPath();c.arc(0,0,27,0,7);c.globalAlpha=al*.5;c.fill();c.globalAlpha=.8;c.stroke();c.fillStyle='#ff8aa8';c.fillRect(-6,-44,12,16);c.fillStyle='#fff';c.fillRect(-3,-40,6,2)}
     else{c.beginPath();c.moveTo(-26,22);c.quadraticCurveTo(-24,-6,-16,-18);c.quadraticCurveTo(0,-34,16,-18);c.quadraticCurveTo(24,-6,26,22);c.closePath();c.globalAlpha=al*.6;c.fill();c.globalAlpha=.7;c.stroke()}
 }
-function mskIcon(c,k,fu){const S=MSK[k],t=1;icoTile(c,fu?'#ffd27a':icoA(S.c,'cc'),icoA(S.c,'40'),84,fu?3:2);c.save();icoRR(c,8,8,80,80,18);c.clip();
+const ICI={};for(const m of ['xian','sun','tw']){const im=new Image();im.onload=()=>{ICI[m]=im};im.src='art/icon_'+m+'.webp'}
+function mskIcon(c,k,fu){const S=MSK[k],t=1;
+  const im=ICI[S.m];if(im){const i=Object.keys(MSK).filter(q=>MSK[q].m===S.m).indexOf(k);if(i>=0&&i<8){const rim=fu?'#ffd27a':icoA(S.c,'cc');icoTile(c,rim,icoA(S.c,'40'),84,fu?3:2);c.save();icoRR(c,8,8,80,80,18);c.clip();c.drawImage(im,i*128,0,128,128,8,8,80,80);c.restore();
+    c.save();icoRR(c,8.5,8.5,79,79,17.5);c.strokeStyle=rim;c.lineWidth=fu?3.5:2;c.stroke();if(fu){c.globalCompositeOperation='lighter';glow(c,48,48,46,'#ffd27a33')}c.restore();return}}icoTile(c,fu?'#ffd27a':icoA(S.c,'cc'),icoA(S.c,'40'),84,fu?3:2);c.save();icoRR(c,8,8,80,80,18);c.clip();
   if(S.tpl==='wave'){c.translate(50,50);c.rotate(-.5);drawMWave(c,{vx:1,vy:0,sz:24,l:1,c:S.c,c2:S.c2});if(fu){c.translate(-20,0);drawMWave(c,{vx:1,vy:0,sz:16,l:1,c:S.c,c2:S.c2})}}
   else if(S.tpl==='chain'){const p=[{x:20,y:68},{x:38,y:34},{x:58,y:62},{x:76,y:28}];drawMFx(c,{k:'chain',pts:p,l:.28,ev:fu,c:S.c,c2:S.c2,seed:3,note:k==='note'},t);if(k!=='note'){c.fillStyle=S.c2;for(const q of p.slice(1)){c.beginPath();c.arc(q.x,q.y,4,0,7);c.fill()}}}
   else if(S.tpl==='frost'){c.translate(48,48);glow(c,0,0,34,S.c2+'66');c.strokeStyle=S.c;c.lineWidth=3;for(let j=0;j<6;j++){c.save();c.rotate(j/6*TAU);c.beginPath();c.moveTo(0,0);c.lineTo(0,-26);c.moveTo(0,-14);c.lineTo(-7,-21);c.moveTo(0,-14);c.lineTo(7,-21);c.stroke();c.restore()}if(fu){c.lineWidth=1.5;c.beginPath();c.arc(0,0,31,0,7);c.stroke()}}
