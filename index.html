@@ -612,7 +612,7 @@ function lightPass(map,camX,camY,vw,vh,playing,t){const M=MAPS[map],k=4,lw=Math.
   const c=LMC,sc=S/k;c.globalCompositeOperation='source-over';c.clearRect(0,0,lw,lh);c.fillStyle=`rgba(${M.dark},${M.dA*.3})`;c.fillRect(0,0,lw,lh);c.save();c.scale(sc*1.7,sc*1.7);c.translate(-camX/1.7,-camY/1.7);c.fillStyle=MACRO;c.fillRect(camX/1.7,camY/1.7,lw/sc/1.7+2,lh/sc/1.7+2);c.restore();c.globalCompositeOperation='destination-out';
   const L=(x,y,r,a)=>{const sx=(x-camX)*sc,sy=(y-camY)*sc,R=r*sc;if(sx<-R||sy<-R||sx>lw+R||sy>lh+R)return;c.globalAlpha=a;c.drawImage(LDOT,sx-R,sy-R,R*2,R*2)};
   if(playing)L(P.x,P.y,260*P.light*(G.evL||1),1);
-  if(map==='crypt'){const x0=Math.floor(camX/160)-1,x1=Math.floor((camX+vw)/160)+1,y0=Math.floor(camY/160)-1,y1=Math.floor((camY+vh)/160)+1;for(let cx=x0;cx<=x1;cx++)for(let cy=y0;cy<=y1;cy++){const h=decoAt(cx,cy);if(h>=.18&&h<=.3)L(cx*160+h*400,cy*160+(h*977%1)*160-12,95+Math.sin(t*9+cx)*5,.9)}}
+  if(map==='crypt'){const x0=Math.floor(camX/160)-1,x1=Math.floor((camX+vw)/160)+1,y0=Math.floor(camY/160)-1,y1=Math.floor((camY+vh)/160)+1;for(let cx=x0;cx<=x1;cx++)for(let cy=y0;cy<=y1;cy++){const h0=decoAt(cx,cy),h=decoH(h0);if(h>=.18&&h0<=DECO_P)L(cx*160+h*400,cy*160+(h0*977%1)*160-12,95+Math.sin(t*9+cx)*5,.9)}}
   let n=0;for(const b of B){if(n++>70)break;L(b.x,b.y,46,.55)}
   n=0;for(const g of GEM){if(n++>60)break;L(g.x,g.y,22,.45)}
   for(const u of PU)L(u.x,u.y,60,.6);
@@ -622,6 +622,20 @@ function lightPass(map,camX,camY,vw,vh,playing,t){const M=MAPS[map],k=4,lw=Math.
 const PAT={crypt:mkTile('crypt'),sun:mkTile('sun'),tw:mkTile('tw'),cn:mkTile('cn'),xian:mkTile('xian'),rlyeh:mkTile('rlyeh')};
 const FLR={crypt:448,sun:520,rlyeh:480,xian:560,cn:440,tw:330};for(const m in FLR){const im=new Image();im.onload=()=>{try{const p=ctx.createPattern(im,'repeat');if(p.setTransform)p.setTransform(new DOMMatrix().scaleSelf(FLR[m]/im.width));PAT[m]=p}catch(e){}};im.src='art/floor_'+m+'.webp'}
 const decoAt=(cx,cy)=>Math.abs(Math.sin(cx*12.9898+cy*78.233)*43758.5453)%1;
+/* props: DECO_P of cells hold one; footprint colliders [ox,oy,rx,ry] by type band */
+const DECO_P=.42,decoH=h=>h*.3/DECO_P;
+const DSOL={crypt:[[.08,[[0,10,13,6]]],[.18,[]],[1,[[0,8,6,4]]]],
+ sun:[[.06,[[-26,28,7,5],[26,28,7,5]]],[.14,[[0,14,10,5]]],[.22,[[0,12,14,5]]],[1,[[0,15,8,4]]]],
+ tw:[[.025,[[0,4,32,9]]],[.05,[[0,4,58,11]]],[.11,[[0,8,26,7]]],[.17,[[0,12,9,4]]],[.23,[[0,8,20,7]]],[.27,[[0,12,18,6]]],[1,[[0,10,9,4]]]],
+ cn:[[.03,[[0,6,38,10]]],[.06,[[0,4,66,11]]],[.12,[[0,10,15,6]]],[.18,[]],[.23,[[0,8,32,7]]],[1,[[0,6,16,5]]]],
+ xian:[[.03,[[0,6,44,11]]],[.06,[[0,12,16,5]]],[.1,[[0,12,17,6]]],[.17,[]],[.23,[[0,10,11,4]]],[1,[]]],
+ rlyeh:[[.035,[[0,28,30,10]]],[.08,[[0,18,17,6]]],[.15,[[0,10,12,5]]],[.23,[]],[1,[]]]};
+const decoSol=(m,h)=>{const L=DSOL[m];if(!L)return null;for(const b of L)if(h<b[0])return b[1];return null};
+const FLYT=new Set(['bat','wraith','onibi','ittan','mosq','imp','virus']);
+function decoPush(o,r){const m=G.map,L=DSOL[m];if(!L)return;const bx=Math.floor(o.x/160),by=Math.floor(o.y/160);
+ for(let cx=bx-1;cx<=bx+1;cx++)for(let cy=by-1;cy<=by+1;cy++){const h0=decoAt(cx,cy);if(h0>DECO_P)continue;const h=decoH(h0),sl=decoSol(m,h);if(!sl||!sl.length)continue;
+  const dx0=cx*160+h0*400*.3/DECO_P,dy0=cy*160+(h0*977%1)*160;
+  for(const q of sl){const ex=dx0+q[0],ey=dy0+q[1],k=q[2]/q[3],vx=o.x-ex,vy=(o.y-ey)*k,d=Math.hypot(vx,vy),R=q[2]+r;if(d<R&&o===P){let ch=0;cellsAround(ex,ey,q[2]+60,(a,b)=>{const c=chestAt(a,b);if(c&&Math.abs(c.x-ex)<q[2]+24&&Math.abs(c.y-ey)<q[3]+40)ch=1});if(ch)continue}if(d<R){if(d<.01){o.y=ey+(q[3]+r/k)+.1;continue}const f=R/d;o.x=ex+vx*f;o.y=ey+vy*f/k}}}}
 
 /* ---------- data ---------- */
 const MAPS={
@@ -1784,7 +1798,7 @@ function update(dt){
   if(G.rev>0){ix=-ix;iy=-iy}
   const il=Math.hypot(ix,iy);if(il>1){ix/=il;iy/=il}
   const spd=P.spd*(G.buf.haste>0?1.5:1)*(G.jindan>0?1.3:1)*(G.smoke>0?1.3:1)*(G.moto>0?1.8:1)*(P.slowT>0?.6:1)*(P.stuckT>0?0:1)*slow;
-  P.x+=ix*spd*dt;P.y+=iy*spd*dt;P.mv=il>.1;P.still=P.mv?0:P.still+dt;if(Math.abs(ix)>.1)P.face=ix>0?1:-1;if(il>.1){const l2=Math.hypot(ix,iy);P.dx=ix/l2;P.dy=iy/l2}
+  P.x+=ix*spd*dt;P.y+=iy*spd*dt;decoPush(P,P.r*.8);P.mv=il>.1;P.still=P.mv?0:P.still+dt;if(Math.abs(ix)>.1)P.face=ix>0?1:-1;if(il>.1){const l2=Math.hypot(ix,iy);P.dx=ix/l2;P.dy=iy/l2}
   P.hp=Math.min(P.max,P.hp+P.reg*dt);P.inv-=dt;P.slowT-=dt;P.stuckT-=dt;
   if(G.map==='cn')zjTick(dt);
   if(G.map==='cn'){cellsAround(P.x,P.y,700,(cx,cy)=>{const c=chestAt(cx,cy);if(!c)return;const dx=c.x-P.x,dy=c.y-P.y,d=Math.hypot(dx,dy)||1;if(d<240&&d>P.r+16){let o=G.cOff.get(c.k);if(!o){o={x:0,y:0,m:0};G.cOff.set(c.k,o);toast('寶箱跟外資一樣開始撤離了！')}const sp=110*dt;o.x+=dx/d*sp;o.y+=dy/d*sp;o.m+=sp;if(o.m>700){G.opened.add(c.k);toast('寶箱撤資成功，離開了阿共國')}}});
@@ -1807,7 +1821,7 @@ function update(dt){
     let mx=dx/d,my=dy/d;if(e.fear>G.t){mx=-mx;my=-my}
     if(G.smoke>0&&!e.boss){mx=Math.cos(e.ph*.7+e.r);my=Math.sin(e.ph*.7+e.r)}
     else if(ET[e.type].wave){const w=Math.sin(e.ph*6)*.6;mx+=-my*w;my+=dx/d*w}
-    e.mx=mx;e.my=my;e.x+=mx*sp*dt;e.y+=my*sp*dt;
+    e.mx=mx;e.my=my;e.x+=mx*sp*dt;e.y+=my*sp*dt;if(!e.boss&&!FLYT.has(e.type))decoPush(e,e.r*.7);
     const a=grid.get(kc(Math.floor(e.x/CELL),Math.floor(e.y/CELL)));
     if(a&&!e.boss){let c=0;for(const o of a){if(o===e||o.dead)continue;if(++c>5)break;const ox=e.x-o.x,oy=e.y-o.y,od=Math.hypot(ox,oy),rr=e.r+o.r;if(od>0&&od<rr){const p=(rr-od)*.5;e.x+=ox/od*p;e.y+=oy/od*p}}}
     if(d<e.r+P.r&&G.smoke<=0&&!(e.hid>0)&&!e.fake)hurt(e.dmg*dm);
@@ -2982,7 +2996,7 @@ function render(){
   ctx.save();ctx.scale(S,S);ctx.translate(-camX,-camY);
   ctx.fillStyle=PAT[map];ctx.fillRect(camX-2,camY-2,vw+4,vh+4);
   const x0=Math.floor(camX/160)-1,x1=Math.floor((camX+vw)/160)+1,y0=Math.floor(camY/160)-1,y1=Math.floor((camY+vh)/160)+1;
-  for(let cx=x0;cx<=x1;cx++)for(let cy=y0;cy<=y1;cy++){const h=decoAt(cx,cy);if(h>.3)continue;drawDeco(ctx,map,h,cx*160+h*400,cy*160+(h*977%1)*160)}
+  for(let cx=x0;cx<=x1;cx++)for(let cy=y0;cy<=y1;cy++){const h0=decoAt(cx,cy);if(h0>DECO_P)continue;const h=decoH(h0);drawDeco(ctx,map,h,cx*160+h*400,cy*160+(h0*977%1)*160)}
   const mch=[];cellsAround(camX+vw/2,camY+vh/2,Math.max(vw,vh)/2+120,(cx,cy)=>{const tr=trapAt(cx,cy);if(tr){tr.s=trapState(tr,playing?G.t:t);drawTrap(tr,t)}const c=chestAt(cx,cy);if(c)mch.push(c)});
   for(const c of mch)drawChest(c.x,c.y+Math.sin(t*3+c.x)*2,t,c.gold);
   for(const f of FX){if(f.k==='w'){const a=Math.min(1,f.l/.5)*Math.min(1,(f.L0-f.l)/.15),fire=f.fire;ctx.globalAlpha=a*.55;const g=ctx.createRadialGradient(f.x,f.y,2,f.x,f.y,f.r);
