@@ -189,6 +189,7 @@ button.gcard{cursor:pointer}button.gcard:hover{transform:translateY(-2px)}
 .credit{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
 [hidden]{display:none!important}
 @media(max-width:480px){.row{gap:6px}.san{width:30vw}#clock{font-size:18px}#lv span{display:none}.ib{padding:0 6px;font-size:13px}.how{font-size:14px}#ultB{width:66px;height:66px}.chip.p:not(.fz){display:none}.chip{font-size:12px;padding:1px 6px}}
+#cheat{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:#07040acc}#cheat[hidden]{display:none}#chL{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#chL button{margin:0;font-size:15px;padding:12px 8px}#chL button.on{border-color:var(--soul);color:var(--soul)}
 </style>
 </head>
 <body>
@@ -229,6 +230,7 @@ button.gcard{cursor:pointer}button.gcard:hover{transform:translateY(-2px)}
     <button class="alt" id="gachaB">抽卡</button>
     <button class="alt" id="codexB">圖鑑</button>
     <button class="alt" id="saveB">備份／還原紀錄</button>
+    <button class="alt" id="cheatB">金手指</button>
     <div class="best" id="bestT"></div>
   </div>
 </div>
@@ -287,6 +289,7 @@ button.gcard{cursor:pointer}button.gcard:hover{transform:translateY(-2px)}
     <button class="alt" id="codexP">圖鑑</button>
     <button class="alt" id="vibB">手機震動：開</button>
     <button class="alt" id="ecoB">畫質</button>
+    <button class="alt" id="cheatP">金手指</button>
     <button class="alt" id="quitB">放棄這局</button>
   </div>
 </div>
@@ -343,6 +346,7 @@ button.gcard{cursor:pointer}button.gcard:hover{transform:translateY(-2px)}
 </div>
 </div>
 
+<div id="cheat" hidden><div class="tab"><h2>金手指</h2><p class="lore" id="chMsg">只給自己玩，別讓朋友知道。</p><div id="chL"></div><button class="go" id="chX">關閉</button></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1242,7 +1246,7 @@ function hit(e,d,kx=0,ky=0,raw=false,xc=0){if(e.dead)return;if(e.mark>G.t&&brOf(
   if(HC&&!ECO&&FX.length<440){for(let i=0;i<2;i++){const a=Math.random()*TAU,v=90+Math.random()*120;FX.push({k:'p',x:e.x,y:e.y-e.r*.4,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,l:.28,c:HC,sz:2})}}
   const n=performance.now();if(n-lastHitS>120){lastHitS=n;blip(150+Math.random()*40,.06,.022,700)}
   if(e.hp<=0)kill(e)}
-function hurt(d){if(P.inv>0||G.buf.shield>0||G.moto>0)return;if(G.bell>0&&G.bk&&G.w[G.bk]){bellBlock(d);return}const dd=d*P.armor*(G.evo.aura?.7:1)*sanTaken()*(G.purgeA>G.t?.6:1);P.hp-=dd;if(sanOn())sanHit(1.2);P.inv=.5;G.shake=.35;buzz(30);G.hs=Math.max(G.hs||0,.05);if(NUM.length<70)NUM.push({x:P.x,y:P.y-22,v:'-'+Math.round(dd),l:.8,L0:.8,hurt:1});sfx(110,.15,'sawtooth',.06,.5);FX.push({k:'h',l:.25})}
+function hurt(d){if(G.god)return;if(P.inv>0||G.buf.shield>0||G.moto>0)return;if(G.bell>0&&G.bk&&G.w[G.bk]){bellBlock(d);return}const dd=d*P.armor*(G.evo.aura?.7:1)*sanTaken()*(G.purgeA>G.t?.6:1);P.hp-=dd;if(sanOn())sanHit(1.2);P.inv=.5;G.shake=.35;buzz(30);G.hs=Math.max(G.hs||0,.05);if(NUM.length<70)NUM.push({x:P.x,y:P.y-22,v:'-'+Math.round(dd),l:.8,L0:.8,hurt:1});sfx(110,.15,'sawtooth',.06,.5);FX.push({k:'h',l:.25})}
 function kill(e){e.dead=true;G.kills++;G.kf++;if(e.mark>G.t)ntMarkDie(e);
   if(e.shat&&e.frz>G.t&&FX.length<480){const x=e.x,y=e.y,dm=e.shat;FX.push({k:'d',l:.04,onEnd:()=>{query(x,y,60*P.area,o=>hit(o,dm));FX.push({k:'ex',x,y,R:60*P.area,l:.28,c:'#cfefff'});for(let i=0;i<6;i++)FX.push({k:'p',x,y,vx:rnd(-170,170),vy:rnd(-170,170),l:.4,c:'#e8fbff',sz:3})}})}
   if(e.spr&&e.root>G.t&&FX.length<480){const sp=e.spr,x=e.x,y=e.y;FX.push({k:'d',l:.04,onEnd:()=>{let m=0;const c=[];query(x,y,190,o=>{if(!o.boss&&!(o.root>G.t))c.push(o)});c.sort((a,b)=>((a.x-x)**2+(a.y-y)**2)-((b.x-x)**2+(b.y-y)**2));for(const o of c.slice(0,2)){const d=o.elite?sp.d*.4:sp.d;o.stun=Math.max(o.stun||0,d);o.root=G.t+d;FX.push({k:'vine',vis:sp.vis,c:sp.c,c2:sp.c2,e:o,x:o.x,y:o.y,r:o.r,l:Math.max(.5,d),L0:Math.max(.5,d),dps:sp.dps,tk:0})}}})}if(G.pk.frenzy&&G.kf%150===0){G.buf.rage=Math.max(G.buf.rage,4);toast('殺意：傷害翻倍 4 秒')}if(G.pk.boom&&!e.boss&&Math.random()<.2&&FX.length<450){const x=e.x,y=e.y,R=65*P.area,dm=12+P.lvl*2.5;FX.push({k:'d',l:.05,onEnd:()=>{query(x,y,R,o=>{hit(o,dm)});FX.push({k:'ex',x,y,R,l:.3,c:'#ff8a3a'})}})}if(e.loot&&e.loot.length){for(const u of e.loot)PU.push({...u,x:e.x+rnd(-24,24),y:e.y+rnd(-24,24),l:20});e.loot=null;toast('奪寶散修倒下，搶走的東西全掉出來了')}if(e.type==='xi'){G.acc2=1;G.fence=null;G.bear=null}if(e.mini){PU.push({k:'chest',x:e.x+26,y:e.y,n:3,gold:1});G.hs=Math.max(G.hs||0,.1);G.shake=Math.max(G.shake,.5)}if(P.leech)P.hp=Math.min(P.max,P.hp+P.leech);
@@ -3538,6 +3542,20 @@ Object.assign(BIO,{
  olm:['在阿卡姆長大的年輕人，查家譜時發現祖母來自印斯茅斯的馬許家。他開始做夢，夢見海底的城市在呼喚他。他上船不是為了阻止誰，而是想知道自己到底是什麼。','我聽得懂祂們在說什麼。這才是最可怕的。']});
 Object.assign(MOBN,{deep:['深潛者','印斯茅斯外海的魚人，數量最多。'],towns:['印斯茅斯鎮民','已經「變了」一半的鎮民，又慢又耐打。'],cult:['克蘇魯教團信徒','會射出符文詛咒，打中會降低理智。'],jelly:['發光水母','靠近時會放電，把你麻痺一下。'],eel:['盲眼鰻','沒有眼睛，但會瞄準你突然衝過來。'],eelS:['幼鰻','會一整群圍過來。'],ritu:['儀式祭司','群星歸位時出現，站著不動唸咒。'],hydra:['母神海德拉','和大袞一起浮上來的母神。']});
 
+let CHOK=false;
+function cheatOpen(){if(!CHOK){const v=prompt('請輸入密碼');if(v===null)return;if(v.trim()!=='00707'){toast('密碼錯誤');return}CHOK=true}cheatRen();$('cheat').hidden=false}
+function cheatRen(){const inG=mode==='pause'&&G&&P;const L=[];
+  if(inG){L.push(['god',(G.god?'✓ ':'')+'無敵',()=>{G.god=!G.god;return G.god?'無敵開啟':'無敵關閉'}],
+    ['hp','補滿血',()=>{P.hp=P.max;if(P.san!==undefined)P.san=100;return '血補滿了'}],
+    ['lv','升 5 級',()=>{let n=P.next,x=0;for(let i=0;i<5;i++){x+=n;n=Math.round(n*1.12)}P.xp+=x;return '經驗灌好了，回到遊戲就會連續升級'}],
+    ['kill','全場秒殺',()=>{let n=0,bs=0;for(const e of E){if(e.dead||e.fake)continue;if(e.boss){e.hp=Math.min(e.hp,1);bs=1;continue}kill(e);n++}return `清掉 ${n} 隻`+(bs?'，王剩 1 滴血':'')}],
+    ['boss','跳到下一隻王',()=>{if(G.bossI>=2||G.boss)return G.boss?'王已經在場上了':'已經沒有下一隻王了';G.t=Math.max(G.t,BOSS_T[G.bossI]-2);return '2 秒後王就出來'}]);}
+  L.push(['tear','燭淚 +1000',()=>{store.set('candleTears',tears()+1000);return '燭淚 +1000，現在 '+tears()}],
+    ['gw','抽卡武器每把 +5',()=>{const v=gInv();for(const k in GW)v[k]=(v[k]||0)+5;store.set('gwInv',v);const sn=gSeen();for(const k in GW)sn[k]=1;store.set('gwSeen',sn);return '每把限定武器都多了 5 場'}],
+    ['cd','解鎖成都超人',()=>{store.set('cdUnlock',true);return '成都超人解鎖了'}]);
+  $('chL').innerHTML=L.map(([k,n])=>`<button class="alt" data-k="${k}">${n}</button>`).join('');
+  $('chL').onclick=e=>{const b=e.target.closest('button');if(!b)return;const it=L.find(x=>x[0]===b.dataset.k);$('chMsg').textContent=it[2]();cheatRen()}}
+$('cheatB').addEventListener('click',cheatOpen);$('cheatP').addEventListener('click',cheatOpen);$('chX').addEventListener('click',()=>{$('cheat').hidden=true;$('chMsg').textContent='只給自己玩，別讓朋友知道。'});
 show('title');
 }
 </script>
