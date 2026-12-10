@@ -364,6 +364,8 @@ function sfx(f,d=.08,type='square',v=.04,slide=0){if(!AC||muted)return;if(sfxCap
   if((mode==='play'||mode==='level')&&G&&SCL[G.map]&&G.map!=='crypt'&&!(f===110&&type==='sawtooth')){try{themed(G.map,f,d,v,slide)}catch(e){}return}
   try{const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide),n+d);
   g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(OUT());o.start(n);o.stop(n+d+.02)}catch(e){}}
+function blip(f,d,v,lp){if(!AC||muted||sfxCap())return;try{const o=AC.createOscillator(),g=AC.createGain(),fl=AC.createBiquadFilter(),n=AC.currentTime;o.type='triangle';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*.6,n+d);fl.type='lowpass';fl.frequency.value=lp||1400;g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.004);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(fl).connect(g).connect(OUT());o.start(n);o.stop(n+d+.02)}catch(e){}}
+let lastXpS=0,xpCombo=0;
 function bell(){if(!AC||muted)return;[659,523,587,392,0,392,587,659,523].forEach((f,i)=>{if(f)setTimeout(()=>sfx(f,.5,'sine',.045),i*380)})}
 
 /* ---------- music & themed sound ---------- */
@@ -1238,7 +1240,7 @@ function hit(e,d,kx=0,ky=0,raw=false,xc=0){if(e.dead)return;if(e.mark>G.t&&brOf(
   if(cr){const n2=performance.now();if(d>=60&&n2-(G.hsT||0)>450){G.hsT=n2;G.hs=Math.max(G.hs||0,.03)}if(n2-(G.crS||0)>90){G.crS=n2;hitSnd('crit')}}
   if(FX.length<520)FX.push({k:'sp',x:e.x+rnd(-5,5),y:e.y-e.r*.4+rnd(-5,5),a:Math.random()*TAU,l:.12,c:cr?'#ffd27a':(HC||'#fff')});
   if(HC&&!ECO&&FX.length<440){for(let i=0;i<2;i++){const a=Math.random()*TAU,v=90+Math.random()*120;FX.push({k:'p',x:e.x,y:e.y-e.r*.4,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,l:.28,c:HC,sz:2})}}
-  const n=performance.now();if(n-lastHitS>45){lastHitS=n;sfx(180+Math.random()*60,.04,'square',.018)}
+  const n=performance.now();if(n-lastHitS>120){lastHitS=n;blip(150+Math.random()*40,.06,.022,700)}
   if(e.hp<=0)kill(e)}
 function hurt(d){if(P.inv>0||G.buf.shield>0||G.moto>0)return;if(G.bell>0&&G.bk&&G.w[G.bk]){bellBlock(d);return}const dd=d*P.armor*(G.evo.aura?.7:1)*sanTaken()*(G.purgeA>G.t?.6:1);P.hp-=dd;if(sanOn())sanHit(1.2);P.inv=.5;G.shake=.35;buzz(30);G.hs=Math.max(G.hs||0,.05);if(NUM.length<70)NUM.push({x:P.x,y:P.y-22,v:'-'+Math.round(dd),l:.8,L0:.8,hurt:1});sfx(110,.15,'sawtooth',.06,.5);FX.push({k:'h',l:.25})}
 function kill(e){e.dead=true;G.kills++;G.kf++;if(e.mark>G.t)ntMarkDie(e);
@@ -1880,7 +1882,7 @@ function update(dt){
   const xm=P.xpm*(G.buf.wisdom>0?2:1)*(sanOn()&&P.san<40?1.2:1);
   for(const g of GEM){const dx=P.x-g.x,dy=P.y-g.y,d=Math.hypot(dx,dy);if(d<P.mag)g.m=1;
     if(g.m){const s=Math.max(300,700-d)*dt;g.x+=dx/(d||1)*Math.min(s,d);g.y+=dy/(d||1)*Math.min(s,d)}
-    if(d<P.r+8){g.got=1;P.xp+=g.v*xm;sfx(900+Math.random()*300,.04,'sine',.02)}}
+    if(d<P.r+8){g.got=1;P.xp+=g.v*xm;{const n=performance.now();if(n-lastXpS>90){xpCombo=n-lastXpS<400?Math.min(xpCombo+1,12):0;lastXpS=n;blip(mf(76+[0,2,4,7,9,12,14,16,19,21,24,26,28][xpCombo]),.09,.014,3000)}}}}
   GEM=GEM.filter(g=>!g.got);
   if(G.p.magnet){const R=Math.min(150,P.mag*.4);for(const u of PU){const dx=P.x-u.x,dy=P.y-u.y,d=Math.hypot(dx,dy);if(d<R&&d>1){const v=Math.min(d,320*dt);u.x+=dx/d*v;u.y+=dy/d*v}}}
   if(G.magShow>0)G.magShow-=dt;
