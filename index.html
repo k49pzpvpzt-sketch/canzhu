@@ -791,7 +791,7 @@ const WEP={
  cross:{n:'銀十字',d:'朝四個方向射出旋轉的銀十字。',u:'5 級起改成八方向，穿透更多。'},
  shuriken:{n:'手裏劍',ex:1,d:'射向最近的怪物，打中後彈向下一隻。',u:'更多手裏劍、彈跳更多次。',aw:'風魔大手裏劍',ad:'彈跳 +3，並放出兩枚螺旋擴散的巨大手裏劍。'},
  iai:{n:'居合斬',ex:1,d:'朝最近的怪物揮出一道大範圍的弧形斬擊。',u:'斬得更遠、更快、更痛。',aw:'燕返',ad:'前後各斬一刀，再補一圈 360 度的迴旋斬。'},
- knife:{n:'飛刀',ex:1,d:'朝移動方向連射飛刀，暴擊率額外 +15%。',u:'射得更快、更多把。',aw:'千本刃',ad:'每次射出十把扇形飛刀，可穿透。'},
+ knife:{n:'飛刀',ex:1,d:'朝最近的怪物連射飛刀，暴擊率額外 +15%。',u:'射得更快、更多把。',aw:'千本刃',ad:'每次射出十把扇形飛刀，可穿透。'},
  cannon:{n:'火炮',ex:1,d:'朝怪物群拋出炮彈，落地爆炸。',u:'更多炮彈、爆炸更大。',aw:'鬼炮連擊',ad:'炮彈數量三倍，爆炸後留下火海。'},
  fan:{n:'扇舞',ex:1,d:'扇子朝四周飛出再飛回來，沿路灑下花瓣。',u:'更多扇子、更高傷害。',aw:'千本櫻',ad:'身邊持續捲起櫻花漩渦，扇子更痛。'},
  ball:{n:'籃球',ex:1,d:'丟向最近的怪物，打中後彈向下一隻並把牠撞開。',u:'更多顆、彈更多次。',aw:'灌籃',ad:'每隔一段時間跳起來灌籃，砸向怪物最多的地方。'},
@@ -830,7 +830,7 @@ const FUSE={
 };
 /* ---------- 地圖技能：日之國、台灣學校、阿共國、修仙界各有自己的 8 個技能（地窖用原本的一般技能） ---------- */
 const MSK={
- jianqi:{m:'xian',tpl:'wave',n:'劍氣斬',d:'朝移動方向斬出一道月牙劍氣，越飛越大，穿透所有怪物。',fn:'劍氣縱橫',c:'#e8f6ff',c2:'#bfe6ff'},
+ jianqi:{m:'xian',tpl:'wave',n:'劍氣斬',d:'朝最近的怪物斬出一道月牙劍氣，越飛越大，穿透所有怪物。',fn:'劍氣縱橫',c:'#e8f6ff',c2:'#bfe6ff'},
  zhangl:{m:'xian',tpl:'strike',n:'掌心雷',d:'天雷劈向離你最近的幾隻怪物，落點周圍也會被電到。',fn:'雷池',c:'#cfe8ff',c2:'#7fb8ff'},
  hanbing:{m:'xian',tpl:'needle',n:'寒冰訣',d:'朝最近的怪物射出一扇冰針，打中會變慢。',fn:'冰封千里',c:'#e8fbff',c2:'#bfe6ff'},
  liuxing:{m:'xian',tpl:'rain',n:'天火流星',d:'小流星不停地落在畫面上，大多會砸在怪物頭上。',fn:'星落如雨',c:'#ff6a2a'},
@@ -840,7 +840,7 @@ const MSK={
  yinyang:{m:'xian',tpl:'pair',vis:'fish',n:'陰陽雙魚',d:'一黑一白兩條靈魚繞著你游，忽遠忽近，撞到怪物造成傷害。',fn:'太極',c:'#ffd27a'},
  kama:{m:'sun',tpl:'dash',n:'鎌鼬',d:'化作一陣風朝移動方向衝刺，衝刺時無敵，切開路上所有怪物。',fn:'鎌鼬三連',c:'#d8f0e0',c2:'#7fe0c8'},
  kitsu:{m:'sun',tpl:'chain',n:'狐火',d:'青白色的狐火打中最近的怪物，再一隻一隻跳過去。',fn:'百鬼火',c:'#bff5ff',c2:'#3ad0ff'},
- yuki:{m:'sun',tpl:'cone',n:'雪女之息',d:'朝面對的方向不停吹出寒氣，前方扇形內的怪物變慢並持續受傷。',fn:'吹雪',c:'#f4fbff',c2:'#cfe8ff'},
+ yuki:{m:'sun',tpl:'cone',n:'雪女之息',d:'朝最近的怪物不停吹出寒氣，扇形內的怪物變慢並持續受傷。',fn:'吹雪',c:'#f4fbff',c2:'#cfe8ff'},
  tengu:{m:'sun',tpl:'bounce',n:'天狗礫',d:'天狗丟下的石頭在畫面裡到處反彈，撞到怪物就造成傷害。',fn:'天狗大礫',c:'#c9a27a'},
  omamori:{m:'sun',tpl:'ward',n:'御守結界',d:'在腳下張開結界：小怪進不來（精英怪擋不住），碰到邊界會受傷，敵方子彈也會被擋掉。',fn:'八重結界',c:'#ff8aa8'},
  kumo:{m:'sun',tpl:'root',vis:'web',n:'土蜘蛛之絲',d:'蜘蛛絲從地上射出，把怪物黏住不能動，並持續受傷。',fn:'千絲網',c:'#e8e8f0',c2:'#b0b0c0'},
@@ -857,7 +857,7 @@ const MSK={
  hexie:{m:'cn',tpl:'beam',n:'和諧光波',d:'一道光束繞著你旋轉，掃到的怪物持續受傷。',fn:'全網和諧',c:'#ffe0e0',c2:'#e0263f'},
  lianzuo:{m:'cn',tpl:'mark',n:'連坐',d:'給身邊的怪物登記在冊；其中一隻死掉，其他被登記的一起受罰。',fn:'全家連坐',c:'#ffd0d0',c2:'#e0263f'},
  dongjie:{m:'cn',tpl:'frost',n:'凍結帳戶',d:'把身邊的怪物全部凍結；凍結中的怪物受到的傷害 +50%。',fn:'全面凍結',c:'#e8fbff',c2:'#9fd8ff'},
- chai:{m:'cn',tpl:'quake',n:'強拆',d:'朝移動方向震出一道裂縫，路上的怪物受傷並暈眩。',fn:'連夜強拆',c:'#e0263f'},
+ chai:{m:'cn',tpl:'quake',n:'強拆',d:'朝最近的怪物震出一道裂縫，路上的怪物受傷並暈眩。',fn:'連夜強拆',c:'#e0263f'},
  gfw:{m:'cn',tpl:'wall',n:'防火長城',d:'在前方築起一道城牆，怪物過不來、碰到會受傷，敵方子彈也會被擋下。',fn:'金盾工程',c:'#c9a23a'},
  redcode:{m:'cn',tpl:'charm',n:'紅碼',d:'給身邊的怪物賦紅碼，牠們會轉頭去咬同伴，時間到就原地爆開。',fn:'全員紅碼',c:'#e0263f',c2:'#ff8a8a'},
  neixun:{m:'cn',tpl:'loop',n:'內循環',d:'放出幾顆光球，繞一大圈之後回到你身上，路上碰到的怪物都會受傷。',fn:'雙循環',c:'#ff6a4a',c2:'#2a0a0a'},
@@ -955,7 +955,7 @@ function synHit(id){if(G.syn[id])return;G.syn[id]=1;const sn=store.get('synSeen'
 function pairCfg(k){const L=G.w[k],ev=G.evo[k],b=brOf(k);return {n:(ev?4:2)+(b==='a'?1:0),sp:(2.2+.1*L)*(b==='b'?1.6:1),r:pairR(L)*(b==='b'?.85:1),dm:(b==='a'?.9:b==='b'?1.3:1),big:1}}
 function mapW(dt,w,v,cd,A){
   for(const k in w){const S=MSK[k];if(!S)continue;const L=w[k],ev=v[k];HC=S.c2||S.c;
-    if(S.tpl==='wave'){if(!ready(k,dt))continue;const br=brOf(k);G.wt[k]=Math.max(.7,1.9-.1*L)*cd;const base=Math.atan2(P.dy,P.dx);let dirs=ev?[0,1,2,3,4,5,6,7].map(i=>base+i/8*TAU):L>=5?[base,base+Math.PI]:[base];
+    if(S.tpl==='wave'){if(!ready(k,dt))continue;const br=brOf(k);G.wt[k]=Math.max(.7,1.9-.1*L)*cd;const base=adir().a;let dirs=ev?[0,1,2,3,4,5,6,7].map(i=>base+i/8*TAU):L>=5?[base,base+Math.PI]:[base];
       if(br==='a')dirs=dirs.flatMap(a=>[a-.3,a,a+.3]);const dm=(16+6*L)*(ev?1.5:1)*(br==='a'?.5:br==='b'?1.15:1),sz=16*A*(ev?1.3:1)*(br==='a'?.8:1);
       for(const a of dirs){const o={k:'mwave',ev,c:S.c,c2:S.c2,x:P.x,y:P.y,vx:Math.cos(a)*430,vy:Math.sin(a)*430,dmg:dm,pierce:99,l:.85,sz,gr:30*A,hit:new Set()};if(br==='b'){o.boom=1;o.age=0;o.l=1.8;o.hit=new Map();o.sz*=1.5;o.gr=0}B.push(o)}sfx(1500,.1,'sawtooth',.025,.35)}
     else if(S.tpl==='chain'){if(!ready(k,dt))continue;const t0=nearest(P.x,P.y,420);if(!t0){G.wt[k]=.15;continue}G.wt[k]=Math.max(.55,1.6-.08*L)*cd;
@@ -991,7 +991,7 @@ function bellBlock(d){const k=G.bk,L=G.w[k],ev=G.evo[k],S=MSK[k],br=brOf(k),R=(1
 /* ---------- 地圖技能新玩法：每個技能都有自己的機制，不跟其他地圖共用 ---------- */
 let NTO=[];
 const ntR=(a,b)=>a+Math.random()*(b-a);
-const fdir=()=>{const d=Math.hypot(P.dx,P.dy)||1;return {x:P.dx/d||1,y:P.dy/d,a:Math.atan2(P.dy,P.dx)}};
+const fdir=()=>{const d=Math.hypot(P.dx,P.dy)||1;return {x:P.dx/d||1,y:P.dy/d,a:Math.atan2(P.dy,P.dx)}},adir=(R=420)=>{const t=nearest(P.x,P.y,R);if(!t)return fdir();const a=Math.atan2(t.y-P.y,t.x-P.x);return {x:Math.cos(a),y:Math.sin(a),a}};
 function viewE(m=0){return E.filter(e=>!e.dead&&!e.fake&&inView(e,m))}
 function ntShot(o){NTO.push(Object.assign({t:'p',hit:new Set(),pierce:0,l:1,sz:6},o))}
 function ntFx(o){NTO.push(Object.assign({t:'fx'},o))}
@@ -1033,7 +1033,7 @@ const NT={
      ntLine(ox,oy,P.x,P.y,28*P.area,e=>{if(D.hit.has(e))return;D.hit.add(e);hit(e,D.dm,D.ux*25,D.uy*25);ntSpark(e.x,e.y,MSK[D.k].c,3)});ntFx({k:D.k,v:'slash',x0:ox,y0:oy,x1:P.x,y1:P.y,l:.35,L0:.35,c:MSK[D.k].c});
      if(D.go>=D.len-.1){G.dashK=null;const k=D.k,ev=G.evo[k];if(brOf(k)==='b'){const R=90*P.area;query(P.x,P.y,R,e=>hit(e,D.dm));ntFx({k,v:'spin',x:P.x,y:P.y,R,l:.35,L0:.35,c:MSK[k].c})}
        if(ev)FX.push({k:'w',x:(D.x0+P.x)/2,y:(D.y0+P.y)/2,r:D.len*.45,dps:D.dm*.3,l:2*P.dur,L0:2*P.dur,tk:0})}}},
- cone:{f(k,S,L,ev,br,A,cd){const d=fdir(),rng=(135+9*L)*A*(br==='a'?1.3:br==='b'?.6:1),ha=br==='a'?.32:br==='b'?Math.PI:.52;G.cone=G.cone||{};G.cone[k]={a:d.a,rng,ha};if(!ready(k,DT))return;G.wt[k]=.2*cd;
+ cone:{f(k,S,L,ev,br,A,cd){const rng=(135+9*L)*A*(br==='a'?1.3:br==='b'?.6:1),d=adir(rng+80),ha=br==='a'?.32:br==='b'?Math.PI:.52;G.cone=G.cone||{};G.cone[k]={a:d.a,rng,ha};if(!ready(k,DT))return;G.wt[k]=.2*cd;
    const dm=(7.5+3.2*L)*(ev?1.6:1)*(br==='a'?1.4:br==='b'?.55:1),fz=ev&&(G.t%2<.2);
    query(P.x,P.y,rng,e=>{const a=Math.atan2(e.y-P.y,e.x-P.x),df=Math.abs(((a-d.a)%TAU+TAU*1.5)%TAU-Math.PI);if(df>ha)return;hit(e,dm);e.sl=.5;if(fz&&!e.boss)e.stun=Math.max(e.stun||0,.5)});
    if(FX.length<500)for(let i=0;i<3;i++){const a=d.a+ntR(-ha,ha),s=ntR(.5,1)*rng*2.2;FX.push({k:'p',x:P.x,y:P.y-4,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.45,c:i?S.c:S.c2,sz:4})}}},
@@ -1088,7 +1088,7 @@ const NT={
    for(let i=0;i<n;i++){const a=s.a+i/n*TAU;ntLine(P.x,P.y,P.x+Math.cos(a)*len,P.y+Math.sin(a)*len,14*A,e=>hit(e,dm))}}},
  mark:{f(k,S,L,ev,br,A,cd){if(!ready(k,DT))return;G.wt[k]=Math.max(.8,2-.1*L)*cd;const n=((2+Math.floor(L/2))+(br==='b'?2:0))*(ev?2:1),c=E.filter(e=>!e.dead&&!e.fake&&!(e.mark>G.t)&&(e.x-P.x)**2+(e.y-P.y)**2<300*300);
    for(let i=0;i<n&&c.length;i++){const e=c.splice(Math.floor(Math.random()*c.length),1)[0];e.mark=G.t+6;e.mkK=k;hit(e,5+2*L)}sfx(420,.08,'square',.02,1.2)}},
- quake:{f(k,S,L,ev,br,A,cd){if(!ready(k,DT))return;G.wt[k]=Math.max(1.2,3-.13*L)*cd;const d=fdir(),dirs=ev?[0,1,2,3].map(i=>d.a+i*Math.PI/2):br==='b'?[d.a-.4,d.a,d.a+.4]:[d.a];
+ quake:{f(k,S,L,ev,br,A,cd){if(!ready(k,DT))return;G.wt[k]=Math.max(1.2,3-.13*L)*cd;const d=adir(),dirs=ev?[0,1,2,3].map(i=>d.a+i*Math.PI/2):br==='b'?[d.a-.4,d.a,d.a+.4]:[d.a];
    for(const a of dirs)NTO.push({t:'crack',k,x0:P.x,y0:P.y,x:P.x,y:P.y,ux:Math.cos(a),uy:Math.sin(a),go:0,len:320*A,hit:new Set(),l:2,pts:[{x:P.x,y:P.y}],dm:(22+9*L)*(ev?1.2:1)*(br==='b'?.6:1),boom:br==='a'});G.shake=Math.max(G.shake,.15);sfx(70,.3,'sawtooth',.05,.5)},
    u(o,dt){if(o.go<o.len){const st=Math.min(o.len-o.go,600*dt),ox=o.x,oy=o.y;o.go+=st;o.x+=o.ux*st;o.y+=o.uy*st;if(o.pts.length<40&&Math.random()<.6)o.pts.push({x:o.x+ntR(-6,6),y:o.y+ntR(-6,6)});
      ntLine(ox,oy,o.x,o.y,34*P.area,e=>{if(o.hit.has(e))return;o.hit.add(e);hit(e,o.dm);if(!e.boss)e.stun=Math.max(e.stun||0,e.elite?.2:.5)});if(o.go>=o.len&&o.boom)boomP({x:o.x,y:o.y,R:90*P.area,dmg:o.dm,c:MSK[o.k].c});o.l=Math.min(o.l,1.2)}}},
@@ -1426,7 +1426,7 @@ function weapons(dt){if(G.gw){if(!G.gwc||G.gwc.id!==G.gw)G.gwc=gwCfg(G.gw,gwStar
   if(w.iai&&ready('iai',dt)){const L=w.iai,ev=v.iai;G.wt.iai=Math.max(.6,1.8-.1*L)*cd;const R=(90+8*L)*A,dmg=(18+7*L)*(ev?1.6:1),fa=aimA(R+60);
     const slash=(ang,arc)=>{FX.push({k:'arc',x:P.x,y:P.y,a:ang,arc,R,l:.22,ev});query(P.x,P.y,R,e=>{const ea=Math.atan2(e.y-P.y,e.x-P.x),df=Math.abs(((ea-ang)%TAU+TAU*1.5)%TAU-Math.PI);if(df<=arc/2+.15)hit(e,dmg,Math.cos(ea)*12,Math.sin(ea)*12)})};
     slash(fa,2.1);if(ev){slash(fa+Math.PI,2.1);FX.push({k:'d',l:.15,onEnd:()=>slash(0,TAU+.2)})}sfx(1600,.12,'sawtooth',.03,.3)}
-  if(w.knife&&ready('knife',dt)){const L=w.knife,ev=v.knife;G.wt.knife=Math.max(.2,.6-.035*L)*cd;const n=ev?10:1+Math.floor(L/4),base=Math.atan2(P.dy,P.dx),spread=ev?1.6:.25;
+  if(w.knife&&ready('knife',dt)){const L=w.knife,ev=v.knife;G.wt.knife=Math.max(.2,.6-.035*L)*cd;const n=ev?10:1+Math.floor(L/4),kt=nearest(P.x,P.y,440),base=kt?Math.atan2(kt.y-P.y,kt.x-P.x):Math.atan2(P.dy,P.dx),spread=ev?1.6:.25;
     for(let i=0;i<n;i++){const a=base+(n>1?(i/(n-1)-.5)*spread:0)+rnd(-.05,.05);B.push({k:'kn',x:P.x,y:P.y,vx:Math.cos(a)*640,vy:Math.sin(a)*640,dmg:6+2.5*L,pierce:ev?3:1,l:.7,sz:5,xc:.15,hit:new Set()})}sfx(1300,.03,'triangle',.015,1.4)}
   if(w.cannon&&ready('cannon',dt)){const L=w.cannon,ev=v.cannon;G.wt.cannon=Math.max(1,3-.18*L)*cd;const n=(1+Math.floor(L/4))*(ev?3:1),c=E.filter(e=>!e.dead&&(e.x-P.x)**2+(e.y-P.y)**2<380*380);
     for(let i=0;i<n;i++){const t=c.length?c[Math.floor(Math.random()*c.length)]:null,x=t?t.x+rnd(-20,20):P.x+rnd(-200,200),y=t?t.y+rnd(-20,20):P.y+rnd(-200,200),l=.6+i*.08;
