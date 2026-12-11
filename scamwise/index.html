@@ -93,7 +93,7 @@ body.care .ring{width:104px;height:104px}
 .row .t b{display:block;font-weight:700}
 .row .t span{font-size:.88em;color:var(--mute)}
 .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
-.count{background:var(--care);color:#fff;border-radius:99px;min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;font-weight:900;font-size:.85em}
+.count{background:#A4541D;color:#fff;border-radius:99px;min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;font-weight:900;font-size:.85em}
 .trust{display:flex;gap:12px;align-items:flex-start;font-size:.9em;padding:14px 16px;border-radius:16px;background:var(--surface);border:1.5px dashed var(--line)}
 .hotline{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--warnBg);color:var(--ink);text-decoration:none;border:1.5px solid color-mix(in srgb,var(--care) 40%,transparent)}
 .hotline .big{font-size:1.6em;font-weight:900;color:var(--careText);line-height:1}
@@ -105,14 +105,14 @@ body.care .ring{width:104px;height:104px}
 .nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;font-size:.8em;font-weight:700;color:var(--mute);position:relative}
 .nav button[aria-current=page]{color:var(--actText)}
 .nav button[aria-current=page]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--act)}
-.nav .dot{position:absolute;top:8px;left:calc(50% + 8px);background:var(--care);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.nav .dot{position:absolute;top:8px;left:calc(50% + 8px);background:#A4541D;color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
 
 /* ---------- P02 mode select ---------- */
 .ms-hero{padding:calc(36px + env(safe-area-inset-top,0px)) 22px 34px}
 .ms-hero h1{font-size:1.6em;font-weight:900;margin-top:22px}
 .ms-hero p{opacity:.92;margin-top:8px}
 .modecard{display:block;width:100%;text-align:left;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:20px;border:2.5px solid transparent;position:relative;overflow:hidden}
-.modecard::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:currentColor;opacity:.07}
+.modecard{background-image:radial-gradient(circle at 100% 0,color-mix(in srgb,currentColor 8%,transparent) 0 70px,transparent 71px)}
 .modecard.fun{color:var(--okText)} .modecard.care{color:var(--careText)}
 .modecard:hover,.modecard:focus-visible{border-color:currentColor}
 .modecard .head{display:flex;align-items:center;gap:14px}
@@ -315,7 +315,7 @@ body.care .compare{grid-template-columns:1fr}
 .bdg{font-size:.75em;font-weight:700;color:var(--mute);position:relative}
 .bdg svg{display:block;width:100%;max-width:64px;height:auto;margin:0 auto 4px}
 .bdg.got{color:var(--ink)}
-.bdg .new{position:absolute;top:-4px;right:2px;background:var(--care);color:#fff;border-radius:99px;font-size:.85em;padding:0 6px;font-weight:900}
+.bdg .new{position:absolute;top:-4px;right:2px;background:#A4541D;color:#fff;border-radius:99px;font-size:.85em;padding:0 6px;font-weight:900}
 .anim .bdg.isnew svg{animation:popin .6s cubic-bezier(.3,1.6,.5,1)}
 .learned{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .learned li{display:flex;gap:10px;align-items:flex-start;background:var(--warnBg);border-radius:14px;padding:10px 12px}
