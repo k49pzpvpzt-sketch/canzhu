@@ -376,6 +376,16 @@ body.care .wq .btn{min-height:56px}
 .recs b{display:block;font-size:1.3em;font-weight:900;font-variant-numeric:tabular-nums}
 .recs span{font-size:.78em;color:var(--mute)}
 
+/* ---------- W14 fixes ---------- */
+mark.flag{background:#FFE14D;color:#111;border-radius:4px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:0 0 0 2px #FFE14D}
+mark.safe{background:#BDEBD9;color:#0B3D33;border-radius:4px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:0 0 0 2px #BDEBD9}
+.legend{font-size:.9em;color:var(--mute);margin:-2px 0 10px}
+.opt.picked{border-color:var(--act);background:color-mix(in srgb,var(--act) 10%,var(--surface));box-shadow:0 0 0 3px color-mix(in srgb,var(--act) 25%,transparent)}
+.opt.picked .k{background:var(--act);color:#fff}
+.confirmbar{margin-top:16px;text-align:center}
+.confirmbar .mute{font-size:.85em;margin-top:8px}
+.btn:disabled{background:var(--surface2);color:var(--mute);box-shadow:none;cursor:not-allowed}
+
 /* ---------- misc ---------- */
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1F2937;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9em;z-index:50;max-width:90vw;box-shadow:var(--shadow)}
 .loading{display:grid;place-items:center;min-height:60vh;color:var(--mute)}
@@ -392,7 +402,7 @@ body.rm *{transition:none!important;animation:none!important}
 'use strict';
 /* ============ storage (always try/catch; app works without it) ============ */
 const KEY = 'scamwise.v2';
-const DEFAULTS = { mode:null, scale:0, points:0, streak:0, lastDaily:null, daily:null, wrong:[], badges:[], rounds:0, answered:0, correct:0, reduceMotion:false };
+const DEFAULTS = { mode:null, scale:0, points:0, streak:0, lastDaily:null, daily:null, wrong:[], badges:[], rounds:0, answered:0, correct:0, reduceMotion:false, seenIntro:{} };
 const fresh = () => JSON.parse(JSON.stringify(DEFAULTS));
 let S = load();
 function load(){ try{ const raw = localStorage.getItem(KEY); return Object.assign(fresh(), raw ? JSON.parse(raw) : {}); }catch(e){ return fresh(); } }
@@ -471,15 +481,25 @@ function optionOrder(q, salt){ return shuffle(q.選項.map((o, i) => i), rng(has
 
 /* ============ message mockups (by 管道) ============ */
 const AVATAR_COLORS = ['#5B8DEF','#E07A5F','#3D9970','#9B6ADE','#D9822B','#2A9D8F'];
+// 解析頁：把題庫裡的「警訊」標黃、「安全線索」標綠，其餘照原樣顯示
+let HL = null;
+function hx(text){
+  let out = esc(text);
+  if (!HL) return out;
+  const marks = [...(HL.警訊 || []).map(w => [w, 'flag']), ...(HL.安全線索 || []).map(w => [w, 'safe'])].sort((a, b) => b[0].length - a[0].length);
+  for (const [w, cls] of marks){ const ew = esc(w); out = out.split(ew).join(`<mark class="${cls}">${ew}</mark>`); }
+  return out;
+}
+const chName = ch => ch === 'Email' ? '電子郵件' : ch;
 function body(q){
-  let html = esc(q.內容);
-  if (q.網址) html += ` <a>${esc(q.網址)}</a>`;
+  let html = hx(q.內容);
+  if (q.網址) html += ` <a>${hx(q.網址)}</a>`;
   return html;
 }
 function mockSMS(q){
   const t = fakeTime(q.id);
   return `<div class="mock sms" role="img" aria-label="簡訊，寄件人 ${esc(q.寄件人)}">
-    <div class="hd">${I.chevL(22)}<div class="av">${I.person(26)}</div><div class="nm">${esc(q.寄件人)}</div><div class="kind">簡訊</div></div>
+    <div class="hd">${I.chevL(22)}<div class="av">${I.person(26)}</div><div class="nm">${hx(q.寄件人)}</div><div class="kind">簡訊</div></div>
     <div class="bd"><div class="stamp">今天 ${t.hm}</div><div class="bub">${body(q)}</div></div>
     <div class="ft" aria-hidden="true">${I.plus(20)}<span>簡訊</span></div>
   </div>`;
@@ -516,7 +536,7 @@ function mockCall(q){
     <div class="av">${I.person(34)}</div>
     <div class="nm">${esc(q.寄件人)}</div>
     <div class="st">未顯示號碼 · 通話中 <span class="calltime">00:42</span></div>
-    <div class="tx"><div class="lbl">${I.mic(14)} 對方說</div><p>「${esc(q.內容)}」</p></div>
+    <div class="tx"><div class="lbl">${I.mic(14)} 對方說</div><p>「${hx(q.內容)}」</p></div>
     <div class="ctl" aria-hidden="true"><span>${I.mic(20)}</span><span class="end">${I.phone(24)}</span><span>${I.speaker(20)}</span></div>
   </div>`;
 }
@@ -526,15 +546,19 @@ function mockMail(q){
   return `<div class="mock mail" role="img" aria-label="電子郵件，主旨 ${esc(q.主旨 || q.類型)}">
     <div class="bar" aria-hidden="true">${I.chevL(22)}<span class="sp"></span>${I.archive()}${I.trash()}${I.dots()}</div>
     <div class="bd">
-      <h3>${esc(q.主旨 || q.類型 + '通知')}</h3>
-      <div class="from"><div class="pic">${esc([...q.寄件人][0])}</div><div class="who"><b>${esc(q.寄件人)}</b><br><span>&lt;${esc(addr)}&gt;</span><br><span>寄給 我</span></div><time>${t.hm}</time></div>
-      <div class="text">親愛的會員您好：<br>${esc(q.內容)}</div>
+      <h3>${hx(q.主旨 || q.類型 + '通知')}</h3>
+      <div class="from"><div class="pic">${esc([...q.寄件人][0])}</div><div class="who"><b>${esc(q.寄件人)}</b><br><span>&lt;${hx(addr)}&gt;</span><br><span>寄給 我</span></div><time>${t.hm}</time></div>
+      <div class="text">親愛的會員您好：<br>${hx(q.內容)}</div>
       ${q.按鈕 ? `<span class="cta" aria-hidden="true">${esc(q.按鈕)}</span>` : ''}
       <div class="foot">此信件由系統自動發送，請勿直接回覆。</div>
     </div>
   </div>`;
 }
-function renderMock(q){
+function renderMock(q, marked){
+  HL = marked ? q : null;
+  try{ return mockByChannel(q); } finally { HL = null; }
+}
+function mockByChannel(q){
   switch (q.管道){
     case '簡訊': return mockSMS(q);
     case 'LINE': return mockChat(q, false);
@@ -671,6 +695,7 @@ function startRound(kind, reviewIds){
   R = { kind, ids, i:0, results:[] };
   if (kind === 'daily' && S.daily && S.daily.date === todayStr() && !S.daily.finished){ R.results = (S.daily.results || []).slice(); R.i = Math.min(R.results.length, 2); }
   navTo('quiz');
+  if (!(S.seenIntro || {})[S.mode]) showIntro();
 }
 function pickFree(){
   const rand = rng(Date.now());
@@ -691,24 +716,32 @@ function viewQuiz(){
   const care = isCare();
   const order = optionOrder(q, R.kind + todayStr());
   const keys = 'ABC';
-  const bars = R.ids.map((_, i) => `<i class="${i < R.i ? 'on' : i === R.i ? 'now' : ''}"></i>`).join('');
-  const label = R.kind === 'daily' ? '每日挑戰' : R.kind === 'review' ? '錯題複習' : '自由練習';
-  return `
-  <div class="qtop"><div class="in">
-    <button class="iconbtn" data-act="exit" aria-label="離開">${I.close()}</button>
-    <div class="title">${label}<small>第 ${R.i + 1} 題，共 ${R.ids.length} 題</small></div>
-    ${care
-      ? `<div class="tools"><button class="iconbtn" data-act="bigger" aria-label="放大文字">${I.textBig()}</button></div>`
-      : `<div class="timer" role="timer" aria-label="剩餘 15 秒"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" fill="none" stroke="var(--line)" stroke-width="5"/><circle id="tarc" cx="23" cy="23" r="19" fill="none" stroke="var(--act)" stroke-width="5" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="0"/></svg><b id="tnum">15</b></div>`}
-  </div><div class="bars" aria-hidden="true">${bars}</div></div>
+  R.pick = null;
+  return `${qHeader('quiz')}
   <main style="padding-top:6px">
-    <div class="qmeta"><span class="chip">${esc(q.類型)}</span><span class="chip" style="background:transparent;border:1.5px solid var(--line)">${esc(q.管道)}</span></div>
+    <div class="qmeta"><span class="chip">${esc(q.類型)}</span><span class="chip" style="background:transparent;border:1.5px solid var(--line)">${esc(chName(q.管道))}</span></div>
     ${q.情境 ? `<div class="scene">${I.info(20)}<p><b>情境：</b>${esc(q.情境)}</p></div>` : ''}
     ${renderMock(q)}
     <p class="fake">範例訊息，名稱、號碼與網址皆為虛構</p>
     <div class="ask"><h2>你會怎麼做？</h2>${care ? `<button class="iconbtn" style="background:var(--warnBg);color:var(--careText)" data-act="speak">${I.speaker()} 朗讀</button>` : ''}</div>
-    <div class="opts">${order.map((oi, k) => `<button class="opt" data-opt="${oi}"><span class="k">${keys[k]}</span><span>${esc(q.選項[oi].文字)}</span></button>`).join('')}</div>
+    <div class="opts" ${care ? 'role="radiogroup" aria-label="處理方式"' : ''}>${order.map((oi, k) => `<button class="opt" data-opt="${oi}" ${care ? 'role="radio" aria-checked="false"' : ''}><span class="k">${keys[k]}</span><span>${esc(q.選項[oi].文字)}</span></button>`).join('')}</div>
+    ${care ? `<div class="confirmbar"><button class="btn primary" data-act="confirm" disabled>先點選上面一個做法</button><p class="mute">選好後按「確定」才會送出，可以先改選。</p></div>` : ''}
   </main>`;
+}
+// 作答頁與解析頁共用的頁首：離開、標題、第幾題與進度
+function qHeader(where){
+  const care = isCare();
+  const done = where === 'quiz' ? R.i : R.i + 1;
+  const bars = R.ids.map((_, i) => `<i class="${i < done ? 'on' : i === R.i ? 'now' : ''}"></i>`).join('');
+  const label = R.kind === 'daily' ? '每日挑戰' : R.kind === 'review' ? '錯題複習' : '自由練習';
+  const right = where !== 'quiz' ? '<span style="width:46px"></span>'
+    : care ? `<div class="tools"><button class="iconbtn" data-act="bigger" aria-label="放大文字">${I.textBig()}</button></div>`
+    : `<div class="timer" role="timer" aria-label="剩餘 15 秒"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" fill="none" stroke="var(--line)" stroke-width="5"/><circle id="tarc" cx="23" cy="23" r="19" fill="none" stroke="var(--act)" stroke-width="5" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="0"/></svg><b id="tnum">15</b></div>`;
+  return `<div class="qtop"><div class="in">
+    <button class="iconbtn" data-act="exit" aria-label="離開">${I.close()}</button>
+    <div class="title">${label}<small>第 ${R.i + 1} 題，共 ${R.ids.length} 題${where === 'quiz' ? '' : '・解析'}</small></div>
+    ${right}
+  </div><div class="bars" aria-hidden="true">${bars}</div></div>`;
 }
 function speakQuestion(){
   try{
@@ -796,6 +829,7 @@ function answer(oi){
   persistDaily(); save();
   // visual feedback
   const box = $('.opts'); box.classList.add('locked');
+  const cb = $('.confirmbar'); if (cb) cb.remove();
   document.body.classList.toggle('anim', !reduceMotion());
   box.querySelectorAll('.opt').forEach(b => {
     const bi = +b.dataset.opt; b.setAttribute('aria-disabled', 'true');
@@ -808,10 +842,19 @@ function answer(oi){
       b.querySelector('.k').innerHTML = I.close(18);
       b.insertAdjacentHTML('beforeend', `<span class="mark">你的選擇</span>`);
     } else b.classList.add('dim');
+    b.classList.remove('picked');
   });
   if (oi === null) box.insertAdjacentHTML('afterend', `<p class="timeup" role="status">時間到！看看正確做法</p>`);
   if (pts) floatText(box.querySelector('.opt.right'), '+' + pts);
   setTimeout(() => navTo('fb'), reduceMotion() ? 700 : 1100);
+}
+function pickOption(oi){
+  if (!R || R.locked) return;
+  R.pick = oi;
+  const keys = 'ABC'; let k = 0;
+  document.querySelectorAll('.opts .opt').forEach((b, i) => { const on = +b.dataset.opt === oi; b.classList.toggle('picked', on); b.setAttribute('aria-checked', String(on)); if (on) k = i; });
+  const c = $('[data-act=confirm]');
+  if (c){ c.disabled = false; c.innerHTML = `確定選 ${keys[k]} ${I.arrow()}`; }
 }
 function nextQuestion(){
   R.i++;
@@ -842,25 +885,33 @@ function viewFeedback(){
   const last = R.i >= R.ids.length - 1;
   const ci = q.選項.findIndex(o => o.正確);
   const steps = `<section class="card sec"><h3>${I.check(20)} 查證步驟</h3><ol class="steps">${q.查證步驟.map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>`;
+  const flagged = (q.警訊 || []).length, safe = (q.安全線索 || []).length;
+  const legend = flagged ? `<p class="legend"><mark class="flag">黃色標記</mark> 是這則訊息的 ${flagged} 個警訊</p>`
+    : safe ? `<p class="legend"><mark class="safe">綠色標記</mark> 是這則訊息可以放心的線索</p>` : '';
+  const srList = flagged ? `<p class="sr">警訊：${q.警訊.map(esc).join('、')}</p>` : safe ? `<p class="sr">安全線索：${q.安全線索.map(esc).join('、')}</p>` : '';
+  const msg = `<section class="sec"><h3>${I.info(20)} ${flagged ? '警訊在哪裡？' : '回頭看這則訊息'}</h3>${legend}${srList}
+    ${q.情境 ? `<div class="scene">${I.info(20)}<p><b>情境：</b>${esc(q.情境)}</p></div>` : ''}${renderMock(q, true)}</section>`;
   const nextBtn = `<div class="foot-actions"><button class="btn primary" data-act="next">${last ? '看今天的結果' : '下一題'} ${I.arrow()}</button></div>`;
   if (res.ok){
-    return `<main style="padding-top:calc(8px + env(safe-area-inset-top,0px))">
+    return `${qHeader('fb')}<main style="padding-top:0">
       <div class="fbhead ok" role="status"><div class="circle">${I.check(46)}</div><h1>答對了！</h1>
         ${res.pts ? `<div class="pts">+<b>${res.pts}</b> 分${res.fast ? '<span class="fast">快速加分 +5</span>' : ''}</div>` : `<p>${care ? '你做出了安全的選擇' : ''}</p>`}
       </div>
+      ${msg}
       <section class="card sec"><h3>${I.info(20)} 為什麼</h3><p class="why">${esc(q.為什麼)}</p></section>
       ${care ? steps : ''}
       ${R.kind === 'review' ? `<div class="added sec">${I.check(18)} 已從錯題複習移除</div>` : ''}
       ${nextBtn}</main>`;
   }
   const mine = res.timeout ? '時間到，沒有作答' : q.選項[res.chosen].文字;
-  return `<main style="padding-top:calc(8px + env(safe-area-inset-top,0px))">
+  return `${qHeader('fb')}<main style="padding-top:0">
     <div class="fbhead no" role="status"><div class="circle"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></div>
       <h1>再想一下</h1><p>${res.timeout ? '時間到了，沒關係，一起看看怎麼做比較安全。' : '這種訊息很容易讓人上當，一起看看怎麼做比較安全。'}</p></div>
     <div class="compare sec">
       <div class="cbox mine"><div class="lbl">${I.close(16)} 你的選擇</div><p>${esc(mine)}</p></div>
       <div class="cbox good"><div class="lbl">${I.check(16)} 正確做法</div><p>${esc(q.選項[ci].文字)}</p></div>
     </div>
+    ${msg}
     <section class="card sec"><h3>${I.info(20)} 為什麼</h3><p class="why">${esc(q.為什麼)}</p></section>
     ${steps}
     <section class="sec"><div class="video" role="img" aria-label="短影片解析，即將推出"><div><div class="play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div><b>1 分鐘短影片解析</b><br><small>即將推出</small></div></div></section>
@@ -923,9 +974,9 @@ function showModal({ icon, title, text, primary, secondary, danger }){
     el.className = 'scrim';
     el.innerHTML = `<div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP">
       <div class="di">${icon || I.info(30)}</div><h2 id="dlgT">${title}</h2><p id="dlgP">${text}</p>
-      <div class="acts"><button class="btn primary" data-r="1">${primary}</button><button class="btn ${danger ? 'danger' : 'ghost'}" data-r="0">${secondary}</button></div></div>`;
+      <div class="acts"><button class="btn primary" data-r="1">${primary}</button>${secondary ? `<button class="btn ${danger ? 'danger' : 'ghost'}" data-r="0">${secondary}</button>` : ''}</div></div>`;
     const done = v => { el.remove(); document.removeEventListener('keydown', key); try{ prevFocus && prevFocus.focus(); }catch(e){} resolve(v); };
-    const key = e => { if (e.key === 'Escape') done(true); if (e.key === 'Tab'){ const bs = el.querySelectorAll('button'); if (e.shiftKey && document.activeElement === bs[0]){ e.preventDefault(); bs[1].focus(); } else if (!e.shiftKey && document.activeElement === bs[1]){ e.preventDefault(); bs[0].focus(); } } };
+    const key = e => { if (e.key === 'Escape') done(true); if (e.key === 'Tab'){ const bs = el.querySelectorAll('button'); if (bs.length < 2){ e.preventDefault(); return; } if (e.shiftKey && document.activeElement === bs[0]){ e.preventDefault(); bs[1].focus(); } else if (!e.shiftKey && document.activeElement === bs[1]){ e.preventDefault(); bs[0].focus(); } } };
     el.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) done(b.dataset.r === '1'); else if (e.target === el) done(true); });
     document.addEventListener('keydown', key);
     document.body.appendChild(el);
@@ -951,6 +1002,18 @@ async function confirmExit(){
   stopTimer(); R = null; navTo('home');
 }
 
+function showIntro(){
+  stopTimer();
+  const care = isCare();
+  showModal({ icon:I.info(30), title:'怎麼玩？',
+    text: care ? '看完訊息，點選你會怎麼做，再按「確定」送出。不限時間，可以按「朗讀」聽題目。答錯也沒關係，會一步步教你怎麼查證。'
+               : '看完訊息，選出你會怎麼做。每題 15 秒，5 秒內答對多加 5 分。答錯會告訴你為什麼，並收進錯題複習。',
+    primary:'知道了，開始作答' }).then(() => {
+      S.seenIntro = Object.assign({}, S.seenIntro, { [S.mode]: true }); save();
+      if (view === 'quiz' && R && !R.locked) startTimer();
+    });
+}
+
 /* ============ P07 錯題複習 ============ */
 function chIcon(ch){ return ch === '來電' ? I.phone(14) : ch === 'Email' ? I.archive(14) : I.chat(14); }
 function snippet(q){ const t = q.內容; return t.length > 34 ? t.slice(0, 34) + '…' : t; }
@@ -964,7 +1027,7 @@ function viewReview(){
   return head + `<main class="stack">
     <button class="btn primary" data-act="reviewAll">${I.book()} 全部再練一次（${list.length} 題）</button>
     ${list.map(q => `<article class="card wq">
-      <div class="top"><span class="chip" style="background:var(--warnBg);color:var(--careText)">${esc(q.類型)}</span><span class="chico">${chIcon(q.管道)} ${esc(q.管道)}・${esc(q.寄件人)}</span></div>
+      <div class="top"><span class="chip" style="background:var(--warnBg);color:var(--careText)">${esc(q.類型)}</span><span class="chico">${chIcon(q.管道)} ${esc(chName(q.管道))}・${esc(q.寄件人)}</span></div>
       <p class="snip">${esc(snippet(q))}</p>
       <button class="btn ghost" data-review="${q.id}">再練一次 ${I.arrow(18)}</button>
     </article>`).join('')}
@@ -1005,7 +1068,7 @@ function viewMe(){
 }
 
 function viewGallery(){
-  return `<main class="gallery"><h2>題庫預覽（${Q.length} 題）</h2>${Q.map(q => `<h3>#${q.id}・${esc(q.類型)}・${esc(q.管道)}</h3>${q.情境 ? `<div class="scene">${I.info(20)}<p><b>情境：</b>${esc(q.情境)}</p></div>` : ''}${renderMock(q)}`).join('')}</main>`;
+  return `<main class="gallery"><h2>題庫預覽（${Q.length} 題）</h2>${Q.map(q => `<h3>#${q.id}・${esc(q.類型)}・${esc(chName(q.管道))}</h3>${q.情境 ? `<div class="scene">${I.info(20)}<p><b>情境：</b>${esc(q.情境)}</p></div>` : ''}${renderMock(q)}<p class="legend" style="margin-top:10px">解析時的標記：</p>${renderMock(q, true)}`).join('')}</main>`;
 }
 
 /* ============ events ============ */
@@ -1014,7 +1077,7 @@ document.addEventListener('click', e => {
   if (!t) return;
   if (t.dataset.mode){ setMode(t.dataset.mode); if (view === 'modeSelect') view = 'home'; render(); return; }
   if (t.dataset.nav){ navTo(t.dataset.nav); return; }
-  if (t.dataset.opt){ answer(+t.dataset.opt); return; }
+  if (t.dataset.opt){ if (isCare()) pickOption(+t.dataset.opt); else answer(+t.dataset.opt); return; }
   if (t.dataset.review){ startRound('review', [+t.dataset.review]); return; }
   if (t.dataset.size){ S.scale = +t.dataset.size; save(); applyMode(); render(); return; }
   const a = t.dataset.act;
@@ -1025,6 +1088,7 @@ document.addEventListener('click', e => {
   else if (a === 'motion'){ S.reduceMotion = !S.reduceMotion; save(); applyMode(); render(); }
   else if (a === 'reset') showModal({ icon:I.trash(30), title:'確定要清除所有紀錄？', text:'積分、連續天數、徽章和錯題都會清空，而且無法復原。', primary:'保留紀錄', secondary:'清除', danger:true }).then(keep => { if (!keep){ const mode = S.mode; S = Object.assign(fresh(), { mode }); save(); applyMode(); render(); toast('紀錄已清除'); } });
   else if (a === 'next') nextQuestion();
+  else if (a === 'confirm'){ if (R && R.pick != null) answer(R.pick); }
   else if (a === 'home') navTo('home');
   else if (a === 'share') copyText(shareText()).then(ok => toast(ok ? '已複製成績！打開 LINE 貼給親友' : '複製失敗，請手動截圖分享'));
   else if (a === 'speak') speakQuestion();
