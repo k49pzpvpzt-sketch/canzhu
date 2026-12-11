@@ -3,319 +3,609 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2346ff">
+<meta name="theme-color" content="#1F4D45">
+<meta name="description" content="識詐日常 SCAMWISE：每天 1 分鐘，練出你的防詐判斷力。">
 <title>識詐日常 SCAMWISE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday learning, warm and calm; clear enough for a 60-year-old, quick enough for a 21-year-old
-   IDEA the phone's own message inbox: every question is a real-looking SMS / LINE / call / post you must judge
-   PICTURE the suspicious message itself, drawn large as a phone bubble; after answering, its red flags get highlighted in place
-   COLOUR white ground, cobalt #2346ff brand band, highlighter yellow for red flags, red / green only for wrong / right
-   TYPE Noto Sans TC 900 for titles and numbers, Noto Sans TC 400/500 for text
-   LAYOUT one centred phone column (max 560px): cobalt header with streak and points, the card, then actions; tab bar at bottom */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1016);--ink:light-dark(#121212,#eef0f6);--mute:light-dark(#5d6170,#a5aabb);--line:light-dark(#e3e5ec,#2a2e3a);--card:light-dark(#f4f5f9,#181b24);--brand:light-dark(#2346ff,#5b74ff);--brandInk:#fff;--hl:light-dark(#ffe14d,#806a00);--bad:light-dark(#d92d20,#ff6b5e);--ok:light-dark(#0f8a4a,#38c77c);--bubble:light-dark(#e9eaef,#262a36);--fs:1}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{
+  color-scheme:light dark;
+  --brand:#1F4D45; --lime:#C5E03D;
+  --fun:#11806E; --care:#C2682B;
+  --bg:#F4F6F5; --surface:#FFFFFF; --surface2:#EAEFED; --ink:#1F2937; --mute:#55606E; --line:#DCE3E0;
+  --okText:#0D6B5C; --careText:#A4541D; --warnBg:#FCF1E8;
+  --shadow:0 1px 2px rgba(16,40,35,.06),0 6px 20px rgba(16,40,35,.07);
+  --act:var(--fun); --actText:var(--okText);
+  --fs:1; --btnH:56px; --lh:1.6; --radius:18px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0E1715; --surface:#16221F; --surface2:#1E2D29; --ink:#E7EFEC; --mute:#A3B2AD; --line:#2A3B37;
+    --okText:#4FD1B8; --careText:#F2A66E; --warnBg:#2A1F17;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+  }
+}
+body.care{--act:var(--care); --actText:var(--careText); --fs:1.375; --btnH:64px; --lh:1.75}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:calc(16px*var(--fs))/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-.top{background:var(--brand);color:var(--brandInk);padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px))}
-.top .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.pills{display:flex;gap:6px;flex:none}
-.logo{font-weight:900;font-size:1.25em;letter-spacing:-.01em;margin-right:auto}
-.logo small{display:block;font-weight:500;font-size:.62em;opacity:.85;letter-spacing:0}
-.pill{background:rgba(255,255,255,.16);border-radius:99px;padding:4px 10px;font-size:.9em;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-main{max-width:560px;margin:0 auto;padding:18px 16px calc(96px + env(safe-area-inset-bottom,0px))}
-h1{font-size:clamp(1.6em,6vw,2em);line-height:1.15;margin:4px 0 6px;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:1.15em;margin:24px 0 8px;font-weight:900}
-p{margin:6px 0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:calc(16px*var(--fs))/var(--lh) "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+svg{flex:none}
+.wrap{max-width:560px;margin:0 auto;position:relative}
+main{padding:16px 16px calc(96px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{margin:0;line-height:1.3}
+p{margin:0}
 .mute{color:var(--mute)}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--brand);color:#fff;font-weight:700;font-size:1.05em;padding:10px 16px;margin-top:10px}
-.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.btn:active{transform:translateY(1px)}
-.btn[disabled]{opacity:.45;cursor:default}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
-.modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
-.mode{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:12px;min-height:44px}
-.mode b{display:block;font-size:1.05em}
-.mode span{font-size:.88em;color:var(--mute)}
-.mode[aria-pressed=true]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,var(--bg))}
-.dots{display:flex;gap:6px;margin:10px 0 2px}
-.dots i{flex:1;height:8px;border-radius:9px;background:var(--line)}
-.dots i.ok{background:var(--ok)}.dots i.bad{background:var(--bad)}.dots i.now{background:var(--brand)}
-.phone{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:14px;margin-top:12px;box-shadow:0 1px 0 var(--line)}
-.ph-h{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:12px}
-.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;flex:none}
-.ph-h b{display:block;line-height:1.3;overflow-wrap:anywhere}
-.ph-h small{color:var(--mute)}
-.bub{background:var(--bubble);border-radius:6px 18px 18px 18px;padding:12px 14px;max-width:92%;white-space:pre-wrap;word-break:break-word;font-size:1.04em}
-.bub+.bub{margin-top:8px}
-.bub .u{color:var(--brand);text-decoration:underline;overflow-wrap:anywhere}
-.call .bub{border-radius:14px;max-width:100%}
-.post .bub{border-radius:12px;max-width:100%}
-mark{background:var(--hl);color:inherit;border-radius:4px;padding:0 2px;box-shadow:0 0 0 2px var(--hl)}
-.ask{font-weight:900;font-size:1.15em;margin:18px 0 4px}
-.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;margin-top:8px;min-height:52px;font-size:1.02em}
-.opt:hover{border-color:var(--brand)}
-.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
-.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
-.fb{border-radius:16px;padding:14px 16px;margin-top:14px;border:2px solid}
-.fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
-.fb h3{margin:0 0 4px;font-size:1.15em}
-.fb.ok h3{color:var(--ok)}.fb.bad h3{color:var(--bad)}
-.fb ol,.fb ul{margin:6px 0;padding-left:1.3em}
-.fb li{margin:3px 0}
-.tag{display:inline-block;font-size:.82em;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
-.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.timer{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:900;font-variant-numeric:tabular-nums}
-.timer svg{width:34px;height:34px;transform:rotate(-90deg)}
-.timer circle{fill:none;stroke-width:4}
-.tool{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 14px;min-height:40px;font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.stat{background:var(--card);border-radius:14px;padding:10px;text-align:center}
-.stat b{display:block;font-size:1.6em;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
-.stat span{font-size:.85em;color:var(--mute)}
-.bars .r{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;margin:6px 0;font-size:.92em}
-.bars .t{height:12px;background:var(--line);border-radius:9px;overflow:hidden}
-.bars .t i{display:block;height:100%;background:var(--brand);border-radius:9px}
-.bars .v{text-align:right;font-variant-numeric:tabular-nums}
-.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:8px}
-.bd{border:1px dashed var(--line);border-radius:14px;padding:10px;text-align:center;font-size:.88em;color:var(--mute)}
-.bd.on{border:2px solid var(--brand);color:var(--ink)}
-.bd svg{width:36px;height:36px;display:block;margin:0 auto 4px}
-.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.chk input{width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--brand)}
-.meter{height:14px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0}
-.meter i{display:block;height:100%;transition:width .3s}
-.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
-.steps li{counter-increment:s;position:relative;padding:8px 0 8px 46px;min-height:44px}
-.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-weight:900;display:grid;place-items:center}
-.big{font-size:clamp(2.6em,12vw,3.4em);font-weight:900;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
-.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.tabs button{border:0;background:none;padding:8px 2px 10px;min-height:58px;font-size:.82em;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px}
-.tabs button svg{width:24px;height:24px}
-.tabs button[aria-current=page]{color:var(--brand);font-weight:700}
-.note{font-size:.82em;color:var(--mute);margin-top:14px}
-.empty{text-align:center;padding:28px 10px;color:var(--mute)}
-input[type=range]{width:100%;accent-color:var(--brand);height:32px}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:700;z-index:9;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center;white-space:nowrap}
-.toast.on{opacity:1}
-@keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}
-.fb{animation:pop .25s ease-out}
-@media(prefers-reduced-motion:reduce){.fb{animation:none}.meter i{transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- buttons ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:var(--btnH);padding:10px 20px;border-radius:16px;font-weight:700;font-size:1.05em;text-align:center;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--act);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--act) 30%,transparent)}
+.btn.ghost{background:var(--surface);color:var(--actText);border:2px solid color-mix(in srgb,var(--act) 35%,var(--line))}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;border-radius:12px;padding:0 10px;font-weight:700;font-size:.9em}
+
+/* ---------- brand hero ---------- */
+.hero{background:var(--brand);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 22px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(240px 160px at 105% -10%,rgba(197,224,61,.22),transparent 70%),
+  radial-gradient(200px 140px at -10% 120%,rgba(17,128,110,.55),transparent 70%);pointer-events:none}
+.hero .deco{position:absolute;right:-26px;top:-14px;opacity:.1;pointer-events:none}
+.hero .in{position:relative}
+.brandrow{display:flex;align-items:center;gap:10px}
+.word{font-weight:900;color:var(--lime);letter-spacing:.06em;font-size:1.55em;line-height:1}
+.word small{display:block;color:#fff;font-size:.45em;letter-spacing:.12em;font-weight:500;margin-top:5px;opacity:.9}
+.tagline{margin-top:14px;font-size:1.1em;font-weight:700;text-wrap:balance}
+.tip{margin-top:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;font-size:.93em}
+.tip b{display:block;color:var(--lime);font-weight:700;font-size:.85em;letter-spacing:.04em}
+
+/* ---------- mode switch ---------- */
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface2);border-radius:14px;padding:4px;gap:4px;margin-top:-2px}
+.seg button{min-height:48px;border-radius:11px;font-weight:700;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:6px;font-size:.95em}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.seg button[aria-pressed=true].fun{color:var(--okText)}
+.seg button[aria-pressed=true].care{color:var(--careText)}
+
+/* ---------- cards ---------- */
+.card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.stack>*+*{margin-top:14px}
+.daily{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.daily h2{font-size:1.25em;font-weight:900}
+.daily .sub{color:var(--mute);font-size:.92em;margin-top:2px}
+.ring{position:relative;width:88px;height:88px}
+body.care .ring{width:104px;height:104px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:1.35em;line-height:1}
+.ring .num small{display:block;font-size:.5em;font-weight:500;color:var(--mute);margin-top:3px}
+.donebadge{display:inline-flex;align-items:center;gap:6px;color:var(--okText);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:12px 10px;text-align:center}
+.stat b{display:block;font-size:1.45em;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat span{font-size:.8em;color:var(--mute)}
+.stat svg{display:block;margin:0 auto 4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 12px;font-size:.85em;font-weight:700;background:var(--surface2);color:var(--ink)}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;min-height:var(--btnH)}
+.row .t{flex:1}
+.row .t b{display:block;font-weight:700}
+.row .t span{font-size:.88em;color:var(--mute)}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.count{background:var(--care);color:#fff;border-radius:99px;min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;font-weight:900;font-size:.85em}
+.trust{display:flex;gap:12px;align-items:flex-start;font-size:.9em;padding:14px 16px;border-radius:16px;background:var(--surface);border:1.5px dashed var(--line)}
+.hotline{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--warnBg);color:var(--ink);text-decoration:none;border:1.5px solid color-mix(in srgb,var(--care) 40%,transparent)}
+.hotline .big{font-size:1.6em;font-weight:900;color:var(--careText);line-height:1}
+.hotline .t{flex:1;font-size:.9em}
+
+/* ---------- bottom nav ---------- */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;font-size:.8em;font-weight:700;color:var(--mute);position:relative}
+.nav button[aria-current=page]{color:var(--actText)}
+.nav button[aria-current=page]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--act)}
+.nav .dot{position:absolute;top:8px;left:calc(50% + 8px);background:var(--care);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+
+/* ---------- P02 mode select ---------- */
+.ms-hero{padding:calc(36px + env(safe-area-inset-top,0px)) 22px 34px}
+.ms-hero h1{font-size:1.6em;font-weight:900;margin-top:22px}
+.ms-hero p{opacity:.92;margin-top:8px}
+.modecard{display:block;width:100%;text-align:left;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:20px;border:2.5px solid transparent;position:relative;overflow:hidden}
+.modecard::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:currentColor;opacity:.07}
+.modecard.fun{color:var(--okText)} .modecard.care{color:var(--careText)}
+.modecard:hover,.modecard:focus-visible{border-color:currentColor}
+.modecard .head{display:flex;align-items:center;gap:14px}
+.modecard .badge{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff}
+.modecard.fun .badge{background:var(--fun)} .modecard.care .badge{background:var(--care)}
+.modecard h2{font-size:1.3em;font-weight:900}
+.modecard .who{font-size:.85em;font-weight:700;opacity:.9}
+.modecard ul{margin:14px 0 0;padding:0;list-style:none;color:var(--ink);display:grid;gap:6px}
+.modecard li{display:flex;gap:8px;align-items:flex-start}
+.modecard li svg{margin-top:.3em;color:inherit}
+.modecard .go{margin-top:14px;font-weight:900;display:flex;align-items:center;gap:6px}
+.modecard.careprev ul{font-size:1.15em;line-height:1.7}
+
+/* ---------- P03 quiz ---------- */
+.qtop{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);padding:calc(8px + env(safe-area-inset-top,0px)) 12px 10px}
+.qtop .in{display:flex;align-items:center;gap:8px}
+.qtop .title{flex:1;text-align:center;font-weight:700;font-size:.95em}
+.qtop .title small{display:block;font-weight:500;color:var(--mute);font-size:.82em}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.bars i{height:6px;border-radius:3px;background:var(--line)}
+.bars i.on{background:var(--act)}
+.bars i.now{background:color-mix(in srgb,var(--act) 45%,var(--line))}
+.timer{position:relative;width:46px;height:46px}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer b{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-variant-numeric:tabular-nums}
+.timer.low b{color:#C2402B}
+.tools{display:flex;gap:6px}
+.tools .iconbtn{background:var(--surface);box-shadow:var(--shadow);color:var(--careText)}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px}
+.scene{display:flex;gap:10px;align-items:flex-start;background:var(--warnBg);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:.95em}
+.ask{display:flex;align-items:center;gap:10px;margin:20px 0 12px}
+.ask h2{font-size:1.3em;font-weight:900;flex:1}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;min-height:var(--btnH);padding:12px 16px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow);border:2px solid var(--line);font-weight:500;line-height:1.45}
+.opt:hover{border-color:color-mix(in srgb,var(--act) 50%,var(--line))}
+.opt .k{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);font-weight:900;flex:none;font-size:.9em}
+body.care .opt .k{width:40px;height:40px}
+.fake{font-size:.72em;color:var(--mute);text-align:center;margin-top:8px}
+
+/* ---------- message mockups ---------- */
+.mock{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);font-size:.95em;user-select:text}
+.mock .chev{opacity:.7}
+/* SMS */
+.sms{background:#fff;color:#111}
+.sms .hd{background:#F2F2F7;padding:12px 14px 10px;text-align:center;position:relative;border-bottom:1px solid #E1E1E6}
+.sms .hd .chev{position:absolute;left:12px;top:26px;color:#0A66D8}
+.sms .av{width:44px;height:44px;border-radius:50%;margin:0 auto 4px;background:linear-gradient(#A9AFBB,#868C98);display:grid;place-items:center;color:#fff}
+.sms .nm{font-weight:700;font-size:.92em;color:#111;word-break:break-all}
+.sms .kind{font-size:.72em;color:#6B7280}
+.sms .bd{padding:12px 14px 16px;background:#fff}
+.stamp{text-align:center;font-size:.72em;color:#8A8F98;margin:2px 0 10px}
+.sms .bub{background:#E9E9EB;color:#111;border-radius:20px 20px 20px 6px;padding:10px 14px;max-width:88%;line-height:1.55}
+.sms .bub a,.mail a{color:#0A66D8;text-decoration:underline;word-break:break-all;pointer-events:none}
+.sms .ft{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #ECECF0;background:#fff}
+.sms .ft span{flex:1;border:1px solid #D6D6DC;border-radius:18px;padding:4px 12px;font-size:.78em;color:#9CA0A8}
+/* LINE-like chat */
+.chat{background:#E7EDF1;color:#111}
+.chat .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#2C3A47;color:#fff}
+.chat .hd .nm{flex:1;font-weight:700;font-size:.95em}
+.chat .bd{padding:12px 12px 16px}
+.sys{display:block;width:fit-content;margin:0 auto 10px;background:rgba(0,0,0,.1);color:#3B4652;font-size:.72em;border-radius:99px;padding:2px 10px}
+.msg{display:flex;gap:8px;align-items:flex-start}
+.msg .pic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none;font-size:.9em}
+.msg .who{font-size:.74em;color:#45505C;margin-bottom:3px}
+.msg .line2{display:flex;align-items:flex-end;gap:6px}
+.msg>div:last-child{flex:1}
+.chat .bub{background:#C9F0B4;border-radius:4px 18px 18px 18px;padding:9px 13px;line-height:1.55;max-width:calc(100% - 64px)}
+.msg time{flex:none}
+.msg time{font-size:.68em;color:#6B7580;white-space:nowrap}
+.chat .ft{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fff;color:#9AA3AD}
+.chat .ft span{flex:1;background:#F1F3F5;border-radius:18px;padding:4px 12px;font-size:.78em}
+/* social DM */
+.dm{background:#fff;color:#111}
+.dm .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #EEE}
+.dm .ring2{width:40px;height:40px;border-radius:50%;padding:2px;background:linear-gradient(135deg,#7C5CFF,#E0569B,#F7A24B)}
+.dm .ring2 i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;border:2px solid #fff;font-style:normal}
+.dm .ring2 i span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#B8A9E8;color:#fff;font-weight:700;font-size:.85em}
+.dm .nm{font-weight:700;font-size:.92em}
+.dm .nm small{display:block;font-weight:400;color:#6B7280;font-size:.78em}
+.dm .req{background:#F5F3FF;color:#4C3D99;font-size:.74em;padding:6px 14px;text-align:center}
+.dm .bd{padding:12px 14px 16px}
+.dm .bub{background:#EFEFF2;border-radius:22px;padding:10px 14px;line-height:1.55;max-width:90%}
+.dm .ft{display:flex;align-items:center;gap:8px;padding:8px 12px 12px}
+.dm .ft span{flex:1;border:1px solid #DADADF;border-radius:22px;padding:5px 14px;font-size:.78em;color:#9CA0A8}
+/* incoming call */
+.call{background:radial-gradient(120% 80% at 50% 0%,#2D4A44,#121A1C 70%);color:#fff;padding:20px 16px 18px;text-align:center}
+.call .av{width:64px;height:64px;border-radius:50%;margin:4px auto 8px;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.call .nm{font-size:1.2em;font-weight:700}
+.call .st{font-size:.8em;opacity:.75;font-variant-numeric:tabular-nums}
+.call .tx{margin:14px 0 16px;text-align:left;background:rgba(255,255,255,.08);border-radius:16px;padding:12px 14px;border:1px solid rgba(255,255,255,.1)}
+.call .tx .lbl{display:flex;align-items:center;gap:6px;font-size:.72em;opacity:.75;margin-bottom:4px}
+.call .tx p{line-height:1.6}
+.call .ctl{display:flex;justify-content:space-around;align-items:center}
+.call .ctl span{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.call .ctl span.end{background:#E5484D;width:56px;height:56px}
+/* email */
+.mail{background:#fff;color:#111}
+.mail .bar{display:flex;align-items:center;gap:16px;padding:10px 14px;border-bottom:1px solid #EEE;color:#5F6670}
+.mail .bar .sp{flex:1}
+.mail .bd{padding:14px 16px 18px}
+.mail h3{font-size:1.05em;font-weight:700;line-height:1.4}
+.mail .from{display:flex;gap:10px;align-items:center;margin:12px 0}
+.mail .from .pic{width:38px;height:38px;border-radius:50%;background:#5B7CFA;color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.mail .from .who{flex:1;font-size:.82em;line-height:1.4}
+.mail .from .who b{font-size:1.1em}
+.mail .from .who span{color:#6B7280;word-break:break-all}
+.mail .from time{font-size:.72em;color:#6B7280;align-self:flex-start}
+.mail .text{line-height:1.65}
+.mail .cta{display:inline-block;margin-top:14px;background:#E8590C;color:#fff;font-weight:700;padding:9px 18px;border-radius:8px;font-size:.92em}
+.mail .foot{margin-top:14px;font-size:.7em;color:#9AA0A6;border-top:1px solid #F0F0F0;padding-top:8px}
+@media (prefers-color-scheme:dark){
+  .sms,.sms .bd,.sms .ft,.dm,.mail{background:#1C1C1E;color:#F2F2F7}
+  .sms .hd{background:#2C2C2E;border-color:#3A3A3C}.sms .nm{color:#F2F2F7}
+  .sms .bub,.dm .bub{background:#3A3A3C;color:#F2F2F7}
+  .sms .ft,.dm .hd,.mail .bar{border-color:#3A3A3C}
+  .sms .bub a,.mail a{color:#6CB1FF}
+  .chat{background:#1B242B;color:#F0F0F0}.chat .bub{background:#2F6B3A;color:#F2FFF0}.msg .who,.msg time{color:#A8B2BC}.sys{background:rgba(255,255,255,.1);color:#C9D2DA}
+  .chat .ft{background:#222C33}.chat .ft span{background:#2D3840}
+  .dm .ring2 i{background:#1C1C1E;border-color:#1C1C1E}.dm .req{background:#2A2540;color:#CFC5FF}
+  .mail .from .who span,.mail .from time{color:#A1A1AA}.mail .foot{border-color:#333}
+}
+
+/* ---------- misc ---------- */
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1F2937;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9em;z-index:50;max-width:90vw;box-shadow:var(--shadow)}
+.loading{display:grid;place-items:center;min-height:60vh;color:var(--mute)}
+.gallery h3{margin:28px 0 10px;font-size:1em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in">
-  <div class="logo">識詐日常<small>SCAMWISE · 每天 1 分鐘</small></div>
-  <div class="pills"><span class="pill" id="pStreak" title="連續天數">連續 0 天</span><span class="pill" id="pPts" title="積分">0 分</span></div>
-</div></header>
-<main id="app" aria-live="polite"></main>
-<nav class="tabs" aria-label="主選單"><div class="in">
-  <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>每日挑戰</button>
-  <button data-tab="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg>錯題複習</button>
-  <button data-tab="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>收到可疑訊息</button>
-  <button data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>我的</button>
-</div></nav>
-<div class="toast" id="toast"></div>
+<div id="app" class="wrap"><div class="loading">載入中…</div></div>
+<nav class="nav" id="nav" hidden></nav>
+
 <script>
-{
-/* ---------- 題庫：情境為常見詐騙手法改編（參考 165 全民防騙網公開宣導），人物、單位、網址皆為虛構 ---------- */
-const Q=[
-{id:'otp',c:'金融',ch:'sms',from:'安信銀行',sub:'簡訊 · +886 966 *** 213',body:['【安信銀行】您的帳戶異常已被暫時限制，請於今日內點擊 https://anxin-verify.top/u8 並提供簡訊驗證碼以解除限制，逾期將永久凍結。'],hl:['帳戶異常已被暫時限制','提供簡訊驗證碼','逾期將永久凍結','anxin-verify.top'],opts:[['不點連結，用存摺或卡片背面的電話打給銀行查證',1],['點連結，照指示輸入驗證碼',0],['回傳簡訊問是不是真的',0]],why:'銀行不會用簡訊要你點連結、交出驗證碼。驗證碼等於你的簽名，給出去就可能被盜刷或轉帳。「逾期凍結」是製造時間壓力。',steps:['不點連結、不回覆','自己查銀行官方電話（卡片背面、存摺）打過去問','有疑問撥 165 反詐騙專線']},
-{id:'install',c:'網購',ch:'call',from:'未知來電',sub:'來電 · +886 2 **** 8890',body:['「您好，這裡是購物網客服。我們系統出錯，把您上週的訂單設成『每月分期扣款 12 期』，需要您現在到 ATM 操作解除，不然下個月開始會自動扣款。」'],hl:['系統出錯','到 ATM 操作解除','自動扣款'],opts:[['掛斷，自己打購物網官方客服或 165 查證',1],['趕快去 ATM 照著電話指示操作',0],['提供信用卡號讓對方幫忙取消',0]],why:'ATM 只能轉帳、提款，沒有「解除分期」的功能。電話叫你去 ATM，就是要你把錢轉出去。',steps:['立刻掛斷','到購物網站或 App 的官方客服頁面查訂單','撥 165 反詐騙專線確認']},
-{id:'police',c:'假冒機關',ch:'call',from:'自稱地檢署',sub:'來電 · 顯示 +886 2 *** 1234',body:['「這裡是地檢署，你的帳戶涉及洗錢案，現在要監管你的資金。這是偵查不公開，不能告訴家人，請把存款轉到我們指定的『安全帳戶』。」'],hl:['涉及洗錢案','監管你的資金','不能告訴家人','安全帳戶'],opts:[['掛斷，撥 165 或 110 查證，並告訴家人',1],['照做，避免被起訴',0],['先轉一半，看看是不是真的',0]],why:'檢警、法院不會用電話要求轉帳或監管帳戶，也沒有「安全帳戶」。叫你「不能告訴家人」，是為了不讓你查證。',steps:['掛斷','撥 165 反詐騙專線或 110','跟家人說，多一個人一起判斷']},
-{id:'newline',c:'假冒親友',ch:'line',from:'小傑（新帳號）',sub:'LINE · 剛加入好友',body:['媽，我手機壞了換新的 LINE，舊的先不要傳','我現在在開會不方便講電話，可以先幫我轉 3 萬給朋友嗎？急用，晚上就還妳'],hl:['換新的 LINE','不方便講電話','先幫我轉 3 萬','急用'],opts:[['用原本存的電話號碼打給孩子本人確認',1],['先轉過去，晚上再問',0],['在 LINE 上問「你真的是小傑嗎？」',0]],why:'換帳號、不能講電話、急著借錢，三個一起出現就是典型「猜猜我是誰」。在同一個 LINE 問「是不是你」沒有用，對方一定說是。',steps:['用原本的電話號碼打給本人','或問只有你們知道的事（家庭暗號）','確認是假的，檢舉並封鎖帳號']},
-{id:'invest',c:'投資',ch:'line',from:'股海明燈 VIP 群（203 人）',sub:'LINE 群組 · 被朋友邀請加入',body:['📈 老師今天帶單又全中！本月學員平均獲利 30%','名額只剩 5 位，加入老師的專屬 App 保證獲利、穩賺不賠，先入金 5 萬就能跟單'],hl:['保證獲利','穩賺不賠','名額只剩 5 位','專屬 App'],opts:[['不入金，退出群組；到金管會查是否為合法業者',1],['先投 5 萬試試看',0],['看群裡大家都賺錢，應該沒問題',0]],why:'合法投資不會「保證獲利」。群組裡的成員和對帳截圖可能都是假的，「專屬 App」是詐騙集團自己做的，錢入金後就提不出來。',steps:['不入金、不下載來路不明的 App','到金管會網站查詢合法業者','退出群組並檢舉']},
-{id:'ticket',c:'網購',ch:'post',from:'Threads 私訊',sub:'私訊 · 帳號建立 2 週',body:['看到你在找週六演唱會的票！我有 2 張 B 區原價轉讓，因為臨時要出差','先匯訂金 2,000 我就幫你保留，晚了會被別人買走喔'],hl:['先匯訂金','晚了會被別人買走','帳號建立 2 週'],opts:[['只用官方轉售或面交，不先匯款',1],['趕快匯訂金保留',0],['請對方傳身分證照片證明身分再匯',0]],why:'票券轉讓是年輕族群最常遇到的詐騙之一。新帳號、催促、先付款是典型警訊；身分證照片也可能是盜用的。',steps:['用主辦單位的官方轉售平台','私下交易就面交、當場驗票','不先付訂金']},
-{id:'job',c:'求職',ch:'post',from:'求職社團貼文',sub:'Facebook 社團',body:['【在家打字】日領 3,000 免經驗！學生、家庭主婦都可','錄取後請寄提款卡和密碼，公司統一幫你「薪轉」'],hl:['日領 3,000 免經驗','寄提款卡和密碼'],opts:[['不寄出任何卡片或密碼，檢舉貼文',1],['寄了才能領薪水，先寄看看',0],['只寄提款卡，不給密碼',0]],why:'正當公司不需要你的提款卡。交出去的帳戶會被當成「人頭帳戶」收贓款，你可能要負法律責任。',steps:['任何人要提款卡、存摺、網銀帳密都拒絕','高薪、免經驗、在家做要特別小心','檢舉貼文，有疑問撥 165']},
-{id:'parcel',c:'網購',ch:'sms',from:'速通物流',sub:'簡訊 · +63 9** *** 412',body:['【速通物流】您的包裹因地址不完整無法配送，請於 24 小時內至 https://sutong-fix.cc/p 更新地址並支付補運費 25 元。'],hl:['+63','24 小時內','sutong-fix.cc','支付補運費 25 元'],opts:[['不點連結，自己打開物流或購物 App 查包裹狀態',1],['才 25 元，點進去付掉',0],['點進去看看就好，不輸入資料',0]],why:'金額很小是為了讓你放下戒心，真正目標是你輸入的信用卡號。國外門號（+63）、怪網址、時間壓力都是警訊。',steps:['不點簡訊連結','自己開啟購物網站或物流 App 查詢','輸入過卡號就立刻打給發卡銀行停卡']},
-{id:'fine',c:'假冒機關',ch:'sms',from:'監理服務中心',sub:'簡訊 · +886 975 *** 006',body:['【監理服務】您有一筆交通罰鍰逾期未繳，今日內未繳將吊扣駕照，請點 https://mvdis-pay.icu 線上繳納。'],hl:['+886 975','吊扣駕照','mvdis-pay.icu'],opts:[['不點，自己到監理服務網或 App 查詢',1],['怕被吊照，先點連結繳費',0],['回撥簡訊號碼詢問',0]],why:'政府機關發的簡訊多半使用「111」政府專屬短碼。一般手機門號、陌生網址、恐嚇語氣都要小心。',steps:['看寄件號碼：政府簡訊多為 111','自己輸入官方網址或開官方 App 查','不確定就撥 165']},
-{id:'prize',c:'中獎',ch:'sms',from:'週年慶抽獎',sub:'簡訊 · +886 989 *** 771',body:['恭喜您！您的門號被抽中 iPhone 一支 🎁 只需支付運費 99 元即可領取，點 https://lucky-gift.vip/g 填寫收件資料。'],hl:['被抽中','只需支付運費','lucky-gift.vip'],opts:[['不理會，刪除簡訊',1],['只要 99 元，填資料領獎',0],['轉給朋友一起領',0]],why:'沒參加的抽獎不會中獎。真正的中獎不會要你先付錢；填的個資和卡號才是對方要的東西。',steps:['沒參加過的抽獎直接刪除','不填個資、不付「運費」「手續費」','轉傳給親友前先查證']},
-{id:'deepfake',c:'假冒親友',ch:'call',from:'視訊來電：女兒',sub:'LINE 視訊 · 畫面模糊、很快掛斷',body:['畫面裡是女兒的臉，聲音很急：「媽！我出車禍撞到人，對方要先拿 10 萬才肯和解，我現在不能多講，錢轉到這個帳號……」'],hl:['畫面模糊、很快掛斷','先拿 10 萬','我現在不能多講'],opts:[['掛斷，用原本電話打給女兒或其他家人確認',1],['看到是女兒的臉，馬上轉帳',0],['先轉一部分，再慢慢問',0]],why:'AI 可以模仿臉和聲音。看到熟悉的臉不代表就是本人，「急、不能多講、要錢」才是判斷重點。',steps:['掛斷後主動回撥本人原本的號碼','家人之間約一個只有你們知道的暗號','有疑問撥 165']},
-{id:'offplat',c:'網購',ch:'line',from:'二手賣家',sub:'從拍賣平台加的 LINE',body:['平台抽成很貴啦，我們私下交易算你便宜 1,500','你直接轉帳給我，我今天就寄出'],hl:['私下交易','直接轉帳'],opts:[['留在平台內下單，用平台的付款保障',1],['省 1,500 很划算，直接轉帳',0],['先轉一半，收到再付另一半',0]],why:'離開平台就失去交易保障，出事很難追回。「算你便宜」是引你離開平台的誘餌。',steps:['所有付款留在平台內完成','不加陌生賣家的私人通訊軟體','遇到要求私下交易可回報平台']},
-{id:'romance',c:'交友',ch:'line',from:'David（交友軟體認識）',sub:'聊天 3 週 · 從未視訊',body:['親愛的，我在海外工作，想跟你一起規劃未來','我發現一個很穩的投資平台，你先投一點，我們一起存結婚基金好嗎？'],hl:['從未視訊','海外工作','投資平台'],opts:[['不投資，不轉帳；跟親友討論並撥 165',1],['為了感情先投一點',0],['請對方先匯錢給你再說',0]],why:'網路交友詐騙常先培養感情，再引導投資或借錢。對方從不視訊、身在海外、話題轉到錢，都是警訊。',steps:['網友提到投資或借錢就停下來','跟信任的親友討論','撥 165 諮詢']},
-{id:'genuine',c:'金融',ch:'sms',from:'111',sub:'簡訊 · 政府專屬短碼 111',body:['【財政部】提醒您，綜合所得稅申報期間自 5 月 1 日起，請自行至財政部官網或報稅 App 辦理。本簡訊不含任何連結。'],hl:['111','本簡訊不含任何連結','自行至財政部官網'],opts:[['可以參考，但仍自己打開官網或 App 辦理',1],['一定是假的，馬上檢舉',0],['回覆簡訊提供身分證字號',0]],why:'這則是比較可信的樣子：來自 111 短碼、沒有連結、要你自己去官方管道。重點不是「全部不信」，而是「自己走官方管道查」。',steps:['看寄件號碼是否為 111','不論真假，都自己開官網或 App 辦理','任何簡訊都不回覆個資']},
-{id:'nhi',c:'假冒機關',ch:'mail',from:'健保服務 <notice@nhi-card.help>',sub:'電子郵件',body:['您的健保卡因資料異常將於明日停用。請下載附件「健保卡更新表.zip」並填寫身分證字號、銀行帳號以完成驗證。'],hl:['將於明日停用','下載附件','銀行帳號','nhi-card.help'],opts:[['不開附件，自己打健保署官方電話或到官網確認',1],['下載附件填寫資料',0],['回信詢問細節',0]],why:'公家單位不會用 email 要你填銀行帳號。壓縮檔附件可能是病毒，寄件網域也不是官方網域。',steps:['不開附件、不回信','自己查官方電話或到官網確認','刪除並檢舉為垃圾郵件']}
+'use strict';
+/* ============ storage (always try/catch; app works without it) ============ */
+const KEY = 'scamwise.v2';
+const DEFAULTS = { mode:null, scale:0, points:0, streak:0, lastDaily:null, daily:null, wrong:[], badges:[], rounds:0, answered:0, correct:0, reduceMotion:false };
+let S = load();
+function load(){ try{ const raw = localStorage.getItem(KEY); return Object.assign({}, DEFAULTS, raw ? JSON.parse(raw) : {}); }catch(e){ return Object.assign({}, DEFAULTS); } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ /* private mode / full storage: keep playing in memory */ } }
+
+/* ============ helpers ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function todayStr(d = new Date()){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function hash(str){ let h = 2166136261; for (const ch of str){ h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuffle(arr, rand){ const a = arr.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function toast(msg){ const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role','status'); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2400); }
+function fakeTime(id){ const h = 9 + (id * 7) % 12, m = (id * 17 + 3) % 60; return { h, m, label:(h < 12 ? '上午 ' : '下午 ') + ((h - 1) % 12 + 1) + ':' + String(m).padStart(2,'0'), hm:String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') }; }
+const isCare = () => S.mode === 'care';
+
+/* ============ icons (inline SVG, no emoji) ============ */
+const I = {
+  shield:(s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 5 7v8c0 7 4.7 12 11 14 6.3-2 11-7 11-14V7L16 3Z" fill="#C5E03D"/><path d="m11 16 3.6 3.6L21.5 12" fill="none" stroke="#1F4D45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  bolt:(s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="currentColor"/></svg>`,
+  leaf:(s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16Z"/><path d="M5 21 14 12"/></svg>`,
+  check:(s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>`,
+  arrow:(s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
+  chevR:(s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>`,
+  chevL:(s=20)=>`<svg class="chev" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>`,
+  close:(s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>`,
+  home:(s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9Z"/></svg>`,
+  book:(s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 21a2 2 0 0 1 2-2h13v2H6"/><path d="m9 9 2 2 4-4"/></svg>`,
+  user:(s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>`,
+  person:(s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="8.5" r="4.2"/><path d="M3.5 21c.8-4.6 4.3-7 8.5-7s7.7 2.4 8.5 7Z"/></svg>`,
+  phone:(s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>`,
+  speaker:(s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>`,
+  textBig:(s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M2 20 7.5 5h2L15 20h-2.4l-1.4-4H5.8l-1.4 4H2Zm4.5-6h4L8.5 8.2 6.5 14Z"/><path d="M18 4h2v3h3v2h-3v3h-2V9h-3V7h3V4Z"/></svg>`,
+  star:(s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8L12 2.5Z"/></svg>`,
+  flame:(s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2c1 3.5 5.5 6 5.5 11.5a5.5 5.5 0 0 1-11 0c0-2.4 1.2-4 2.5-5.2.2 1.6 1 2.7 2 3.2-.3-3.5.2-6.6 1-9.5Z"/></svg>`,
+  medal:(s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 2h4l2 6M17 2h-4l-2 6"/><circle cx="12" cy="15" r="6"/></svg>`,
+  info:(s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>`,
+  lock:(s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>`,
+  shuffle:(s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3c5 0 7 10 12 10h3M3 17h3c2 0 3.4-1.4 4.6-3.3M14.4 10.3C15.6 8.4 17 7 19 7h2M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>`,
+  mic:(s=16)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`,
+  dots:(s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>`,
+  plus:(s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
+  trash:(s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>`,
+  archive:(s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></svg>`,
+};
+
+/* ============ content ============ */
+const TIPS = [
+  '銀行不會用簡訊跟你要驗證碼。',
+  'ATM 不能解除分期付款，叫你去 ATM 的都是要你轉錢。',
+  '檢警不會打電話要你轉帳，也不會叫你對家人保密。',
+  '保證獲利、名額有限，是投資詐騙最愛的說法。',
+  '朋友在 LINE 借錢或叫你買點數，先打電話確認本人。',
+  '沒參加的抽獎不會中獎，要你先付運費的都要小心。',
+  '收到連結先別點，自己打開官方 App 或網站查。',
+  '有疑問就撥 165，晚 10 分鐘處理沒關係。',
 ];
-const CH={sms:['#2346ff','簡'],line:['#06a35a','L'],call:['#e0621b','☎'],post:['#7a4cd9','貼'],mail:['#5d6170','@']};
-const BADGES=[['first','第一次完成','完成一次每日挑戰'],['s3','連續 3 天','連續 3 天完成'],['c10','答對 10 題','累積答對 10 題'],['clean','錯題清空','把錯題全部複習答對'],['help','查證達人','用過「收到可疑訊息」檢查']];
+const todayTip = () => TIPS[hash(todayStr()) % TIPS.length];
 
-/* ---------- 儲存 ---------- */
-const KEY='scamwise1';
-const D0={mode:'fun',fs:1,pts:0,streak:0,last:'',days:{},ans:0,cor:0,cat:{},wrong:[],badges:[]};
-let S;try{S=Object.assign({},D0,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=Object.assign({},D0)}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+/* ============ question bank ============ */
+let Q = [];
+async function loadQuestions(){
+  const res = await fetch('questions.json', { cache:'no-cache' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const data = await res.json();
+  if (!Array.isArray(data) || !data.length) throw new Error('empty');
+  return data;
+}
+const byId = id => Q.find(q => q.id === id);
+function dailyIds(date = todayStr()){
+  return shuffle(Q.map(q => q.id), rng(hash('daily:' + date))).slice(0, 3);
+}
+function optionOrder(q, salt){ return shuffle(q.選項.map((o, i) => i), rng(hash(salt + ':' + q.id))); }
 
-/* ---------- 工具 ---------- */
-const $=s=>document.querySelector(s);
-const app=$('#app');
-const pad=n=>String(n).padStart(2,'0');
-const dkey=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return dkey(d)};
-const rng=seed=>{let s=seed%2147483647||7;return()=>(s=s*16807%2147483647)/2147483647};
-const hash=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))%2147483647,17);
-const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const byId=id=>Q.find(q=>q.id===id);
-const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
-const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=.9;speechSynthesis.speak(u)}catch(e){toast('這個瀏覽器不支援朗讀')}};
-const applyFs=()=>document.documentElement.style.setProperty('--fs',S.fs);
-const daily=()=>shuffle(Q,rng(hash(dkey()))).slice(0,3).map(q=>q.id);
-function head(){$('#pStreak').textContent='連續 '+S.streak+' 天';$('#pPts').textContent=S.pts+' 分'}
-function badge(id){if(!S.badges.includes(id)){S.badges.push(id);const b=BADGES.find(x=>x[0]===id);toast('獲得徽章：'+b[1])}}
-
-/* ---------- 訊息畫面（主視覺） ---------- */
-function bodyHtml(q,showFlags){
-  return q.body.map(t=>{
-    let h=esc(t).replace(/(https?:\/\/\S+)/g,'<span class="u">$1</span>');
-    if(showFlags)q.hl.forEach(f=>{const e=esc(f);if(h.includes(e))h=h.split(e).join('<mark>'+e+'</mark>')});
-    return '<div class="bub">'+h+'</div>'}).join('');
+/* ============ message mockups (by 管道) ============ */
+const AVATAR_COLORS = ['#5B8DEF','#E07A5F','#3D9970','#9B6ADE','#D9822B','#2A9D8F'];
+function body(q){
+  let html = esc(q.內容);
+  if (q.網址) html += ` <a>${esc(q.網址)}</a>`;
+  return html;
 }
-function phone(q,showFlags){
-  const [col,ic]=CH[q.ch];
-  let sub=esc(q.sub);
-  if(showFlags)q.hl.forEach(f=>{const e=esc(f);if(sub.includes(e))sub=sub.split(e).join('<mark>'+e+'</mark>')});
-  let from=esc(q.from);
-  if(showFlags)q.hl.forEach(f=>{const e=esc(f);if(from.includes(e))from=from.split(e).join('<mark>'+e+'</mark>')});
-  return '<div class="phone '+q.ch+'"><div class="ph-h"><div class="av" style="background:'+col+'">'+ic+'</div><div><b>'+from+'</b><small>'+sub+'</small></div></div>'+bodyHtml(q,showFlags)+'</div>';
+function mockSMS(q){
+  const t = fakeTime(q.id);
+  return `<div class="mock sms" role="img" aria-label="簡訊，寄件人 ${esc(q.寄件人)}">
+    <div class="hd">${I.chevL(22)}<div class="av">${I.person(26)}</div><div class="nm">${esc(q.寄件人)}</div><div class="kind">簡訊</div></div>
+    <div class="bd"><div class="stamp">今天 ${t.hm}</div><div class="bub">${body(q)}</div></div>
+    <div class="ft" aria-hidden="true">${I.plus(20)}<span>簡訊</span></div>
+  </div>`;
 }
-
-/* ---------- 作答流程 ---------- */
-let run=null,tick=null;
-function startRun(ids,kind){run={ids,kind,i:0,res:[],got:0};showQ()}
-function stopTick(){clearInterval(tick);tick=null}
-function showQ(){
-  stopTick();
-  const q=byId(run.ids[run.i]);
-  const order=shuffle(q.opts.map((o,i)=>i),rng(hash(q.id+dkey())));
-  run.order=order;run.done=false;
-  const fun=S.mode==='fun'&&run.kind!=='review';
-  app.innerHTML=
-   '<div class="row"><span class="tag">'+(run.kind==='review'?'錯題複習':run.kind==='daily'?'每日挑戰':'加練')+' · '+esc(q.c)+'</span>'+
-   (fun?'<div class="timer" aria-label="剩餘秒數"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" stroke="var(--line)"/><circle id="ring" cx="18" cy="18" r="15" stroke="var(--brand)" stroke-dasharray="94.2" stroke-dashoffset="0"/></svg><span id="sec">20</span></div>':
-   '<button class="tool" id="read" style="margin-left:auto">朗讀</button>')+'</div>'+
-   '<div class="dots">'+run.ids.map((x,i)=>'<i class="'+(i<run.i?(run.res[i]?'ok':'bad'):i===run.i?'now':'')+'"></i>').join('')+'</div>'+
-   phone(q,false)+
-   '<p class="ask">你會怎麼做？</p>'+
-   order.map(i=>'<button class="opt" data-i="'+i+'">'+esc(q.opts[i][0])+'</button>').join('')+
-   '<div id="fb"></div>';
-  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
-  const rd=$('#read');if(rd)rd.onclick=()=>speak(q.from+'。'+q.body.join('。')+'。你會怎麼做？'+order.map((i,k)=>'選項'+(k+1)+'，'+q.opts[i][0]).join('。'));
-  if(fun){let left=200;tick=setInterval(()=>{left--;const r=$('#ring'),s=$('#sec');if(!r){stopTick();return}r.setAttribute('stroke-dashoffset',(94.2*(1-left/200)).toFixed(1));s.textContent=Math.ceil(left/10);run.left=left;if(left<=0){stopTick();answer(-1)}},100)}
-  window.scrollTo({top:0});
+function mockChat(q, group){
+  const t = fakeTime(q.id);
+  const speaker = q.發言者 || q.寄件人;
+  const color = AVATAR_COLORS[q.id % AVATAR_COLORS.length];
+  const initial = [...speaker.replace(/^(人資|老同學|助理)\s*/, '')][0];
+  const count = group ? ` (${86 + q.id * 9})` : '';
+  return `<div class="mock chat" role="img" aria-label="LINE 訊息，來自 ${esc(q.寄件人)}">
+    <div class="hd">${I.chevL(22)}<span class="nm">${esc(q.寄件人)}${count}</span>${I.phone(18)}${I.dots(20)}</div>
+    <div class="bd">
+      ${group ? `<span class="sys">${esc(speaker)} 邀請你加入群組</span>` : `<span class="sys">今天</span>`}
+      <div class="msg"><div class="pic" style="background:${color}">${esc(initial)}</div>
+        <div>${group ? `<div class="who">${esc(speaker)}</div>` : ''}<div class="line2"><div class="bub">${body(q)}</div><time>${t.label}</time></div></div>
+      </div>
+    </div>
+    <div class="ft" aria-hidden="true">${I.plus(20)}<span>Aa</span>${I.mic(18)}</div>
+  </div>`;
 }
-function answer(i){
-  if(run.done)return;run.done=true;stopTick();
-  const q=byId(run.ids[run.i]);
-  const ok=i>=0&&q.opts[i][1]===1;
-  const fun=S.mode==='fun'&&run.kind!=='review';
-  let gain=0;
-  if(ok){gain=10+(fun?Math.ceil((run.left||0)/20):0)}else gain=2;
-  run.res.push(ok);if(ok)run.got++;
-  S.ans++;if(ok)S.cor++;S.pts+=gain;
-  const c=S.cat[q.c]||[0,0];c[0]++;if(ok)c[1]++;S.cat[q.c]=c;
-  if(ok)S.wrong=S.wrong.filter(x=>x!==q.id);else if(!S.wrong.includes(q.id))S.wrong.push(q.id);
-  if(S.cor>=10)badge('c10');
-  if(run.kind==='review'&&S.wrong.length===0)badge('clean');
-  save();head();
-  app.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.i;b.disabled=true;if(q.opts[k][1])b.classList.add('ok');else if(k===i)b.classList.add('bad')});
-  app.querySelector('.phone').outerHTML=phone(q,true);
-  const last=run.i===run.ids.length-1;
-  $('#fb').innerHTML='<div class="fb '+(ok?'ok':'bad')+'"><h3>'+(ok?'答對了！+'+gain+' 分':i<0?'時間到，沒關係，看一下重點 +2 分':'差一點！完成學習也有 +2 分')+'</h3>'+
-   '<p>'+esc(q.why)+'</p><p><b>黃色標記</b>就是這則訊息的警訊。</p>'+
-   (fun?'<details><summary><b>查證步驟</b></summary>':'<p><b>查證步驟</b></p>')+'<ol>'+q.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+(fun?'</details>':'')+
-   '<p class="mute" style="font-size:.85em">情境改編自常見詐騙手法，參考：165 全民防騙網公開宣導。人物、單位與網址皆為虛構。</p></div>'+
-   '<button class="btn" id="next">'+(last?'看結果':'下一題')+'</button>';
-  $('#next').onclick=()=>{if(last)finish();else{run.i++;showQ()}};
-  if(S.mode==='calm')$('#fb').insertAdjacentHTML('beforeend','<button class="btn ghost" id="readWhy">朗讀解析</button>'),$('#readWhy').onclick=()=>speak(q.why+'查證步驟：'+q.steps.join('。'));
-  $('#fb').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});
+function mockDM(q){
+  const t = fakeTime(q.id);
+  const handle = 'ticket_' + (q.id * 1373 % 9000 + 1000);
+  return `<div class="mock dm" role="img" aria-label="社群私訊，來自 ${esc(q.寄件人)}">
+    <div class="hd">${I.chevL(22)}<div class="ring2"><i><span>${esc([...q.寄件人][0])}</span></i></div><div class="nm">${esc(q.寄件人)}<small>@${handle}</small></div></div>
+    <div class="req">陌生帳號傳來的訊息請求</div>
+    <div class="bd"><div class="stamp">今天 ${t.hm}</div><div class="bub">${body(q)}</div></div>
+    <div class="ft" aria-hidden="true"><span>傳送訊息…</span></div>
+  </div>`;
 }
-function finish(){
-  const t=dkey();
-  if(run.kind==='daily'){
-    if(S.last!==t){S.streak=S.last===yest()?S.streak+1:1;S.last=t}
-    S.days[t]=run.got;badge('first');if(S.streak>=3)badge('s3');save();head();
+function mockCall(q){
+  return `<div class="mock call" role="img" aria-label="來電，${esc(q.寄件人)}">
+    <div class="av">${I.person(34)}</div>
+    <div class="nm">${esc(q.寄件人)}</div>
+    <div class="st">未顯示號碼 · 通話中 <span class="calltime">00:42</span></div>
+    <div class="tx"><div class="lbl">${I.mic(14)} 對方說</div><p>「${esc(q.內容)}」</p></div>
+    <div class="ctl" aria-hidden="true"><span>${I.mic(20)}</span><span class="end">${I.phone(24)}</span><span>${I.speaker(20)}</span></div>
+  </div>`;
+}
+function mockMail(q){
+  const t = fakeTime(q.id);
+  const addr = q.寄件信箱 || 'notice@example.invalid';
+  return `<div class="mock mail" role="img" aria-label="電子郵件，主旨 ${esc(q.主旨 || q.類型)}">
+    <div class="bar" aria-hidden="true">${I.chevL(22)}<span class="sp"></span>${I.archive()}${I.trash()}${I.dots()}</div>
+    <div class="bd">
+      <h3>${esc(q.主旨 || q.類型 + '通知')}</h3>
+      <div class="from"><div class="pic">${esc([...q.寄件人][0])}</div><div class="who"><b>${esc(q.寄件人)}</b><br><span>&lt;${esc(addr)}&gt;</span><br><span>寄給 我</span></div><time>${t.hm}</time></div>
+      <div class="text">親愛的會員您好：<br>${esc(q.內容)}</div>
+      ${q.按鈕 ? `<span class="cta" aria-hidden="true">${esc(q.按鈕)}</span>` : ''}
+      <div class="foot">此信件由系統自動發送，請勿直接回覆。</div>
+    </div>
+  </div>`;
+}
+function renderMock(q){
+  switch (q.管道){
+    case '簡訊': return mockSMS(q);
+    case 'LINE': return mockChat(q, false);
+    case 'LINE 群組': return mockChat(q, true);
+    case '社群私訊': return mockDM(q);
+    case '來電': return mockCall(q);
+    case 'Email': return mockMail(q);
+    default: return mockSMS(q);
   }
-  const n=run.ids.length;
-  app.innerHTML='<h1>'+(run.got===n?'全對！判斷力滿分':run.got?'完成了，繼續保持':'完成了！錯題已存起來')+'</h1>'+
-   '<div class="card" style="text-align:center"><div class="big">'+run.got+' / '+n+'</div><p class="mute">'+(run.kind==='daily'?'今日挑戰完成 · 連續 '+S.streak+' 天':'練習完成')+'</p></div>'+
-   (S.wrong.length?'<p>你有 <b>'+S.wrong.length+'</b> 題在錯題本，複習答對就會移除。</p><button class="btn" id="goRev">去複習錯題</button>':'')+
-   '<button class="btn ghost" id="more">再練 3 題</button><button class="btn ghost" id="home">回首頁</button>';
-  const g=$('#goRev');if(g)g.onclick=()=>go('review');
-  $('#more').onclick=()=>startRun(shuffle(Q,rng(Date.now())).slice(0,3).map(q=>q.id),'extra');
-  $('#home').onclick=()=>go('home');
-  run=null;
 }
 
-/* ---------- 各頁 ---------- */
-function vHome(){
-  const done=S.days[dkey()]!==undefined;
-  const ids=daily();
-  app.innerHTML='<h1>'+(done?'今天練完了，明天見':'今天的 3 則可疑訊息')+'</h1>'+
-   '<p class="mute">'+(done?'今天答對 '+S.days[dkey()]+' / 3。想多練可以再加練 3 題。':'以真實手法改編，每題約 20 秒。答錯也會得分，重點是學會查證。')+'</p>'+
-   '<p style="margin-top:14px"><b>選一種學習方式</b>（隨時可以切換，不分年齡）</p>'+
-   '<div class="modes"><button class="mode" data-m="fun" aria-pressed="'+(S.mode==='fun')+'"><b>趣味挑戰</b><span>限時 20 秒、搶時間加分</span></button>'+
-   '<button class="mode" data-m="calm" aria-pressed="'+(S.mode==='calm')+'"><b>安心學習</b><span>不限時間、大字、可朗讀</span></button></div>'+
-   (done?'<button class="btn" id="extra">加練 3 題</button>':'<button class="btn" id="go">開始今日挑戰</button>')+
-   '<h2>今天會遇到的訊息類型</h2><div class="row">'+ids.map(id=>'<span class="tag">'+esc(byId(id).c)+'</span>').join('')+'</div>'+
-   '<div class="card"><b>收到可疑訊息了？</b><p class="mute">不知道真假時，先別點、別轉帳。用三步驟檢查一下。</p><button class="btn ghost" id="toHelp">打開查證步驟</button></div>'+
-   '<p class="note">積分與徽章目前只存在這支手機的瀏覽器。點數兌換（超商點數等）為未來構想，尚未有合作。</p>';
-  app.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;if(S.mode==='calm'&&S.fs<1.15)S.fs=1.15;if(S.mode==='fun'&&S.fs===1.15)S.fs=1;applyFs();save();vHome()});
-  const g=$('#go');if(g)g.onclick=()=>startRun(ids,'daily');
-  const e=$('#extra');if(e)e.onclick=()=>startRun(shuffle(Q,rng(Date.now())).slice(0,3).map(q=>q.id),'extra');
-  $('#toHelp').onclick=()=>go('help');
+/* ============ UI shell ============ */
+function applyMode(){
+  document.body.classList.toggle('care', isCare());
+  const base = isCare() ? 1.375 : 1;
+  document.body.style.setProperty('--fs', String(base + (S.scale || 0) * 0.125));
+  document.querySelector('meta[name=theme-color]').content = '#1F4D45';
 }
-function vReview(){
-  if(!S.wrong.length){app.innerHTML='<h1>錯題本是空的</h1><div class="empty"><p>答錯的題目會自動存到這裡，複習答對就會移除。</p></div><button class="btn" id="h">去做今日挑戰</button>';$('#h').onclick=()=>go('home');return}
-  app.innerHTML='<h1>錯題複習</h1><p class="mute">共 '+S.wrong.length+' 題，複習時不限時間。</p>'+
-   S.wrong.map(id=>{const q=byId(id);return q?'<div class="card"><span class="tag">'+esc(q.c)+'</span><p><b>'+esc(q.from)+'</b></p><p class="mute">'+esc(q.body[0].slice(0,42))+'…</p></div>':''}).join('')+
-   '<button class="btn" id="rv">開始複習</button>';
-  $('#rv').onclick=()=>startRun(S.wrong.filter(byId),'review');
+function setMode(m){ S.mode = m; S.scale = 0; save(); applyMode(); }
+
+let view = 'home';
+function navTo(v){ view = v; render(); window.scrollTo(0, 0); }
+function renderNav(){
+  const nav = $('#nav');
+  const show = ['home','review','me'].includes(view) && S.mode;
+  nav.hidden = !show;
+  if (!show) return;
+  const n = S.wrong.length;
+  const item = (v, label, icon) => `<button data-nav="${v}" ${view === v ? 'aria-current="page"' : ''}>${icon}<span>${label}</span>${v === 'review' && n ? `<span class="dot">${n}</span>` : ''}</button>`;
+  nav.innerHTML = `<div class="in">${item('home','首頁',I.home())}${item('review','錯題',I.book())}${item('me','我的',I.user())}</div>`;
 }
-const FLAGS=['要你點連結、掃 QR Code 或下載 App','要你提供驗證碼、密碼、卡號或身分證字號','要你轉帳、匯款、去 ATM 或先付錢（運費、訂金、手續費）','說很急：今天內、限時、逾期凍結、名額有限','叫你不要告訴別人，或不方便講電話','保證獲利、高報酬、輕鬆賺、中獎','用新帳號、陌生號碼或國外號碼（+63、+855 等）聯絡','自稱銀行、檢警、政府機關、親友或客服'];
-let picked=[];
-function vHelp(){
-  badge('help');save();
-  const n=picked.length,pct=Math.min(100,n/3*100);
-  const lvl=n===0?['還沒勾選','var(--line)','勾選訊息裡出現的情況。']:n===1?['要小心','#e0a100','有 1 個警訊。先不要照做，用下面的步驟查證。']:['很可能是詐騙','var(--bad)','有 '+n+' 個警訊。不要點、不要付錢，用下面的步驟查證。'];
-  app.innerHTML='<h1>收到可疑訊息？先停一下</h1><p class="mute">勾選訊息裡出現的情況。這不是真偽鑑定工具，只是幫你判斷要不要先查證。</p>'+
-   '<div class="card"><div class="row"><b>警訊 '+n+' 個</b><span style="margin-left:auto;font-weight:900;color:'+lvl[1]+'">'+lvl[0]+'</span></div><div class="meter"><i style="width:'+pct+'%;background:'+lvl[1]+'"></i></div><p class="mute" style="margin:0">'+lvl[2]+'</p></div>'+
-   '<div style="margin-top:8px">'+FLAGS.map((f,i)=>'<label class="chk" for="f'+i+'"><input type="checkbox" id="f'+i+'" '+(picked.includes(i)?'checked':'')+'><span>'+esc(f)+'</span></label>').join('')+'</div>'+
-   '<button class="btn ghost" id="clr">清除勾選</button>'+
-   '<h2>三步驟：停、查、問</h2><ol class="steps"><li><b>停</b>：不點連結、不回覆、不轉帳。真正重要的事，晚 10 分鐘也不會怎樣。</li><li><b>查</b>：自己找官方電話（卡片背面、官網、官方 App）打過去，不用訊息裡給的號碼。</li><li><b>問</b>：撥 <b>165 反詐騙專線</b>，或問家人朋友。緊急狀況撥 <b>110</b>。</li></ol>'+
-   '<div class="card"><b>165 反詐騙諮詢專線</b><p>電話：<a href="tel:165">165</a>（24 小時）</p><p>網站：<a href="https://165.npa.gov.tw" rel="noopener" target="_blank">165.npa.gov.tw</a></p><p class="mute" style="font-size:.88em">如果已經轉帳，馬上撥 165 或 110，並打給你的銀行。</p></div>';
-  app.querySelectorAll('.chk input').forEach(c=>c.onchange=()=>{const i=+c.id.slice(1);picked=c.checked?[...picked,i]:picked.filter(x=>x!==i);const y=scrollY;vHelp();scrollTo(0,y)});
-  $('#clr').onclick=()=>{picked=[];vHelp()};
+function render(){
+  const app = $('#app');
+  if (!S.mode && view !== 'gallery') view = 'modeSelect';
+  app.innerHTML = ({ modeSelect:viewModeSelect, home:viewHome, quiz:viewQuiz, review:viewStub, me:viewStub, gallery:viewGallery }[view] || viewHome)();
+  renderNav();
 }
-const ICON='<svg viewBox="0 0 36 36"><path d="M18 3l12 5v9c0 8-5 13-12 16-7-3-12-8-12-16V8z" fill="currentColor" opacity=".18"/><path d="M18 3l12 5v9c0 8-5 13-12 16-7-3-12-8-12-16V8z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 18l4 4 8-8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
-function vMe(){
-  const rate=S.ans?Math.round(S.cor/S.ans*100):0;
-  const cats=Object.entries(S.cat).sort((a,b)=>a[1][1]/a[1][0]-b[1][1]/b[1][0]);
-  app.innerHTML='<h1>我的學習紀錄</h1>'+
-   '<div class="stats"><div class="stat"><b>'+S.ans+'</b><span>已作答</span></div><div class="stat"><b>'+rate+'%</b><span>答對率</span></div><div class="stat"><b>'+S.streak+'</b><span>連續天數</span></div></div>'+
-   '<h2>各類型答對率</h2>'+(cats.length?'<div class="bars">'+cats.map(([k,v])=>{const p=Math.round(v[1]/v[0]*100);return '<div class="r"><span>'+esc(k)+'</span><div class="t"><i style="width:'+p+'%"></i></div><span class="v">'+p+'%</span></div>'}).join('')+'</div><p class="mute" style="font-size:.88em">排在最上面的是你最需要加強的類型。</p>':'<p class="mute">完成第一次挑戰後，這裡會顯示你在各類詐騙的表現。</p>')+
-   '<h2>徽章</h2><div class="badges">'+BADGES.map(b=>'<div class="bd '+(S.badges.includes(b[0])?'on':'')+'">'+ICON+'<b>'+b[1]+'</b><br>'+b[2]+'</div>').join('')+'</div>'+
-   '<h2>字體大小</h2><input type="range" id="fs" min="0.9" max="1.4" step="0.05" value="'+S.fs+'" aria-label="字體大小"><p class="mute" id="fsv">目前 '+Math.round(S.fs*100)+'%</p>'+
-   '<h2>關於這個原型</h2><p>人性化設計專題 第五組｜識詐日常 v0.1。題目情境改編自常見詐騙手法，人物、單位、網址皆為虛構。本程式不會要求銀行密碼、驗證碼或付款，也不會上傳任何資料。</p>'+
-   '<button class="btn ghost" id="reset">清除我的紀錄</button><div id="confirm"></div>';
-  $('#fs').oninput=e=>{S.fs=+e.target.value;applyFs();$('#fsv').textContent='目前 '+Math.round(S.fs*100)+'%';save()};
-  $('#reset').onclick=()=>{$('#confirm').innerHTML='<div class="card"><b>確定清除所有紀錄？</b><p class="mute">積分、連續天數、錯題和徽章都會清空。</p><button class="btn" id="yes" style="background:var(--bad)">確定清除</button><button class="btn ghost" id="no">取消</button></div>';$('#yes').onclick=()=>{S=Object.assign({},D0,{days:{},cat:{},wrong:[],badges:[]});save();applyFs();head();vMe();toast('已清除')};$('#no').onclick=()=>{$('#confirm').innerHTML=''}};
+
+/* ============ P02 mode select ============ */
+function viewModeSelect(){
+  const li = t => `<li>${I.check(16)}<span>${t}</span></li>`;
+  return `
+  <header class="hero ms-hero"><div class="in">
+    <div class="brandrow">${I.shield(40)}<div class="word">SCAMWISE<small>識詐日常</small></div></div>
+    <h1>你想怎麼練習？</h1>
+    <p>兩種模式所有人都能用，之後可以隨時在首頁切換。</p>
+  </div></header>
+  <main class="stack">
+    <button class="modecard fun" data-mode="fun">
+      <div class="head"><div class="badge">${I.bolt(30)}</div><div><h2>趣味挑戰</h2><div class="who">想玩得快、拿積分</div></div></div>
+      <ul>${li('每題 15 秒倒數，搶快加分')}${li('累積積分、連續天數')}${li('收集成就徽章')}</ul>
+      <div class="go">選這個開始 ${I.arrow()}</div>
+    </button>
+    <button class="modecard care careprev" data-mode="care">
+      <div class="head"><div class="badge">${I.leaf(30)}</div><div><h2>安心學習</h2><div class="who">想慢慢看、看清楚</div></div></div>
+      <ul>${li('大字、可以再放大')}${li('題目和選項可以朗讀')}${li('不限時間，每題都教查證步驟')}</ul>
+      <div class="go">選這個開始 ${I.arrow()}</div>
+    </button>
+    <p class="mute" style="font-size:.85em;text-align:center">本 App 不會要求你提供密碼、驗證碼或先付款領獎。</p>
+  </main>`;
 }
-const VIEWS={home:vHome,review:vReview,help:vHelp,me:vMe};
-function go(t){stopTick();run=null;try{speechSynthesis.cancel()}catch(e){}
-  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t?'page':'false'));
-  if(location.hash.slice(1)!==t&&t!=='home')history.replaceState(null,'','#'+t);else if(t==='home'&&location.hash)history.replaceState(null,'',location.pathname+location.search);
-  VIEWS[t]();window.scrollTo({top:0})}
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.tab));
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS[h])go(h)});
-if(S.last&&S.last!==dkey()&&S.last!==yest())S.streak=0;
-applyFs();head();
-const h0=location.hash.slice(1);go(VIEWS[h0]?h0:'home');
+
+/* ============ P01 home ============ */
+function dailyState(){
+  const d = S.daily && S.daily.date === todayStr() ? S.daily : null;
+  return { done: d ? d.answered.length : 0, finished: !!(d && d.finished), correct: d ? d.correct : 0 };
 }
+function ring(done, total){
+  const r = 40, c = 2 * Math.PI * r, gap = 6, seg = c / total - gap;
+  let arcs = '';
+  for (let i = 0; i < total; i++){
+    arcs += `<circle cx="50" cy="50" r="${r}" fill="none" stroke="${i < done ? 'var(--act)' : 'var(--line)'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${seg} ${c - seg}" stroke-dashoffset="${-(i * c / total) - gap / 2}"/>`;
+  }
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${arcs}</svg>`;
+}
+function viewHome(){
+  const ds = dailyState();
+  const care = isCare();
+  return `
+  <header class="hero"><svg class="deco" width="120" height="120" viewBox="0 0 24 24" aria-hidden="true" fill="#C5E03D"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>
+    <div class="in">
+    <div class="brandrow">${I.shield(36)}<div class="word">SCAMWISE<small>識詐日常</small></div></div>
+    <p class="tagline">每天 1 分鐘，練出你的防詐判斷力</p>
+    <div class="tip"><b>今日小提醒</b><span>${esc(todayTip())}</span></div>
+  </div></header>
+  <main class="stack">
+    <div class="seg" role="group" aria-label="練習模式">
+      <button class="fun" data-mode="fun" aria-pressed="${!care}">${I.bolt(18)}趣味挑戰</button>
+      <button class="care" data-mode="care" aria-pressed="${care}">${I.leaf(18)}安心學習</button>
+    </div>
+    <section class="card" aria-labelledby="dh">
+      <div class="daily">
+        <div class="ring" role="img" aria-label="今天完成 ${ds.done} 題，共 3 題">${ring(ds.done, 3)}<div class="num">${ds.done}/3<small>今日</small></div></div>
+        <div>
+          <h2 id="dh">每日挑戰</h2>
+          <p class="sub">今天 3 題，約 1 分鐘${care ? '，不限時間' : ''}</p>
+          ${ds.finished ? `<p class="donebadge" style="margin-top:6px">${I.check(18)} 今日已完成，答對 ${ds.correct} 題</p>` : ''}
+        </div>
+      </div>
+      <div style="margin-top:16px">
+        ${ds.finished
+          ? `<button class="btn ghost" data-act="free">${I.shuffle()} 再練 3 題（自由練習）</button>`
+          : `<button class="btn primary" data-act="daily">${ds.done ? '繼續今日挑戰' : '開始今日挑戰'} ${I.arrow()}</button>`}
+      </div>
+    </section>
+    ${care
+      ? `<div class="chips"><span class="chip">${I.textBig(16)} 大字</span><span class="chip">${I.speaker(16)} 可朗讀</span><span class="chip">${I.check(16)} 不限時間</span></div>`
+      : `<div class="stats">
+          <div class="stat" style="color:var(--okText)">${I.star()}<b style="color:var(--ink)">${S.points}</b><span>積分</span></div>
+          <div class="stat" style="color:var(--care)">${I.flame()}<b style="color:var(--ink)">${S.streak}</b><span>連續天數</span></div>
+          <div class="stat" style="color:var(--okText)">${I.medal()}<b style="color:var(--ink)">${S.badges.length}/4</b><span>徽章</span></div>
+        </div>`}
+    <button class="card row" data-nav="review" style="padding:14px 16px">
+      <span class="ico" style="background:var(--warnBg);color:var(--careText)">${I.book()}</span>
+      <span class="t"><b>錯題複習</b><span>${S.wrong.length ? '把答錯的題目再練一次' : '目前沒有錯題，很棒！'}</span></span>
+      ${S.wrong.length ? `<span class="count">${S.wrong.length}</span>` : ''}${I.chevR()}
+    </button>
+    ${!ds.finished ? `<button class="card row" data-act="free" style="padding:14px 16px">
+      <span class="ico" style="background:var(--surface2);color:var(--actText)">${I.shuffle()}</span>
+      <span class="t"><b>自由練習</b><span>隨機 3 題，不計入每日挑戰</span></span>${I.chevR()}
+    </button>` : ''}
+    <div class="trust">${I.lock(22)}<p><b>本 App 不會要求你提供密碼、驗證碼或先付款領獎。</b><br><span class="mute">題目中的公司、電話、網址都是虛構範例。</span></p></div>
+    <a class="hotline" href="tel:165"><span class="ico" style="background:var(--care);color:#fff">${I.phone()}</span><span class="t"><b>收到可疑訊息？</b><br>撥打反詐騙諮詢專線</span><span class="big">165</span></a>
+  </main>`;
+}
+
+/* ============ P03 quiz ============ */
+let R = null; // current round
+function startRound(kind){
+  const ids = kind === 'daily' ? dailyIds() : pickFree();
+  R = { kind, ids, i:0, results:[] };
+  if (kind === 'daily' && S.daily && S.daily.date === todayStr()) R.i = Math.min(S.daily.answered.length, 2);
+  navTo('quiz');
+}
+function pickFree(){
+  const rand = rng(Date.now());
+  const pool = Q.map(q => q.id);
+  // 趣味模式偏重網購、票券、求職
+  const weight = id => (!isCare() && ['網購','票券','求職'].includes(byId(id).類型)) ? 3 : 1;
+  const out = [];
+  while (out.length < 3 && out.length < pool.length){
+    const cand = pool.filter(id => !out.includes(id));
+    const total = cand.reduce((s, id) => s + weight(id), 0);
+    let x = rand() * total;
+    for (const id of cand){ x -= weight(id); if (x <= 0){ out.push(id); break; } }
+  }
+  return out;
+}
+function viewQuiz(){
+  const q = byId(R.ids[R.i]);
+  const care = isCare();
+  const order = optionOrder(q, R.kind + todayStr());
+  const keys = 'ABC';
+  const bars = R.ids.map((_, i) => `<i class="${i < R.i ? 'on' : i === R.i ? 'now' : ''}"></i>`).join('');
+  const label = R.kind === 'daily' ? '每日挑戰' : R.kind === 'review' ? '錯題複習' : '自由練習';
+  return `
+  <div class="qtop"><div class="in">
+    <button class="iconbtn" data-act="exit" aria-label="離開">${I.close()}</button>
+    <div class="title">${label}<small>第 ${R.i + 1} 題，共 ${R.ids.length} 題</small></div>
+    ${care
+      ? `<div class="tools"><button class="iconbtn" data-act="bigger" aria-label="放大文字">${I.textBig()}</button></div>`
+      : `<div class="timer" role="timer" aria-label="剩餘 15 秒"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" fill="none" stroke="var(--line)" stroke-width="5"/><circle id="tarc" cx="23" cy="23" r="19" fill="none" stroke="var(--act)" stroke-width="5" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="0"/></svg><b id="tnum">15</b></div>`}
+  </div><div class="bars" aria-hidden="true">${bars}</div></div>
+  <main style="padding-top:6px">
+    <div class="qmeta"><span class="chip">${esc(q.類型)}</span><span class="chip" style="background:transparent;border:1.5px solid var(--line)">${esc(q.管道)}</span></div>
+    ${q.情境 ? `<div class="scene">${I.info(20)}<p><b>情境：</b>${esc(q.情境)}</p></div>` : ''}
+    ${renderMock(q)}
+    <p class="fake">範例訊息，名稱、號碼與網址皆為虛構</p>
+    <div class="ask"><h2>你會怎麼做？</h2>${care ? `<button class="iconbtn" style="background:var(--warnBg);color:var(--careText)" data-act="speak">${I.speaker()} 朗讀</button>` : ''}</div>
+    <div class="opts">${order.map((oi, k) => `<button class="opt" data-opt="${oi}"><span class="k">${keys[k]}</span><span>${esc(q.選項[oi].文字)}</span></button>`).join('')}</div>
+  </main>`;
+}
+function speakQuestion(){
+  try{
+    if (!('speechSynthesis' in window)) { toast('這個瀏覽器不支援朗讀'); return; }
+    const q = byId(R.ids[R.i]);
+    const order = optionOrder(q, R.kind + todayStr());
+    const text = `${q.管道}，${q.寄件人}：${q.內容}。你會怎麼做？` + order.map((oi, k) => `選項${'ABC'[k]}：${q.選項[oi].文字}。`).join('');
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-TW'; u.rate = 0.9;
+    speechSynthesis.speak(u);
+  }catch(e){ toast('朗讀功能暫時無法使用'); }
+}
+
+/* ============ placeholders for later stages ============ */
+function viewStub(){
+  return `<main><div class="card" style="margin-top:24px;text-align:center"><h2>${view === 'review' ? '錯題複習' : '我的'}</h2><p class="mute" style="margin-top:8px">這一頁在第 3 階段完成。</p></div></main>`;
+}
+function viewGallery(){
+  return `<main class="gallery"><h2>題庫預覽（${Q.length} 題）</h2>${Q.map(q => `<h3>#${q.id}・${esc(q.類型)}・${esc(q.管道)}</h3>${q.情境 ? `<div class="scene">${I.info(20)}<p><b>情境：</b>${esc(q.情境)}</p></div>` : ''}${renderMock(q)}`).join('')}</main>`;
+}
+
+/* ============ events ============ */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-mode],[data-nav],[data-act],[data-opt]');
+  if (!t) return;
+  if (t.dataset.mode){ setMode(t.dataset.mode); if (view === 'modeSelect') view = 'home'; render(); return; }
+  if (t.dataset.nav){ navTo(t.dataset.nav); return; }
+  if (t.dataset.opt){ toast('作答回饋會在第 2 階段加入'); return; }
+  const a = t.dataset.act;
+  if (a === 'daily') startRound('daily');
+  else if (a === 'free') startRound('free');
+  else if (a === 'exit') navTo('home');
+  else if (a === 'speak') speakQuestion();
+  else if (a === 'bigger'){ S.scale = ((S.scale || 0) + 1) % 3; save(); applyMode(); toast(['標準大字','加大','特大'][S.scale]); }
+});
+
+/* ============ boot ============ */
+(async function boot(){
+  applyMode();
+  try{ Q = await loadQuestions(); }
+  catch(e){ $('#app').innerHTML = `<main><div class="card" style="margin-top:40px;text-align:center"><h2>題庫載入失敗</h2><p class="mute" style="margin-top:8px">請確認網路連線後重新整理。</p><button class="btn primary" style="margin-top:16px" onclick="location.reload()">重新整理</button></div></main>`; return; }
+  if (location.hash === '#gallery') view = 'gallery';
+  render();
+})();
 </script>
 </body>
 </html>
