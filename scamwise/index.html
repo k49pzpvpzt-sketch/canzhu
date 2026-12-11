@@ -131,7 +131,8 @@ body.care .ring{width:104px;height:104px}
 .qtop .in{display:flex;align-items:center;gap:8px}
 .qtop .title{flex:1;text-align:center;font-weight:700;font-size:.95em}
 .qtop .title small{display:block;font-weight:500;color:var(--mute);font-size:.82em}
-.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.bars{display:flex;gap:6px;margin-top:8px}
+.bars i{flex:1}
 .bars i{height:6px;border-radius:3px;background:var(--line)}
 .bars i.on{background:var(--act)}
 .bars i.now{background:color-mix(in srgb,var(--act) 45%,var(--line))}
@@ -325,6 +326,56 @@ body.care .compare{grid-template-columns:1fr}
 .resq .y{background:color-mix(in srgb,var(--fun) 14%,var(--surface));color:var(--okText)}
 .resq .n{background:var(--warnBg);color:var(--careText)}
 
+/* ---------- modal (P08 / confirm) ---------- */
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(10,20,18,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+@media (min-width:480px){.scrim{align-items:center}}
+.dialog{width:100%;max-width:440px;background:var(--surface);border-radius:24px;padding:24px 20px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 20px 50px rgba(0,0,0,.3);text-align:center}
+.anim .dialog{animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.dialog .di{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--warnBg);color:var(--careText)}
+.dialog h2{font-size:1.35em;font-weight:900}
+.dialog p{color:var(--mute);margin-top:8px}
+.dialog .acts{display:grid;gap:10px;margin-top:20px}
+.btn.danger{background:var(--surface);color:#B4442E;border:2px solid color-mix(in srgb,#B4442E 40%,var(--line))}
+@media (prefers-color-scheme:dark){.btn.danger{color:#FF8A70}}
+
+/* ---------- P07 review ---------- */
+.pagehead{padding:calc(22px + env(safe-area-inset-top,0px)) 20px 18px;background:var(--brand);color:#fff}
+.pagehead h1{font-size:1.5em;font-weight:900}
+.pagehead p{opacity:.88;margin-top:4px;font-size:.92em}
+.wq{display:flex;flex-direction:column;gap:10px}
+.wq .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wq .snip{line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wq .btn{min-height:48px;font-size:.95em}
+body.care .wq .btn{min-height:56px}
+.chico{display:inline-flex;align-items:center;gap:5px;font-size:.82em;color:var(--mute);font-weight:700}
+.empty{text-align:center;padding:30px 18px}
+.empty>svg{margin:0 auto 12px;display:block}
+.empty h2{font-size:1.3em;font-weight:900}
+.empty p{color:var(--mute);margin:6px 0 18px}
+
+/* ---------- me ---------- */
+.set h3{font-size:1.05em;font-weight:900;margin-bottom:10px}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sizes button{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.sizes button[aria-pressed=true]{border-color:var(--act);color:var(--actText);background:color-mix(in srgb,var(--act) 8%,var(--surface))}
+.switch{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px}
+.switch .t{flex:1}
+.switch .t span{display:block;font-size:.85em;color:var(--mute)}
+.track{width:54px;height:32px;border-radius:16px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.track::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch[aria-checked=true] .track{background:var(--act)}
+.switch[aria-checked=true] .track::after{transform:translateX(22px)}
+.blist{display:grid;gap:12px}
+.brow{display:flex;gap:14px;align-items:center}
+.brow svg{width:56px;height:56px}
+.brow b{display:block}
+.brow span{font-size:.85em;color:var(--mute)}
+.recs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.recs div{background:var(--surface2);border-radius:14px;padding:10px 4px}
+.recs b{display:block;font-size:1.3em;font-weight:900;font-variant-numeric:tabular-nums}
+.recs span{font-size:.78em;color:var(--mute)}
+
 /* ---------- misc ---------- */
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1F2937;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9em;z-index:50;max-width:90vw;box-shadow:var(--shadow)}
 .loading{display:grid;place-items:center;min-height:60vh;color:var(--mute)}
@@ -342,8 +393,9 @@ body.rm *{transition:none!important;animation:none!important}
 /* ============ storage (always try/catch; app works without it) ============ */
 const KEY = 'scamwise.v2';
 const DEFAULTS = { mode:null, scale:0, points:0, streak:0, lastDaily:null, daily:null, wrong:[], badges:[], rounds:0, answered:0, correct:0, reduceMotion:false };
+const fresh = () => JSON.parse(JSON.stringify(DEFAULTS));
 let S = load();
-function load(){ try{ const raw = localStorage.getItem(KEY); return Object.assign({}, DEFAULTS, raw ? JSON.parse(raw) : {}); }catch(e){ return Object.assign({}, DEFAULTS); } }
+function load(){ try{ const raw = localStorage.getItem(KEY); return Object.assign(fresh(), raw ? JSON.parse(raw) : {}); }catch(e){ return fresh(); } }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ /* private mode / full storage: keep playing in memory */ } }
 
 /* ============ helpers ============ */
@@ -385,6 +437,7 @@ const I = {
   plus:(s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
   trash:(s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>`,
   share:(s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>`,
+  chat:(s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/></svg>`,
   archive:(s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></svg>`,
 };
 
@@ -517,7 +570,7 @@ function renderNav(){
 function render(){
   const app = $('#app');
   if (!S.mode && view !== 'gallery') view = 'modeSelect';
-  app.innerHTML = ({ modeSelect:viewModeSelect, home:viewHome, quiz:viewQuiz, fb:viewFeedback, done:viewDone, review:viewStub, me:viewStub, gallery:viewGallery }[view] || viewHome)();
+  app.innerHTML = ({ modeSelect:viewModeSelect, home:viewHome, quiz:viewQuiz, fb:viewFeedback, done:viewDone, review:viewReview, me:viewMe, gallery:viewGallery }[view] || viewHome)();
   renderNav();
   if (view === 'quiz') startTimer(); else stopTimer();
 }
@@ -612,8 +665,9 @@ function viewHome(){
 
 /* ============ P03 quiz ============ */
 let R = null; // current round
-function startRound(kind){
-  const ids = kind === 'daily' ? dailyIds() : pickFree();
+function startRound(kind, reviewIds){
+  const ids = kind === 'daily' ? dailyIds() : kind === 'review' ? reviewIds : pickFree();
+  try{ history.pushState({ quiz:1 }, ''); }catch(e){}
   R = { kind, ids, i:0, results:[] };
   if (kind === 'daily' && S.daily && S.daily.date === todayStr() && !S.daily.finished){ R.results = (S.daily.results || []).slice(); R.i = Math.min(R.results.length, 2); }
   navTo('quiz');
@@ -694,6 +748,9 @@ const LIMIT = 15;
 function startTimer(){
   stopTimer();
   R.t0 = performance.now(); R.locked = false;
+  resumeTimer();
+}
+function resumeTimer(){
   if (isCare()) return;
   const arc = $('#tarc'), num = $('#tnum'), box = $('.timer'), C = 119.4;
   timerId = setInterval(() => {
@@ -729,7 +786,7 @@ function answer(oi){
   const ok = oi === ci;
   const elapsed = (performance.now() - R.t0) / 1000;
   let pts = 0, fast = false;
-  if (ok && !isCare()){ pts = 20; if (elapsed <= 5){ pts += 5; fast = true; } }
+  if (ok && !isCare() && R.kind !== 'review'){ pts = 20; if (elapsed <= 5){ pts += 5; fast = true; } }
   R.results[R.i] = { id:q.id, chosen:oi, ok, pts, fast, timeout: oi === null };
   // stats & wrong list
   S.answered++; if (ok) S.correct++;
@@ -771,7 +828,7 @@ function finishRound(){
     persistDaily(); S.daily.finished = true;
     if (!S.badges.includes('rookie')) S.badges.push('rookie');
   }
-  if (correct === R.results.length && !S.badges.includes('perfect')) S.badges.push('perfect');
+  if (R.results.length >= 3 && correct === R.results.length && !S.badges.includes('perfect')) S.badges.push('perfect');
   if (S.streak >= 3 && !S.badges.includes('streak3')) S.badges.push('streak3');
   if (S.points >= 100 && !S.badges.includes('hundred')) S.badges.push('hundred');
   R.newBadges = S.badges.filter(b => !before.has(b));
@@ -858,30 +915,124 @@ async function copyText(text){
   }
 }
 
-/* ============ placeholders for later stages ============ */
-function viewStub(){
-  return `<main><div class="card" style="margin-top:24px;text-align:center"><h2>${view === 'review' ? '錯題複習' : '我的'}</h2><p class="mute" style="margin-top:8px">這一頁在第 3 階段完成。</p></div></main>`;
+/* ============ modal (P08 離開確認 / 清除確認) ============ */
+function showModal({ icon, title, text, primary, secondary, danger }){
+  return new Promise(resolve => {
+    const prevFocus = document.activeElement;
+    const el = document.createElement('div');
+    el.className = 'scrim';
+    el.innerHTML = `<div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP">
+      <div class="di">${icon || I.info(30)}</div><h2 id="dlgT">${title}</h2><p id="dlgP">${text}</p>
+      <div class="acts"><button class="btn primary" data-r="1">${primary}</button><button class="btn ${danger ? 'danger' : 'ghost'}" data-r="0">${secondary}</button></div></div>`;
+    const done = v => { el.remove(); document.removeEventListener('keydown', key); try{ prevFocus && prevFocus.focus(); }catch(e){} resolve(v); };
+    const key = e => { if (e.key === 'Escape') done(true); if (e.key === 'Tab'){ const bs = el.querySelectorAll('button'); if (e.shiftKey && document.activeElement === bs[0]){ e.preventDefault(); bs[1].focus(); } else if (!e.shiftKey && document.activeElement === bs[1]){ e.preventDefault(); bs[0].focus(); } } };
+    el.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) done(b.dataset.r === '1'); else if (e.target === el) done(true); });
+    document.addEventListener('keydown', key);
+    document.body.appendChild(el);
+    el.querySelector('[data-r="1"]').focus();
+  });
 }
+let exiting = false;
+async function confirmExit(){
+  if (exiting) return; exiting = true;
+  // pause the countdown while the dialog is open
+  const pausedAt = performance.now(), wasTiming = !!timerId;
+  stopTimer();
+  const left = R ? R.ids.length - R.results.filter(Boolean).length : 0;
+  const text = R && R.kind === 'daily'
+    ? `今日挑戰還有 ${left} 題。進度會保留，下次從沒答的題目繼續。`
+    : R && R.kind === 'review' ? '這次複習還沒結束，錯題會留在清單裡。' : '這一輪自由練習還沒結束，離開後不會保留。';
+  const stay = await showModal({ icon:I.info(30), title:'要先離開嗎？', text, primary:'繼續作答', secondary:'離開' });
+  exiting = false;
+  if (stay){
+    if (view === 'quiz' && !R.locked && wasTiming){ R.t0 += performance.now() - pausedAt; resumeTimer(); }
+    return;
+  }
+  stopTimer(); R = null; navTo('home');
+}
+
+/* ============ P07 錯題複習 ============ */
+function chIcon(ch){ return ch === '來電' ? I.phone(14) : ch === 'Email' ? I.archive(14) : I.chat(14); }
+function snippet(q){ const t = q.內容; return t.length > 34 ? t.slice(0, 34) + '…' : t; }
+function viewReview(){
+  const list = S.wrong.map(byId).filter(Boolean);
+  const head = `<header class="pagehead"><h1>錯題複習</h1><p>答對就會從清單移除，練到全部清空吧！</p></header>`;
+  if (!list.length) return head + `<main><div class="card empty">
+      <svg width="96" height="96" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" style="fill:var(--surface2)"/><path d="M32 14 18 19v10c0 9 6 15.5 14 18 8-2.5 14-9 14-18V19L32 14Z" style="fill:var(--fun)"/><path d="m25 31 5 5 9-10" style="fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/></svg>
+      <h2>目前沒有錯題</h2><p>判斷力很穩！去練習幾題保持手感吧。</p>
+      <button class="btn primary" data-act="free">${I.shuffle()} 自由練習 3 題</button></div></main>`;
+  return head + `<main class="stack">
+    <button class="btn primary" data-act="reviewAll">${I.book()} 全部再練一次（${list.length} 題）</button>
+    ${list.map(q => `<article class="card wq">
+      <div class="top"><span class="chip" style="background:var(--warnBg);color:var(--careText)">${esc(q.類型)}</span><span class="chico">${chIcon(q.管道)} ${esc(q.管道)}・${esc(q.寄件人)}</span></div>
+      <p class="snip">${esc(snippet(q))}</p>
+      <button class="btn ghost" data-review="${q.id}">再練一次 ${I.arrow(18)}</button>
+    </article>`).join('')}
+  </main>`;
+}
+
+/* ============ 我的 ============ */
+function viewMe(){
+  const care = isCare();
+  const rate = S.answered ? Math.round(S.correct / S.answered * 100) + '%' : '—';
+  const sizeNames = care ? ['大', '更大', '特大'] : ['標準', '大', '特大'];
+  const sizes = sizeNames.map((n, i) => `<button data-size="${i}" aria-pressed="${(S.scale || 0) === i}"><span style="font-size:${1 + i * 0.25}em">字</span><small>${n}</small></button>`).join('');
+  return `<header class="pagehead"><h1>我的</h1><p>調整練習方式，看看自己的累積成果。</p></header>
+  <main class="stack">
+    <section class="card set"><h3>練習模式</h3>
+      <div class="seg" role="group" aria-label="練習模式">
+        <button class="fun" data-mode="fun" aria-pressed="${!care}">${I.bolt(18)}趣味挑戰</button>
+        <button class="care" data-mode="care" aria-pressed="${care}">${I.leaf(18)}安心學習</button>
+      </div>
+      <p class="mute" style="font-size:.85em;margin-top:8px">${care ? '大字、可朗讀、不限時間，每題都教查證步驟。' : '每題 15 秒、答對得分、搶快加分、收集徽章。'}</p>
+    </section>
+    <section class="card set"><h3>文字大小</h3><div class="sizes" role="group" aria-label="文字大小">${sizes}</div>
+      <p style="margin-top:10px">範例：銀行不會用簡訊跟你要驗證碼。</p></section>
+    <section class="card set">
+      <button class="switch" role="switch" aria-checked="${!!S.reduceMotion}" data-act="motion"><span class="t"><b>減少動態效果</b><span>關閉答題動畫與彈出效果</span></span><span class="track"></span></button>
+    </section>
+    <section class="card set"><h3>累積紀錄</h3>
+      <div class="recs">
+        <div><b>${S.points}</b><span>累積積分</span></div><div><b>${S.streak}</b><span>連續天數</span></div><div><b>${S.rounds}</b><span>完成輪數</span></div>
+        <div><b>${S.answered}</b><span>作答題數</span></div><div><b>${rate}</b><span>答對率</span></div><div><b>${S.wrong.length}</b><span>待複習</span></div>
+      </div></section>
+    <section class="card set"><h3>成就徽章（${S.badges.length}/4）</h3>
+      <div class="blist">${BADGES.map(b => { const got = S.badges.includes(b.id); return `<div class="brow">${badgeSVG(b.id, got)}<div><b>${b.name}${got ? '' : '<span style="display:inline;margin-left:6px">（未取得）</span>'}</b><span>${b.desc}</span></div></div>`; }).join('')}</div></section>
+    <div class="trust">${I.info(22)}<p><b>這是日常練習工具，不是鑑定訊息真偽的工具。</b><br><span class="mute">收到可疑訊息，請自己向官方管道查證，或撥打 165 反詐騙專線。本 App 不會要求你提供密碼、驗證碼或先付款領獎。</span></p></div>
+    <a class="hotline" href="tel:165"><span class="ico" style="background:var(--care);color:#fff">${I.phone()}</span><span class="t"><b>反詐騙諮詢專線</b><br>24 小時免付費</span><span class="big">165</span></a>
+    <button class="btn danger" data-act="reset">${I.trash()} 清除所有紀錄</button>
+  </main>`;
+}
+
 function viewGallery(){
   return `<main class="gallery"><h2>題庫預覽（${Q.length} 題）</h2>${Q.map(q => `<h3>#${q.id}・${esc(q.類型)}・${esc(q.管道)}</h3>${q.情境 ? `<div class="scene">${I.info(20)}<p><b>情境：</b>${esc(q.情境)}</p></div>` : ''}${renderMock(q)}`).join('')}</main>`;
 }
 
 /* ============ events ============ */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-mode],[data-nav],[data-act],[data-opt]');
+  const t = e.target.closest('[data-mode],[data-nav],[data-act],[data-opt],[data-review],[data-size]');
   if (!t) return;
   if (t.dataset.mode){ setMode(t.dataset.mode); if (view === 'modeSelect') view = 'home'; render(); return; }
   if (t.dataset.nav){ navTo(t.dataset.nav); return; }
   if (t.dataset.opt){ answer(+t.dataset.opt); return; }
+  if (t.dataset.review){ startRound('review', [+t.dataset.review]); return; }
+  if (t.dataset.size){ S.scale = +t.dataset.size; save(); applyMode(); render(); return; }
   const a = t.dataset.act;
   if (a === 'daily') startRound('daily');
   else if (a === 'free') startRound('free');
-  else if (a === 'exit'){ stopTimer(); navTo('home'); }
+  else if (a === 'exit') confirmExit();
+  else if (a === 'reviewAll') startRound('review', S.wrong.slice());
+  else if (a === 'motion'){ S.reduceMotion = !S.reduceMotion; save(); applyMode(); render(); }
+  else if (a === 'reset') showModal({ icon:I.trash(30), title:'確定要清除所有紀錄？', text:'積分、連續天數、徽章和錯題都會清空，而且無法復原。', primary:'保留紀錄', secondary:'清除', danger:true }).then(keep => { if (!keep){ const mode = S.mode; S = Object.assign(fresh(), { mode }); save(); applyMode(); render(); toast('紀錄已清除'); } });
   else if (a === 'next') nextQuestion();
   else if (a === 'home') navTo('home');
   else if (a === 'share') copyText(shareText()).then(ok => toast(ok ? '已複製成績！打開 LINE 貼給親友' : '複製失敗，請手動截圖分享'));
   else if (a === 'speak') speakQuestion();
-  else if (a === 'bigger'){ S.scale = ((S.scale || 0) + 1) % 3; save(); applyMode(); toast(['標準大字','加大','特大'][S.scale]); }
+  else if (a === 'bigger'){ S.scale = ((S.scale || 0) + 1) % 3; save(); applyMode(); toast('文字大小：' + (isCare() ? ['大','更大','特大'] : ['標準','大','特大'])[S.scale]); }
+});
+
+window.addEventListener('popstate', () => {
+  if (R && (view === 'quiz' || view === 'fb')){ try{ history.pushState({ quiz:1 }, ''); }catch(e){} confirmExit(); }
 });
 
 /* ============ boot ============ */
