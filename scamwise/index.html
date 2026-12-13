@@ -465,7 +465,11 @@ h1:focus,.title:focus,h2:focus{outline:none}
 /* ---------- 分享預覽 ---------- */
 .sharebox{white-space:pre-wrap;text-align:left;background:var(--surface2);border-radius:14px;padding:12px 14px;margin:14px 0 0;font:inherit;font-size:.9em;line-height:1.6;max-height:40vh;overflow:auto}
 .howto{margin:10px 0 0;padding-left:1.2em;display:grid;gap:6px}
-.speakfb{margin-top:12px;background:var(--warnBg);color:var(--careText)}
+.voice{display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:center;padding:16px;border-radius:var(--radius);background:var(--warnBg);border:1.5px solid var(--care);border:1.5px solid color-mix(in srgb,var(--care) 35%,var(--line))}
+.voice .vi{width:48px;height:48px;border-radius:50%;background:var(--care);color:#fff;display:grid;place-items:center}
+.voice h3{font-size:1.05em;color:var(--ink)}.voice p{font-size:.88em;color:var(--mute)}
+.voice .vbtn{grid-column:1/-1;background:var(--surface);color:var(--careText);border:2px solid var(--care);min-height:var(--btnH)}
+.voice .vbtn.on{background:var(--careText);color:var(--surface);border-color:var(--careText)}
 
 /* ---------- misc ---------- */
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1F2937;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9em;z-index:50;max-width:90vw;box-shadow:var(--shadow)}
@@ -875,22 +879,36 @@ function speakQuestion(){
   const order = optionOrder(q, R.kind + todayStr());
   speak(`${chName(q.管道)}，${q.寄件人}：${q.內容}。你會怎麼做？` + order.map((oi, k) => `選項${'ABC'[k]}：${q.選項[oi].文字}。`).join(''));
 }
-function speakFeedback(){
-  const res = R.results[R.i], q = byId(res.id);
+function feedbackScript(res, q){
   const ci = q.選項.findIndex(o => o.正確);
   const head = res.ok ? '答對了。' : `再想一下。正確做法是：${q.選項[ci].文字}。`;
   const nums = ['一','二','三','四','五'];
-  speak(head + `為什麼：${q.為什麼}查證步驟：` + q.查證步驟.map((t, i) => `第${nums[i] || i + 1}，${t}。`).join(''));
+  return head + `為什麼：${q.為什麼}怎麼查證：` + q.查證步驟.map((t, i) => `第${nums[i] || i + 1}，${t}。`).join('');
+}
+// 解析頁的語音解說：按一下播放，再按一下停止
+function setVoiceBtn(on){
+  const b = document.querySelector('[data-act=voice]');
+  if (!b) return;
+  b.setAttribute('aria-pressed', String(on));
+  b.classList.toggle('on', on);
+  b.querySelector('.vl').textContent = on ? '停止播放' : '播放語音解說';
+}
+function speakFeedback(){
+  const res = R.results[R.i], q = byId(res.id);
+  if (document.querySelector('[data-act=voice].on')){ try{ speechSynthesis.cancel(); }catch(e){} setVoiceBtn(false); return; }
+  setVoiceBtn(true);
+  speak(feedbackScript(res, q), () => setVoiceBtn(false));
 }
 const canSpeak = (() => { try{ return 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function'; }catch(e){ return false; } })();
-function speak(text){
+function speak(text, onDone){
   try{
-    if (!('speechSynthesis' in window)) { toast('這個瀏覽器不支援朗讀'); return; }
+    if (!canSpeak) { toast('這個瀏覽器不支援朗讀'); if (onDone) onDone(); return; }
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'zh-TW'; u.rate = 0.9;
+    if (onDone){ u.onend = onDone; u.onerror = onDone; }
     speechSynthesis.speak(u);
-  }catch(e){ toast('朗讀功能暫時無法使用'); }
+  }catch(e){ toast('朗讀功能暫時無法使用'); if (onDone) onDone(); }
 }
 
 /* ============ badges (each has its own SVG) ============ */
@@ -1028,22 +1046,28 @@ function viewFeedback(){
   const srList = flagged ? `<p class="sr">警訊：${q.警訊.map(esc).join('、')}</p>` : safe ? `<p class="sr">安全線索：${q.安全線索.map(esc).join('、')}</p>` : '';
   const msg = `<section class="sec"><h3>${I.info(20)} ${flagged ? '警訊在哪裡？' : '回頭看這則訊息'}</h3>${legend}${srList}
     ${q.情境 ? `<div class="scene">${I.info(20)}<p><b>情境：</b>${esc(q.情境)}</p></div>` : ''}${renderMock(q, true)}</section>`;
+  // 語音解說：用手機內建朗讀唸出「為什麼」與查證步驟；不支援朗讀的瀏覽器整塊不顯示
+  const secs = Math.max(10, Math.round(feedbackScript(res, q).length / 4.2 / 5) * 5);
+  const voice = canSpeak ? `<section class="voice sec"><div class="vi">${I.speaker(26)}</div><div class="vt"><h3>語音解說</h3><p>唸出為什麼、怎麼查證，約 ${secs} 秒</p></div>
+    <button class="btn vbtn" data-act="voice" aria-pressed="false"><span class="vl">播放語音解說</span></button></section>` : '';
   const nextBtn = `<div class="foot-actions"><button class="btn primary" data-act="next">${last ? '看今天的結果' : '下一題'} ${I.arrow()}</button></div>`;
   if (res.ok){
     return `${qHeader('fb')}<main style="padding-top:0">
-      <div class="fbhead ok" role="status"><div class="circle">${I.check(46)}</div><h1>答對了！</h1>${care && canSpeak ? `<button class="iconbtn speakfb" data-act="speakfb">${I.speaker()} 朗讀解析</button>` : ''}
+      <div class="fbhead ok" role="status"><div class="circle">${I.check(46)}</div><h1>答對了！</h1>
         ${res.pts ? `<div class="pts">+<b>${res.pts}</b> 分${res.fast ? '<span class="fast">快速加分 +5</span>' : ''}</div>` : `<p>${care ? '你做出了安全的選擇' : ''}</p>`}
       </div>
+      ${care ? voice : ''}
       ${msg}
       <section class="card sec"><h3>${I.info(20)} 為什麼</h3><p class="why">${esc(q.為什麼)}</p></section>
-      ${care ? steps : ''}
+      ${care ? steps : voice}
       ${R.kind === 'review' ? `<div class="added sec">${I.check(18)} 已從錯題複習移除</div>` : ''}
       ${nextBtn}</main>`;
   }
   const mine = res.timeout ? '時間到，沒有作答' : q.選項[res.chosen].文字;
   return `${qHeader('fb')}<main style="padding-top:0">
     <div class="fbhead no" role="status"><div class="circle"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></div>
-      <h1>再想一下</h1><p>${res.timeout ? '時間到了，沒關係，一起看看怎麼做比較安全。' : '這種訊息很容易讓人上當，一起看看怎麼做比較安全。'}</p>${care && canSpeak ? `<button class="iconbtn speakfb" data-act="speakfb">${I.speaker()} 朗讀解析</button>` : ''}</div>
+      <h1>再想一下</h1><p>${res.timeout ? '時間到了，沒關係，一起看看怎麼做比較安全。' : '這種訊息很容易讓人上當，一起看看怎麼做比較安全。'}</p></div>
+    ${care ? voice : ''}
     <div class="compare sec">
       <div class="cbox mine"><div class="lbl">${I.close(16)} 你的選擇</div><p>${esc(mine)}</p></div>
       <div class="cbox good"><div class="lbl">${I.check(16)} 正確做法</div><p>${esc(q.選項[ci].文字)}</p></div>
@@ -1051,6 +1075,7 @@ function viewFeedback(){
     ${msg}
     <section class="card sec"><h3>${I.info(20)} 為什麼</h3><p class="why">${esc(q.為什麼)}</p></section>
     ${steps}
+    ${care ? '' : voice}
     <p class="src sec">${I.book(18)}<span>資料來源：${esc(q.資料來源)}</span></p>
     <div class="added sec">${I.book(18)} ${R.kind === 'review' ? '仍保留在錯題複習，之後再練一次' : '已加入錯題複習'}</div>
     ${nextBtn}</main>`;
@@ -1247,7 +1272,7 @@ document.addEventListener('click', e => {
   else if (a === 'confirm'){ if (R && R.pick != null) answer(R.pick); }
   else if (a === 'home') navTo('home');
   else if (a === 'share') shareFlow();
-  else if (a === 'speakfb') speakFeedback();
+  else if (a === 'speakfb' || a === 'voice') speakFeedback();
   else if (a === 'install' && installEvt){ installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; render(); }); }
   else if (a === 'speak') speakQuestion();
   else if (a === 'bigger'){ S.scale = ((S.scale || 0) + 1) % 3; save(); applyMode(); toast('文字大小：' + (isCare() ? ['大','更大','特大'] : ['標準','大','特大'])[S.scale]); }
