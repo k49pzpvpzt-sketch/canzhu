@@ -900,7 +900,30 @@ function speakFeedback(){
   speak(feedbackScript(res, q), () => setVoiceBtn(false));
 }
 const canSpeak = (() => { try{ return 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function'; }catch(e){ return false; } })();
+/* 朗讀用文字：畫面不變，只改送給語音的文字。
+   手機朗讀看到一串數字會當成「數量」唸（165 → 一百六十五），所以：
+   - 電話、專線、驗證碼這類「代碼」改成一個一個唸（165 → 一六五）
+   - 後面接單位（元、張、期、小時、分鐘、%…）或有千分位逗號的，是「數量」，照原本唸
+   判斷規則：
+   1. 以 + 開頭、或用空白／連字號分段的號碼 → 逐位唸，每段中間停頓
+   2. 3 位數以上、沒有逗號、後面沒有接單位的數字 → 逐位唸（165、110、104、538201）
+   3. 日期 12/04、時間 14:32、金額 NT$1,280 → 轉成「12月4日」「14點32分」「新台幣1280元」 */
+const DIGIT = '零一二三四五六七八九';
+const UNIT = '(?:元|塊|張|期|位|個|次|天|日|週|周|月|年|歲|小時|分鐘|分|秒|%|％|倍|件|支|人|筆|台|公斤|公里)';
+const spell = d => d.replace(/\d/g, c => DIGIT[c]);
+function speechText(t){
+  return String(t)
+    .replace(/NT\$\s?([\d,]+)/g, (m, n) => `新台幣${n.replace(/,/g, '')}元`)
+    .replace(/(\d{1,2})\/(\d{1,2})(?!\d)/g, (m, mo, d) => `${+mo}月${+d}日`)
+    .replace(/(\d{1,2}):(\d{2})(?!\d)/g, (m, h, mi) => `${+h}點${mi === '00' ? '' : +mi + '分'}`)
+    .replace(/\+?\d+(?:[ \-]\d+){2,}/g, m => (m[0] === '+' ? '加' : '') + m.replace('+', '').split(/[ \-]+/).map(spell).join('，') + '，')
+    .replace(/\+(\d+)/g, (m, n) => '加' + spell(n))
+    .replace(new RegExp('(?<![\\d,.])(\\d{3,})(?![\\d,.])(?!\\s*' + UNIT + ')', 'g'), (m, n) => spell(n))
+    .replace(/(\d),(?=\d{3})/g, '$1')
+    .replace(/([，。！？；])[，。]+/g, '$1');
+}
 function speak(text, onDone){
+  text = speechText(text);
   try{
     if (!canSpeak) { toast('這個瀏覽器不支援朗讀'); if (onDone) onDone(); return; }
     speechSynthesis.cancel();
