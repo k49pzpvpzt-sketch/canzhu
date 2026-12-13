@@ -6,6 +6,11 @@
 <meta name="theme-color" content="#1F4D45">
 <meta name="description" content="識詐日常 SCAMWISE：每天 1 分鐘，練出你的防詐判斷力。">
 <title>識詐日常 SCAMWISE</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="識詐日常">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -16,7 +21,7 @@
   --fun:#11806E; --care:#C2682B;
   --bg:#F4F6F5; --surface:#FFFFFF; --surface2:#EAEFED; --ink:#1F2937; --mute:#55606E; --line:#DCE3E0;
   --okText:#0D6B5C; --careText:#A4541D; --warnBg:#FCF1E8;
-  --shadow:0 1px 2px rgba(16,40,35,.06),0 6px 20px rgba(16,40,35,.07);
+  --shadow:0 1px 2px rgba(16,40,35,.06),0 6px 20px rgba(16,40,35,.07); --deskBg:#DCE5E1;
   --act:var(--fun); --actText:var(--okText);
   --fs:1; --btnH:56px; --lh:1.6; --radius:18px;
 }
@@ -24,13 +29,13 @@
 :root:not([data-theme=light]){
     --bg:#0E1715; --surface:#16221F; --surface2:#1E2D29; --ink:#E7EFEC; --mute:#A3B2AD; --line:#2A3B37;
     --okText:#4FD1B8; --careText:#F2A66E; --warnBg:#2A1F17;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); --deskBg:#09110F;
   }
 }
 :root[data-theme=dark]{
     --bg:#0E1715; --surface:#16221F; --surface2:#1E2D29; --ink:#E7EFEC; --mute:#A3B2AD; --line:#2A3B37;
     --okText:#4FD1B8; --careText:#F2A66E; --warnBg:#2A1F17;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); --deskBg:#09110F;
   }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 body.care{--act:var(--care); --actText:var(--careText); --fs:1.375; --btnH:64px; --lh:1.75}
@@ -427,6 +432,36 @@ mark.safe{background:#BDEBD9;color:#0B3D33;border-radius:4px;padding:0 2px;box-d
 .confirmbar .mute{font-size:.85em;margin-top:8px}
 .btn:disabled{background:var(--surface2);color:var(--mute);box-shadow:none;cursor:not-allowed}
 
+/* ---------- 電腦與投影：App 置中成一支手機的寬度，旁邊放試玩 QR code ---------- */
+.deskside{display:none}
+h1:focus,.title:focus,h2:focus{outline:none}
+.kbd{display:none;text-align:center;font-size:.82em;color:var(--mute);margin-top:12px}
+.kbd b{display:inline-block;min-width:1.7em;padding:0 5px;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;background:var(--surface);color:var(--ink);font-weight:700}
+@media (hover:hover) and (pointer:fine){.kbd{display:block}}
+@media (min-width:720px){
+  html{background:var(--deskBg)}
+  body{background:radial-gradient(900px 520px at 50% -8%,rgba(17,128,110,.22),transparent 70%),var(--deskBg)}
+  #app{background:var(--bg);min-height:100vh;box-shadow:0 0 0 1px rgba(31,77,69,.08),0 30px 80px rgba(16,40,35,.18)}
+  .nav{left:50%;right:auto;width:560px;transform:translateX(-50%);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .toast{bottom:96px}
+}
+@media (min-width:1180px){
+  .deskside{display:block;position:fixed;top:50%;transform:translateY(-50%);left:calc(50% + 300px);width:220px;color:var(--ink);text-align:center}
+  .deskside .qr{background:#fff;border-radius:18px;padding:12px;box-shadow:var(--shadow);width:180px;margin:0 auto}
+  .deskside .qr img{display:block;width:100%;height:auto}
+  .deskside b{display:block;margin-top:14px;font-size:1.05em}
+  .deskside span{display:block;font-size:.85em;color:var(--mute);margin-top:4px;line-height:1.5}
+  .deskleft{display:block;position:fixed;top:50%;transform:translateY(-50%);left:auto;right:calc(50% + 300px);width:240px;text-align:right}
+  .deskleft .word{font-size:2em;color:var(--okText)}
+  .deskleft .word small{color:var(--ink);opacity:.8}
+  .deskleft p{margin-top:12px;color:var(--mute);line-height:1.6}
+}
+
+/* ---------- 分享預覽 ---------- */
+.sharebox{white-space:pre-wrap;text-align:left;background:var(--surface2);border-radius:14px;padding:12px 14px;margin:14px 0 0;font:inherit;font-size:.9em;line-height:1.6;max-height:40vh;overflow:auto}
+.howto{margin:10px 0 0;padding-left:1.2em;display:grid;gap:6px}
+.speakfb{margin-top:12px;background:var(--warnBg);color:var(--careText)}
+
 /* ---------- misc ---------- */
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1F2937;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9em;z-index:50;max-width:90vw;box-shadow:var(--shadow)}
 .loading{display:grid;place-items:center;min-height:60vh;color:var(--mute)}
@@ -436,7 +471,9 @@ body.rm *{transition:none!important;animation:none!important}
 </style>
 </head>
 <body>
+<aside class="deskside deskleft" aria-hidden="true"><div class="word">SCAMWISE<small>識詐日常</small></div><p>每天 1 分鐘，<br>練出你的防詐判斷力。</p></aside>
 <div id="app" class="wrap"><div class="loading">載入中…</div></div>
+<aside class="deskside" aria-label="用手機試玩"><div class="qr"><img src="icons/qr.svg" alt="識詐日常網址的 QR code"></div><b>用手機掃描，一起試玩</b><span>不用下載、不用登入<br>可以加到手機主畫面</span></aside>
 <nav class="nav" id="nav" hidden></nav>
 
 <script>
@@ -627,7 +664,13 @@ function applyMode(){
 function setMode(m){ S.mode = m; S.scale = 0; save(); applyMode(); }
 
 let view = 'home';
-function navTo(v){ view = v; render(); window.scrollTo(0, 0); }
+function navTo(v){
+  try{ if ('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+  view = v; render(); window.scrollTo(0, 0);
+  // 換頁後把焦點移到這頁的標題，螢幕閱讀器會從新頁面開始讀
+  const h = document.querySelector('#app h1, #app .qtop .title');
+  if (h){ h.setAttribute('tabindex', '-1'); try{ h.focus({ preventScroll:true }); }catch(e){} }
+}
 function renderNav(){
   const nav = $('#nav');
   const show = ['home','review','me'].includes(view) && S.mode;
@@ -771,6 +814,7 @@ function viewQuiz(){
     <p class="fake">範例訊息，名稱、號碼與網址皆為虛構</p>
     <div class="ask"><h2>你會怎麼做？</h2>${care ? `<button class="iconbtn" style="background:var(--warnBg);color:var(--careText)" data-act="speak">${I.speaker()} 朗讀</button>` : ''}</div>
     <div class="opts" ${care ? 'role="radiogroup" aria-label="處理方式"' : ''}>${order.map((oi, k) => `<button class="opt" data-opt="${oi}" ${care ? 'role="radio" aria-checked="false"' : ''}><span class="k">${keys[k]}</span><span>${esc(q.選項[oi].文字)}</span></button>`).join('')}</div>
+    <p class="kbd">電腦上可以按 <b>A</b> <b>B</b> <b>C</b> 選擇${care ? '，再按 <b>Enter</b> 確定' : ''}</p>
     ${care ? `<div class="confirmbar"><button class="btn primary" data-act="confirm" disabled>先點選上面一個做法</button><p class="mute">選好後按「確定」才會送出，可以先改選。</p></div>` : ''}
   </main>`;
 }
@@ -790,11 +834,20 @@ function qHeader(where){
   </div><div class="bars" aria-hidden="true">${bars}</div></div>`;
 }
 function speakQuestion(){
+  const q = byId(R.ids[R.i]);
+  const order = optionOrder(q, R.kind + todayStr());
+  speak(`${chName(q.管道)}，${q.寄件人}：${q.內容}。你會怎麼做？` + order.map((oi, k) => `選項${'ABC'[k]}：${q.選項[oi].文字}。`).join(''));
+}
+function speakFeedback(){
+  const res = R.results[R.i], q = byId(res.id);
+  const ci = q.選項.findIndex(o => o.正確);
+  const head = res.ok ? '答對了。' : `再想一下。正確做法是：${q.選項[ci].文字}。`;
+  const nums = ['一','二','三','四','五'];
+  speak(head + `為什麼：${q.為什麼}查證步驟：` + q.查證步驟.map((t, i) => `第${nums[i] || i + 1}，${t}。`).join(''));
+}
+function speak(text){
   try{
     if (!('speechSynthesis' in window)) { toast('這個瀏覽器不支援朗讀'); return; }
-    const q = byId(R.ids[R.i]);
-    const order = optionOrder(q, R.kind + todayStr());
-    const text = `${q.管道}，${q.寄件人}：${q.內容}。你會怎麼做？` + order.map((oi, k) => `選項${'ABC'[k]}：${q.選項[oi].文字}。`).join('');
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'zh-TW'; u.rate = 0.9;
@@ -940,7 +993,7 @@ function viewFeedback(){
   const nextBtn = `<div class="foot-actions"><button class="btn primary" data-act="next">${last ? '看今天的結果' : '下一題'} ${I.arrow()}</button></div>`;
   if (res.ok){
     return `${qHeader('fb')}<main style="padding-top:0">
-      <div class="fbhead ok" role="status"><div class="circle">${I.check(46)}</div><h1>答對了！</h1>
+      <div class="fbhead ok" role="status"><div class="circle">${I.check(46)}</div><h1>答對了！</h1>${care ? `<button class="iconbtn speakfb" data-act="speakfb">${I.speaker()} 朗讀解析</button>` : ''}
         ${res.pts ? `<div class="pts">+<b>${res.pts}</b> 分${res.fast ? '<span class="fast">快速加分 +5</span>' : ''}</div>` : `<p>${care ? '你做出了安全的選擇' : ''}</p>`}
       </div>
       ${msg}
@@ -952,7 +1005,7 @@ function viewFeedback(){
   const mine = res.timeout ? '時間到，沒有作答' : q.選項[res.chosen].文字;
   return `${qHeader('fb')}<main style="padding-top:0">
     <div class="fbhead no" role="status"><div class="circle"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></div>
-      <h1>再想一下</h1><p>${res.timeout ? '時間到了，沒關係，一起看看怎麼做比較安全。' : '這種訊息很容易讓人上當，一起看看怎麼做比較安全。'}</p></div>
+      <h1>再想一下</h1><p>${res.timeout ? '時間到了，沒關係，一起看看怎麼做比較安全。' : '這種訊息很容易讓人上當，一起看看怎麼做比較安全。'}</p>${care ? `<button class="iconbtn speakfb" data-act="speakfb">${I.speaker()} 朗讀解析</button>` : ''}</div>
     <div class="compare sec">
       <div class="cbox mine"><div class="lbl">${I.close(16)} 你的選擇</div><p>${esc(mine)}</p></div>
       <div class="cbox good"><div class="lbl">${I.check(16)} 正確做法</div><p>${esc(q.選項[ci].文字)}</p></div>
@@ -999,6 +1052,16 @@ function viewDone(){
     </div>
   </main>`;
 }
+async function shareFlow(){
+  const text = shareText();
+  const canShare = typeof navigator.share === 'function';
+  const ok = await showModal({ icon:I.share(28), title:'分享給親友', text:'會分享下面這段文字，不含你的姓名或任何個人資料。',
+    html:`<pre class="sharebox">${esc(text)}</pre>`,
+    primary: canShare ? '用 LINE 或其他 App 分享' : '複製文字', secondary: canShare ? '只複製文字' : '先不要', escValue:null });
+  if (ok === null) return;
+  if (canShare && ok){ try{ await navigator.share({ text }); }catch(e){} return; }
+  if (canShare || ok){ const copied = await copyText(text); toast(copied ? '已複製！打開 LINE 貼給親友' : '複製失敗，請手動截圖分享'); }
+}
 function shareText(){
   const total = R.results.length, correct = R.results.filter(r => r.ok).length;
   const tip = firstSentence(byId(R.results[0].id).為什麼);
@@ -1013,17 +1076,17 @@ async function copyText(text){
 }
 
 /* ============ modal (P08 離開確認 / 清除確認) ============ */
-function showModal({ icon, title, text, primary, secondary, danger }){
+function showModal({ icon, title, text, primary, secondary, danger, html = '', escValue = true }){
   return new Promise(resolve => {
     const prevFocus = document.activeElement;
     const el = document.createElement('div');
     el.className = 'scrim';
     el.innerHTML = `<div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP">
-      <div class="di">${icon || I.info(30)}</div><h2 id="dlgT">${title}</h2><p id="dlgP">${text}</p>
+      <div class="di">${icon || I.info(30)}</div><h2 id="dlgT">${title}</h2><p id="dlgP">${text}</p>${html}
       <div class="acts"><button class="btn primary" data-r="1">${primary}</button>${secondary ? `<button class="btn ${danger ? 'danger' : 'ghost'}" data-r="0">${secondary}</button>` : ''}</div></div>`;
     const done = v => { el.remove(); document.removeEventListener('keydown', key); try{ prevFocus && prevFocus.focus(); }catch(e){} resolve(v); };
-    const key = e => { if (e.key === 'Escape') done(true); if (e.key === 'Tab'){ const bs = el.querySelectorAll('button'); if (bs.length < 2){ e.preventDefault(); return; } if (e.shiftKey && document.activeElement === bs[0]){ e.preventDefault(); bs[1].focus(); } else if (!e.shiftKey && document.activeElement === bs[1]){ e.preventDefault(); bs[0].focus(); } } };
-    el.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) done(b.dataset.r === '1'); else if (e.target === el) done(true); });
+    const key = e => { if (e.key === 'Escape') done(escValue); if (e.key === 'Tab'){ const bs = el.querySelectorAll('button'); if (bs.length < 2){ e.preventDefault(); return; } if (e.shiftKey && document.activeElement === bs[0]){ e.preventDefault(); bs[1].focus(); } else if (!e.shiftKey && document.activeElement === bs[1]){ e.preventDefault(); bs[0].focus(); } } };
+    el.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) done(b.dataset.r === '1'); else if (e.target === el) done(escValue); });
     document.addEventListener('keydown', key);
     document.body.appendChild(el);
     el.querySelector('[data-r="1"]').focus();
@@ -1101,6 +1164,11 @@ function viewMe(){
       <div class="themes" role="group" aria-label="外觀">${[['system','跟隨系統',I.phoneDev(22)],['light','淺色',I.sun(22)],['dark','深色',I.moon(22)]].map(([v, n, ic]) => `<button data-theme-set="${v}" aria-pressed="${(S.theme || 'system') === v}">${ic}<span>${n}</span></button>`).join('')}</div>
       <p class="mute" style="font-size:.85em;margin-top:8px">${(S.theme || 'system') === 'system' ? '跟著手機的深色／淺色模式自動切換。' : '固定使用' + (S.theme === 'dark' ? '深色' : '淺色') + '，不受手機設定影響。'}</p>
     </section>
+    ${isStandalone() ? '' : `<section class="card set"><h3>放到手機主畫面</h3>
+      <p>像 App 一樣一點就開，沒有網路也能練習。</p>
+      ${installEvt ? `<button class="btn primary" style="margin-top:12px" data-act="install">${I.phoneDev()} 加到主畫面</button>`
+        : `<ol class="howto"><li><b>iPhone：</b>用 Safari 開啟，點下方「分享」，再點「加入主畫面」。</li><li><b>Android：</b>用 Chrome 開啟，點右上角「⋮」，再點「加到主畫面」或「安裝應用程式」。</li></ol>`}
+    </section>`}
     <section class="card set">
       <button class="switch" role="switch" aria-checked="${!!S.reduceMotion}" data-act="motion"><span class="t"><b>減少動態效果</b><span>關閉答題動畫與彈出效果</span></span><span class="track"></span></button>
     </section>
@@ -1141,10 +1209,43 @@ document.addEventListener('click', e => {
   else if (a === 'next') nextQuestion();
   else if (a === 'confirm'){ if (R && R.pick != null) answer(R.pick); }
   else if (a === 'home') navTo('home');
-  else if (a === 'share') copyText(shareText()).then(ok => toast(ok ? '已複製成績！打開 LINE 貼給親友' : '複製失敗，請手動截圖分享'));
+  else if (a === 'share') shareFlow();
+  else if (a === 'speakfb') speakFeedback();
+  else if (a === 'install' && installEvt){ installEvt.prompt(); installEvt.userChoice.finally(() => { installEvt = null; render(); }); }
   else if (a === 'speak') speakQuestion();
   else if (a === 'bigger'){ S.scale = ((S.scale || 0) + 1) % 3; save(); applyMode(); toast('文字大小：' + (isCare() ? ['大','更大','特大'] : ['標準','大','特大'])[S.scale]); }
 });
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden){
+    if (view === 'quiz' && R && !R.locked && timerId){ R.hiddenAt = performance.now(); stopTimer(); }
+    return;
+  }
+  if (R && R.hiddenAt != null){
+    const gone = R.hiddenAt; R.hiddenAt = null;
+    const left = Math.max(1, Math.ceil(LIMIT - (gone - R.t0) / 1000));
+    showModal({ icon:I.info(30), title:'倒數已暫停', text:`你剛剛離開了畫面，倒數停在 ${left} 秒。準備好再繼續作答。`, primary:'繼續作答' })
+      .then(() => { if (view === 'quiz' && R && !R.locked){ R.t0 += performance.now() - gone; resumeTimer(); } });
+  }
+});
+
+/* ============ 鍵盤作答（電腦展示用） ============ */
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || document.querySelector('.scrim')) return;
+  if (view === 'quiz' && R && !R.locked){
+    const idx = { a:0, b:1, c:2, '1':0, '2':1, '3':2 }[e.key.toLowerCase()];
+    const opts = document.querySelectorAll('.opts .opt');
+    if (idx != null && opts[idx]){ e.preventDefault(); opts[idx].click(); return; }
+    if (e.key === 'Enter' && isCare() && R.pick != null && !(document.activeElement && document.activeElement.closest('button'))){ e.preventDefault(); answer(R.pick); }
+    return;
+  }
+  if (view === 'fb' && (e.key === 'ArrowRight' || (e.key === 'Enter' && !(document.activeElement && document.activeElement.closest('button,a'))))){ e.preventDefault(); nextQuestion(); }
+});
+
+/* ============ 加到主畫面 ============ */
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (view === 'me') render(); });
+const isStandalone = () => { try{ return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }catch(e){ return false; } };
 
 window.addEventListener('popstate', () => {
   if (R && (view === 'quiz' || view === 'fb')){ try{ history.pushState({ quiz:1 }, ''); }catch(e){} confirmExit(); }
@@ -1156,6 +1257,7 @@ window.addEventListener('popstate', () => {
   try{ Q = await loadQuestions(); }
   catch(e){ $('#app').innerHTML = `<main><div class="card" style="margin-top:40px;text-align:center"><h2>題庫載入失敗</h2><p class="mute" style="margin-top:8px">請確認網路連線後重新整理。</p><button class="btn primary" style="margin-top:16px" onclick="location.reload()">重新整理</button></div></main>`; return; }
   if (location.hash === '#gallery') view = 'gallery';
+  try{ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js'); }catch(e){}
   render();
 })();
 </script>
