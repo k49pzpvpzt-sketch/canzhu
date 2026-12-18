@@ -37,13 +37,13 @@
 @media (prefers-color-scheme:dark){
 :root:not([data-theme=light]){
     --brand:#0F1722; --bg:#121A24; --surface:#1B2633; --surface2:#243142; --ink:#E8EDF2; --mute:#B8C3CF; --line:#2E3B4C;
-    --ok:#3E9A6C; --okText:#5CC28E; --careText:#F2A06E; --warnBg:#2B2019; --errText:#FF8A70;
+    --ok:#3E9A6C; --okText:#5CC28E; --link:#8DB8E0; --careText:#F2A06E; --warnBg:#2B2019; --errText:#FF8A70;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); --deskBg:#0B1118;
   }
 }
 :root[data-theme=dark]{
     --brand:#0F1722; --bg:#121A24; --surface:#1B2633; --surface2:#243142; --ink:#E8EDF2; --mute:#B8C3CF; --line:#2E3B4C;
-    --ok:#3E9A6C; --okText:#5CC28E; --careText:#F2A06E; --warnBg:#2B2019; --errText:#FF8A70;
+    --ok:#3E9A6C; --okText:#5CC28E; --link:#8DB8E0; --careText:#F2A06E; --warnBg:#2B2019; --errText:#FF8A70;
     --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); --deskBg:#0B1118;
   }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -62,17 +62,17 @@ p{margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ---------- buttons ---------- */
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:var(--btnH);padding:10px 20px;border-radius:16px;font-weight:700;font-size:1.05em;text-align:center;transition:transform .12s}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:var(--btnH);padding:10px 20px;border-radius:8px;font-weight:700;font-size:1.05em;text-align:center;transition:transform .12s}
 .btn:active{transform:scale(.98)}
-.btn.primary{background:var(--act);color:#fff;box-shadow:0 6px 16px rgba(16,40,35,.18);box-shadow:0 6px 16px color-mix(in srgb,var(--act) 30%,transparent)}
+.btn.primary{background:var(--act);color:#fff;box-shadow:0 6px 16px rgba(27,42,58,.18);box-shadow:0 6px 16px color-mix(in srgb,var(--act) 30%,transparent)}
 .btn.ghost{background:var(--surface);color:var(--actText);border:2px solid var(--act);border:2px solid color-mix(in srgb,var(--act) 35%,var(--line))}
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:48px;min-height:48px;border-radius:12px;padding:0 10px;font-weight:700;font-size:.9em}
 
 /* ---------- brand hero ---------- */
 .hero{background:var(--brand);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 22px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(240px 160px at 105% -10%,rgba(197,224,61,.22),transparent 70%),
-  radial-gradient(200px 140px at -10% 120%,rgba(17,128,110,.55),transparent 70%);pointer-events:none}
+  radial-gradient(240px 160px at 105% -10%,rgba(242,166,110,.18),transparent 70%),
+  radial-gradient(200px 140px at -10% 120%,rgba(176,74,24,.35),transparent 70%);pointer-events:none}
 .hero .deco{position:absolute;right:-26px;top:-14px;opacity:.1;pointer-events:none}
 .hero .in{position:relative}
 .brandrow{display:flex;align-items:center;gap:10px}
@@ -83,7 +83,7 @@ p{margin:0}
 .tip b{display:block;color:var(--lime);font-weight:700;font-size:.85em;letter-spacing:.04em}
 
 /* ---------- mode switch ---------- */
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface2);border-radius:14px;padding:4px;gap:4px;margin-top:-2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface2);border-radius:14px;padding:4px;gap:8px;margin-top:-2px}
 .seg button{min-height:48px;border-radius:11px;font-weight:700;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:6px;font-size:.95em}
 .seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 .seg button[aria-pressed=true].fun{color:var(--careText)}
@@ -318,6 +318,7 @@ body.care .opt .k{width:40px;height:40px}
 .fbhead h1{font-size:1.9em;font-weight:900}
 .fbhead.ok h1{color:var(--okText)} .fbhead.no h1{color:var(--errText)}
 .fbhead p{color:var(--mute);margin-top:4px}
+.fbhead .reason.ok{color:var(--okText)}
 .fbhead .reason{color:#C0392B;font-weight:700;font-size:1.1em;margin-top:6px}
 .pts{display:inline-flex;align-items:baseline;gap:6px;margin-top:12px;background:var(--surface);background:color-mix(in srgb,var(--ok) 12%,var(--surface));color:var(--okText);border-radius:99px;padding:6px 16px;font-weight:900}
 .pts b{font-size:1.6em;font-variant-numeric:tabular-nums}
@@ -350,7 +351,7 @@ body.care .compare{grid-template-columns:1fr}
 /* ---------- P06 score card ---------- */
 .scorecard{border-radius:26px;overflow:hidden;background:var(--surface);box-shadow:0 10px 30px rgba(16,40,35,.16);margin-top:8px}
 .sc-top{background:var(--brand);color:#fff;padding:18px 20px 22px;position:relative;overflow:hidden}
-.sc-top::after{content:"";position:absolute;right:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(197,224,61,.14)}
+.sc-top::after{content:"";position:absolute;right:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(242,166,110,.14)}
 .sc-top .brandrow .word{font-size:1.15em}
 .sc-top .date{position:absolute;right:20px;top:20px;font-size:.8em;opacity:.85}
 .sc-score{display:flex;align-items:center;gap:16px;margin-top:16px;position:relative;z-index:1}
@@ -393,14 +394,14 @@ body.care .compare{grid-template-columns:1fr}
 .dialog .acts{display:grid;gap:10px;margin-top:20px}
 /* 取消類用文字連結，和主要、次要按鈕分出層級；點擊範圍仍保留 48px 高 */
 .novoice{display:flex;gap:8px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--warnBg);color:var(--ink);font-size:.92em;margin-bottom:12px}.novoice svg{flex:none;color:var(--careText);margin-top:3px}
-.textlink{min-height:48px;width:100%;background:none;border:0;color:var(--actText);font-weight:700;font-size:1em;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.textlink{min-height:48px;width:100%;background:none;border:0;color:var(--link);font-weight:700;font-size:1em;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .btn.danger{background:var(--surface);color:#C0392B;border:2px solid #C0392B;border:2px solid color-mix(in srgb,#C0392B 40%,var(--line))}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme=light]) .btn.danger{color:#FF8A70}
-:root:not([data-theme=light]) .fbhead .reason{color:#FF8A70}
+:root:not([data-theme=light]) .fbhead .reason:not(.ok){color:#FF8A70}
 }
 :root[data-theme=dark] .btn.danger{color:#FF8A70}
-:root[data-theme=dark] .fbhead .reason{color:#FF8A70}
+:root[data-theme=dark] .fbhead .reason:not(.ok){color:#FF8A70}
 
 /* ---------- P07 review ---------- */
 .pagehead{padding:calc(22px + env(safe-area-inset-top,0px)) 20px 18px;background:var(--brand);color:#fff}
@@ -460,8 +461,8 @@ h1:focus,.title:focus,h2:focus{outline:none}
 @media (hover:hover) and (pointer:fine){.kbd{display:block}}
 @media (min-width:720px){
   html{background:var(--deskBg)}
-  body{background:radial-gradient(900px 520px at 50% -8%,rgba(17,128,110,.22),transparent 70%),var(--deskBg)}
-  #app{background:var(--bg);min-height:100vh;box-shadow:0 0 0 1px rgba(31,77,69,.08),0 30px 80px rgba(16,40,35,.18)}
+  body{background:radial-gradient(900px 520px at 50% -8%,rgba(176,74,24,.14),transparent 70%),var(--deskBg)}
+  #app{background:var(--bg);min-height:100vh;box-shadow:0 0 0 1px rgba(27,42,58,.08),0 30px 80px rgba(27,42,58,.18)}
   .nav{left:50%;right:auto;width:560px;transform:translateX(-50%);border-left:1px solid var(--line);border-right:1px solid var(--line)}
   .toast{bottom:96px}
 }
@@ -499,7 +500,7 @@ body.rm *{transition:none!important;animation:none!important}
 <body>
 <aside class="deskside deskleft" aria-hidden="true"><div class="word">SCAMWISE<small>識詐日常</small></div><p>每天 1 分鐘，<br>練出你的防詐判斷力。</p></aside>
 <noscript><div style="padding:32px 20px;font:18px/1.6 sans-serif;text-align:center">識詐日常需要開啟 JavaScript 才能使用。<br>請在瀏覽器設定中開啟後重新整理。</div></noscript>
-<div id="app" class="wrap"><div class="loading">載入中…</div></div>
+<div id="app" class="wrap"><div class="loading" role="status">正在準備今日題目…</div></div>
 <aside class="deskside" aria-label="用手機試玩"><div class="qr"><img src="icons/qr.svg" alt="識詐日常網址的 QR code"></div><b>用手機掃描，一起試玩</b><span>不用下載、不用登入<br>可以加到手機主畫面</span></aside>
 <nav class="nav" id="nav" hidden></nav>
 
@@ -887,7 +888,7 @@ function qHeader(where){
     : `<div class="timer" role="timer" aria-label="剩餘 15 秒"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" fill="none" stroke="var(--line)" stroke-width="5"/><circle id="tarc" cx="23" cy="23" r="19" fill="none" stroke="var(--act)" stroke-width="5" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="0"/></svg><b id="tnum">15</b></div>`;
   return `<div class="qtop"><div class="in">
     <button class="iconbtn" data-act="exit" aria-label="離開">${I.close()}</button>
-    <div class="title">${label}<small>第 ${R.i + 1} 題，共 ${R.ids.length} 題${where === 'quiz' ? '' : '・解析'}</small></div>
+    <div class="title">${label}<small>第 ${R.i + 1}／${R.ids.length} 題${where === 'quiz' ? '' : '・解析'}</small></div>
     ${right}
   </div><div class="bars" aria-hidden="true">${bars}</div></div>`;
 }
@@ -1128,7 +1129,7 @@ function viewFeedback(){
   const nextBtn = `<div class="foot-actions"><button class="btn primary" data-act="next">${last ? '看今天的結果' : '下一題'} ${I.arrow()}</button></div>`;
   if (res.ok){
     return `${qHeader('fb')}<main style="padding-top:0">
-      <div class="fbhead ok" role="status"><div class="circle">${I.check(46)}</div><h1>答對了！</h1>
+      <div class="fbhead ok" role="status"><div class="circle">${I.check(46)}</div><h1>答對了！</h1><p class="reason ok">${esc(goodWhy(q))}。</p>
         ${res.pts ? `<div class="pts">+<b>${res.pts}</b> 分${res.fast ? '<span class="fast">快速加分 +5</span>' : ''}</div>` : `<p>${care ? '你做出了安全的選擇' : ''}</p>`}
       </div>
       ${care ? voice : ''}
@@ -1164,6 +1165,11 @@ function verdict(q){
   return q.為什麼.split(/[：，。]/)[0]; // 真的通知：說明它其實是真的，要用對的方式處理
 }
 
+function goodWhy(q){
+  if ((q.警訊 || []).length) return `你看出這是${SCAM_NAME[q.類型] || '詐騙'}${CH_NOUN[q.管道] || '訊息'}`;
+  return q.為什麼.split(/[：，。]/)[0];
+}
+
 /* ============ P06 result card ============ */
 function firstSentence(s){ return s.split(/[。！]/)[0] + '。'; }
 function viewDone(){
@@ -1171,8 +1177,9 @@ function viewDone(){
   const total = R.results.length, correct = R.results.filter(r => r.ok).length;
   const pts = R.results.reduce((s, r) => s + r.pts, 0);
   const d = new Date();
-  const label = R.kind === 'daily' ? '今日挑戰完成' : R.kind === 'review' ? '錯題複習完成' : '自由練習完成';
+  const label = R.kind === 'daily' ? '今日挑戰完成！' : R.kind === 'review' ? '錯題複習完成' : '自由練習完成';
   const msg = correct === total ? '全部答對，判斷力滿分！' : correct ? '做得不錯，錯的題目已幫你收好。' : '沒關係，練習就是為了遇到時不慌。';
+  const next = R.kind === 'daily' ? '明天會有 3 題新題目。' : '';
   const resq = R.results.map((r, i) => `<span class="${r.ok ? 'y' : 'n'}">${r.ok ? I.check(14) : I.close(14)} 第 ${i + 1} 題 ${esc(byId(r.id).類型)}</span>`).join('');
   const badges = `<div class="badges">${BADGES.map(b => { const got = S.badges.includes(b.id), isNew = (R.newBadges || []).includes(b.id); return `<div class="bdg ${got ? 'got' : ''} ${isNew ? 'isnew' : ''}">${badgeSVG(b.id, got)}${isNew ? '<span class="new">NEW</span>' : ''}${b.name}</div>`; }).join('')}</div>`;
   const learned = `<ul class="learned">${R.results.map(r => `<li>${I.check(18)}<span>${esc(firstSentence(byId(r.id).為什麼))}</span></li>`).join('')}</ul>`;
@@ -1181,7 +1188,7 @@ function viewDone(){
       <div class="sc-top">
         <div class="brandrow">${I.shield(26)}<div class="word">SCAMWISE<small>識詐日常</small></div></div>
         <span class="date">${d.getMonth() + 1}/${d.getDate()}</span>
-        <div class="sc-score"><div class="big">${correct}<small> / ${total}</small></div><p>${label}<br><span style="font-weight:500;opacity:.9">${msg}</span></p></div>
+        <div class="sc-score"><div class="big">${correct}<small> / ${total}</small></div><p>${label}<br><span style="font-weight:500;opacity:.9">${msg}${next ? `<br>${next}` : ''}</span></p></div>
       </div>
       <div class="sc-body">
         ${care ? '' : `<div class="sc-stats"><div><b>+${pts}</b><span>本次積分</span></div><div><b>${S.streak}</b><span>連續天數</span></div><div><b>${S.points}</b><span>累積積分</span></div></div>`}
@@ -1278,7 +1285,7 @@ function viewReview(){
   const head = `<header class="pagehead"><h1>錯題複習</h1><p>答對就會從清單移除，練到全部清空吧！</p></header>`;
   if (!list.length) return head + `<main><div class="card empty">
       <svg width="96" height="96" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" style="fill:var(--surface2)"/><path d="M32 14 18 19v10c0 9 6 15.5 14 18 8-2.5 14-9 14-18V19L32 14Z" style="fill:var(--fun)"/><path d="m25 31 5 5 9-10" style="fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round"/></svg>
-      <h2>目前沒有錯題</h2><p>判斷力很穩！去練習幾題保持手感吧。</p>
+      <h2>目前沒有錯題，明天再來挑戰</h2><p>判斷力很穩！想多練的話，也可以先做自由練習。</p>
       <button class="btn primary" data-act="free">${I.shuffle()} 自由練習 3 題</button></div></main>`;
   return head + `<main class="stack">
     <button class="btn primary" data-act="reviewAll">${I.book()} 全部再練一次（${list.length} 題）</button>
@@ -1419,7 +1426,7 @@ window.addEventListener('unhandledrejection', () => showErrorBar());
   try{ Q = await loadQuestions(); }
   catch(e){ try{ await new Promise(r => setTimeout(r, 800)); Q = await loadQuestions(); }catch(e2){} }
   try{ if (!Q.length) throw new Error('no questions'); }
-  catch(e){ $('#app').innerHTML = `<main><div class="card" style="margin-top:40px;text-align:center"><h2>題庫載入失敗</h2><p class="mute" style="margin-top:8px">請確認網路連線後重新整理。</p><button class="btn primary" style="margin-top:16px" onclick="location.reload()">重新整理</button></div></main>`; return; }
+  catch(e){ $('#app').innerHTML = `<main><div class="card" style="margin-top:40px;text-align:center"><h2>網路中斷</h2><p class="mute" style="margin-top:8px">已保存你的作答，請按「重新載入」。</p><button class="btn primary" style="margin-top:16px" onclick="location.reload()">重新載入</button></div></main>`; return; }
   // 舊紀錄裡若有已不存在的題目，先清掉，避免畫面出錯
   const ids = new Set(Q.map(q => q.id));
   S.wrong = S.wrong.filter(id => ids.has(id));
