@@ -65,7 +65,7 @@ p{margin:0}
 .btn:active{transform:scale(.98)}
 .btn.primary{background:var(--act);color:#fff;box-shadow:0 6px 16px rgba(16,40,35,.18);box-shadow:0 6px 16px color-mix(in srgb,var(--act) 30%,transparent)}
 .btn.ghost{background:var(--surface);color:var(--actText);border:2px solid var(--act);border:2px solid color-mix(in srgb,var(--act) 35%,var(--line))}
-.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;border-radius:12px;padding:0 10px;font-weight:700;font-size:.9em}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:48px;min-height:48px;border-radius:12px;padding:0 10px;font-weight:700;font-size:.9em}
 
 /* ---------- brand hero ---------- */
 .hero{background:var(--brand);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 22px;position:relative;overflow:hidden}
@@ -385,6 +385,8 @@ body.care .compare{grid-template-columns:1fr}
 .dialog h2{font-size:1.35em;font-weight:900}
 .dialog p{color:var(--mute);margin-top:8px}
 .dialog .acts{display:grid;gap:10px;margin-top:20px}
+/* 取消類用文字連結，和主要、次要按鈕分出層級；點擊範圍仍保留 48px 高 */
+.textlink{min-height:48px;width:100%;background:none;border:0;color:var(--actText);font-weight:700;font-size:1em;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .btn.danger{background:var(--surface);color:#B4442E;border:2px solid #B4442E;border:2px solid color-mix(in srgb,#B4442E 40%,var(--line))}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme=light]) .btn.danger{color:#FF8A70}
@@ -859,8 +861,8 @@ function viewQuiz(){
     <p class="fake">範例訊息，名稱、號碼與網址皆為虛構</p>
     <div class="ask"><h2>你會怎麼做？</h2>${care && canSpeak ? `<button class="iconbtn" style="background:var(--warnBg);color:var(--careText)" data-act="speak">${I.speaker()} 朗讀</button>` : ''}</div>
     <div class="opts" ${care ? 'role="radiogroup" aria-label="處理方式"' : ''}>${order.map((oi, k) => `<button class="opt" data-opt="${oi}" ${care ? 'role="radio" aria-checked="false"' : ''}><span class="k">${keys[k]}</span><span>${esc(q.選項[oi].文字)}</span></button>`).join('')}</div>
-    <p class="kbd">電腦上可以按 <b>A</b> <b>B</b> <b>C</b> 選擇${care ? '，再按 <b>Enter</b> 確定' : ''}</p>
-    ${care ? `<div class="confirmbar"><button class="btn primary" data-act="confirm" disabled>先點選上面一個做法</button><p class="mute">選好後按「確定」才會送出，可以先改選。</p></div>` : ''}
+    <p class="kbd">電腦上可以按 <b>A</b> <b>B</b> <b>C</b> 選擇${care ? '，再按 <b>Enter</b> 送出' : ''}</p>
+    ${care ? `<div class="confirmbar"><button class="btn primary" data-act="confirm" disabled>先點選上面一個做法</button><p class="mute">選好後按「送出」才會看到解析，可以先改選。</p></div>` : ''}
   </main>`;
 }
 // 作答頁與解析頁共用的頁首：離開、標題、第幾題與進度
@@ -1069,7 +1071,7 @@ function pickOption(oi){
   const keys = 'ABC'; let k = 0;
   document.querySelectorAll('.opts .opt').forEach((b, i) => { const on = +b.dataset.opt === oi; b.classList.toggle('picked', on); b.setAttribute('aria-checked', String(on)); if (on) k = i; });
   const c = $('[data-act=confirm]');
-  if (c){ c.disabled = false; c.innerHTML = `確定選 ${keys[k]} ${I.arrow()}`; }
+  if (c){ c.disabled = false; c.innerHTML = `送出 ${keys[k]}，看解析 ${I.arrow()}`; }
 }
 function nextQuestion(){
   R.i++;
@@ -1179,7 +1181,7 @@ async function shareFlow(){
   const canShare = typeof navigator.share === 'function';
   const ok = await showModal({ icon:I.share(28), title:'分享給親友', text:'會分享下面這段文字，不含你的姓名或任何個人資料。',
     html:`<pre class="sharebox">${esc(text)}</pre>`,
-    primary: canShare ? '用 LINE 或其他 App 分享' : '複製文字', secondary: canShare ? '只複製文字' : '先不要', escValue:null });
+    primary: canShare ? '用 LINE 或其他 App 分享' : '複製文字', secondary: canShare ? '只複製文字' : '先不要', cancelLink: !canShare, escValue:null });
   if (ok === null) return;
   if (canShare && ok){ try{ await navigator.share({ text }); }catch(e){} return; }
   if (canShare || ok){ const copied = await copyText(text); toast(copied ? '已複製！打開 LINE 貼給親友' : '複製失敗，請手動截圖分享'); }
@@ -1198,14 +1200,14 @@ async function copyText(text){
 }
 
 /* ============ modal (P08 離開確認 / 清除確認) ============ */
-function showModal({ icon, title, text, primary, secondary, danger, html = '', escValue = true }){
+function showModal({ icon, title, text, primary, secondary, danger, cancelLink = false, html = '', escValue = true }){
   return new Promise(resolve => {
     const prevFocus = document.activeElement;
     const el = document.createElement('div');
     el.className = 'scrim';
     el.innerHTML = `<div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgP">
       <div class="di">${icon || I.info(30)}</div><h2 id="dlgT">${title}</h2><p id="dlgP">${text}</p>${html}
-      <div class="acts"><button class="btn primary" data-r="1">${primary}</button>${secondary ? `<button class="btn ${danger ? 'danger' : 'ghost'}" data-r="0">${secondary}</button>` : ''}</div></div>`;
+      <div class="acts"><button class="btn primary" data-r="1">${primary}</button>${secondary ? `<button class="${danger ? 'btn danger' : cancelLink ? 'textlink' : 'btn ghost'}" data-r="0">${secondary}</button>` : ''}</div></div>`;
     const done = v => { el.remove(); document.removeEventListener('keydown', key); try{ prevFocus && prevFocus.focus(); }catch(e){} resolve(v); };
     const key = e => { if (e.key === 'Escape') done(escValue); if (e.key === 'Tab'){ const bs = el.querySelectorAll('button'); if (bs.length < 2){ e.preventDefault(); return; } if (e.shiftKey && document.activeElement === bs[0]){ e.preventDefault(); bs[1].focus(); } else if (!e.shiftKey && document.activeElement === bs[1]){ e.preventDefault(); bs[0].focus(); } } };
     el.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) done(b.dataset.r === '1'); else if (e.target === el) done(escValue); });
@@ -1224,7 +1226,7 @@ async function confirmExit(){
   const text = R && R.kind === 'daily'
     ? `今日挑戰還有 ${left} 題。進度會保留，下次從沒答的題目繼續。`
     : R && R.kind === 'review' ? '這次複習還沒結束，錯題會留在清單裡。' : '這一輪自由練習還沒結束，離開後不會保留。';
-  const stay = await showModal({ icon:I.info(30), title:'要先離開嗎？', text, primary:'繼續作答', secondary:'離開' });
+  const stay = await showModal({ icon:I.info(30), title:'要先離開嗎？', text, primary:'繼續作答', secondary:'離開，回首頁' });
   exiting = false;
   if (stay){
     if (view === 'quiz' && !R.locked && wasTiming){ R.t0 += performance.now() - pausedAt; resumeTimer(); }
@@ -1237,7 +1239,7 @@ function showIntro(){
   stopTimer();
   const care = isCare();
   showModal({ icon:I.info(30), title:'怎麼玩？',
-    text: care ? '看完訊息，點選你會怎麼做，再按「確定」送出。不限時間，可以按「朗讀」聽題目。答錯也沒關係，會一步步教你怎麼查證。'
+    text: care ? '看完訊息，點選你會怎麼做，再按「送出」看解析。不限時間，可以按「朗讀」聽題目。答錯也沒關係，會一步步教你怎麼查證。'
                : '看完訊息，選出你會怎麼做。每題 15 秒，5 秒內答對多加 5 分。答錯會告訴你為什麼，並收進錯題複習。',
     primary:'知道了，開始作答' }).then(() => {
       S.seenIntro = Object.assign({}, S.seenIntro, { [S.mode]: true }); save();
@@ -1327,7 +1329,7 @@ document.addEventListener('click', e => {
   else if (a === 'exit') confirmExit();
   else if (a === 'reviewAll') startRound('review', S.wrong.slice());
   else if (a === 'motion'){ S.reduceMotion = !S.reduceMotion; save(); applyMode(); render(); }
-  else if (a === 'reset') showModal({ icon:I.trash(30), title:'確定要清除所有紀錄？', text:'積分、連續天數、徽章和錯題都會清空，而且無法復原。', primary:'保留紀錄', secondary:'清除', danger:true }).then(keep => { if (!keep){ const mode = S.mode, theme = S.theme; S = Object.assign(fresh(), { mode, theme }); save(); applyMode(); render(); toast('紀錄已清除'); } });
+  else if (a === 'reset') showModal({ icon:I.trash(30), title:'確定要清除所有紀錄？', text:'積分、連續天數、徽章和錯題都會清空，而且無法復原。', primary:'保留紀錄', secondary:'清除全部紀錄', danger:true }).then(keep => { if (!keep){ const mode = S.mode, theme = S.theme; S = Object.assign(fresh(), { mode, theme }); save(); applyMode(); render(); toast('紀錄已清除'); } });
   else if (a === 'next') nextQuestion();
   else if (a === 'confirm'){ if (R && R.pick != null) answer(R.pick); }
   else if (a === 'home') navTo('home');
