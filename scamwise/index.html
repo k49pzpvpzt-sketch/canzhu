@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1F4D45">
+<meta name="theme-color" content="#1B2A3A">
 <meta name="description" content="識詐日常 SCAMWISE：每天 1 分鐘，練出你的防詐判斷力。">
 <title>識詐日常 SCAMWISE｜每天 1 分鐘防詐練習</title>
 <meta property="og:type" content="website">
@@ -25,25 +25,26 @@
 <style>
 :root{
   color-scheme:light dark;
-  --brand:#1F4D45; --lime:#C5E03D;
-  --fun:#11806E; --care:#C2682B;
-  --bg:#F4F6F5; --surface:#FFFFFF; --surface2:#EAEFED; --ink:#1F2937; --mute:#55606E; --line:#DCE3E0;
-  --okText:#0D6B5C; --careText:#A4541D; --warnBg:#FCF1E8;
-  --shadow:0 1px 2px rgba(16,40,35,.06),0 6px 20px rgba(16,40,35,.07); --deskBg:#DCE5E1;
-  --act:var(--fun); --actText:var(--okText);
+  /* 配色（60-30-10）：背景 #F7F5F0、文字 #1B2A3A、主色 #B04A18、連結 #2F6690、錯誤 #C0392B、成功 #2E7D57 */
+  --brand:#1B2A3A; --lime:#F2A66E;
+  --fun:#B04A18; --care:#B04A18; --ok:#2E7D57; --err:#C0392B; --link:#2F6690;
+  --bg:#F7F5F0; --surface:#FFFFFF; --surface2:#EFEBE3; --ink:#1B2A3A; --mute:#4F5B67; --line:#E2DDD3;
+  --okText:#276B4A; --careText:#B04A18; --warnBg:#FBEDE3; --errText:#C0392B;
+  --shadow:0 1px 2px rgba(27,42,58,.06),0 6px 20px rgba(27,42,58,.07); --deskBg:#E9E4DA;
+  --act:var(--fun); --actText:var(--careText);
   --fs:1.125; --btnH:56px; --lh:1.7; --radius:18px;
 }
 @media (prefers-color-scheme:dark){
 :root:not([data-theme=light]){
-    --bg:#0E1715; --surface:#16221F; --surface2:#1E2D29; --ink:#E7EFEC; --mute:#A3B2AD; --line:#2A3B37;
-    --okText:#4FD1B8; --careText:#F2A66E; --warnBg:#2A1F17;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); --deskBg:#09110F;
+    --brand:#0F1722; --bg:#121A24; --surface:#1B2633; --surface2:#243142; --ink:#E8EDF2; --mute:#B8C3CF; --line:#2E3B4C;
+    --ok:#3E9A6C; --okText:#5CC28E; --careText:#F2A06E; --warnBg:#2B2019; --errText:#FF8A70;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); --deskBg:#0B1118;
   }
 }
 :root[data-theme=dark]{
-    --bg:#0E1715; --surface:#16221F; --surface2:#1E2D29; --ink:#E7EFEC; --mute:#A3B2AD; --line:#2A3B37;
-    --okText:#4FD1B8; --careText:#F2A66E; --warnBg:#2A1F17;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); --deskBg:#09110F;
+    --brand:#0F1722; --bg:#121A24; --surface:#1B2633; --surface2:#243142; --ink:#E8EDF2; --mute:#B8C3CF; --line:#2E3B4C;
+    --ok:#3E9A6C; --okText:#5CC28E; --careText:#F2A06E; --warnBg:#2B2019; --errText:#FF8A70;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); --deskBg:#0B1118;
   }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 body.care{--act:var(--care); --actText:var(--careText); --fs:1.375; --btnH:64px; --lh:1.75}
@@ -85,7 +86,7 @@ p{margin:0}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface2);border-radius:14px;padding:4px;gap:4px;margin-top:-2px}
 .seg button{min-height:48px;border-radius:11px;font-weight:700;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:6px;font-size:.95em}
 .seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
-.seg button[aria-pressed=true].fun{color:var(--okText)}
+.seg button[aria-pressed=true].fun{color:var(--careText)}
 .seg button[aria-pressed=true].care{color:var(--careText)}
 
 /* ---------- cards ---------- */
@@ -112,7 +113,7 @@ body.care .ring{width:104px;height:104px}
 .row .t b{display:block;font-weight:700}
 .row .t span{font-size:.88em;color:var(--mute)}
 .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
-.count{background:#A4541D;color:#fff;border-radius:99px;min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;font-weight:900;font-size:.85em}
+.count{background:#B04A18;color:#fff;border-radius:99px;min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;font-weight:900;font-size:.85em}
 .trust{display:flex;gap:12px;align-items:flex-start;font-size:.9em;padding:14px 16px;border-radius:16px;background:var(--surface);border:1.5px dashed var(--line)}
 .hotline{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--warnBg);color:var(--ink);text-decoration:none;border:1.5px solid var(--care);border:1.5px solid color-mix(in srgb,var(--care) 40%,transparent)}
 .hotline .big{font-size:1.6em;font-weight:900;color:var(--careText);line-height:1}
@@ -124,7 +125,7 @@ body.care .ring{width:104px;height:104px}
 .nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;font-size:.8em;font-weight:700;color:var(--mute);position:relative}
 .nav button[aria-current=page]{color:var(--actText)}
 .nav button[aria-current=page]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--act)}
-.nav .dot{position:absolute;top:8px;left:calc(50% + 8px);background:#A4541D;color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.nav .dot{position:absolute;top:8px;left:calc(50% + 8px);background:#B04A18;color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
 
 /* ---------- P02 mode select ---------- */
 .ms-hero{padding:calc(36px + env(safe-area-inset-top,0px)) 22px 34px}
@@ -132,7 +133,7 @@ body.care .ring{width:104px;height:104px}
 .ms-hero p{opacity:.92;margin-top:8px}
 .modecard{display:block;width:100%;text-align:left;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:20px;border:2.5px solid transparent;position:relative;overflow:hidden}
 .modecard{background-image:radial-gradient(circle at 100% 0,transparent 0 70px,transparent 71px);background-image:radial-gradient(circle at 100% 0,color-mix(in srgb,currentColor 8%,transparent) 0 70px,transparent 71px)}
-.modecard.fun{color:var(--okText)} .modecard.care{color:var(--careText)}
+.modecard.fun{color:var(--careText)} .modecard.care{color:var(--careText)}
 .modecard:hover,.modecard:focus-visible{border-color:currentColor}
 .modecard .head{display:flex;align-items:center;gap:14px}
 .modecard .badge{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff}
@@ -285,12 +286,12 @@ body.care .opt .k{width:40px;height:40px}
 /* ---------- answering states ---------- */
 .opts.locked .opt{pointer-events:none}
 .opt .mark{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:.8em;font-weight:700;white-space:nowrap;flex:none}
-.opt.right{border-color:var(--fun);background:var(--surface);background:color-mix(in srgb,var(--fun) 10%,var(--surface))}
-.opt.right .k{background:var(--fun);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--surface);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
+.opt.right .k{background:var(--ok);color:#fff}
 .opt.right .mark{color:var(--okText)}
-.opt.wrong{border-color:#B4442E;background:var(--surface);background:color-mix(in srgb,#B4442E 8%,var(--surface))}
-.opt.wrong .k{background:#B4442E;color:#fff}
-.opt.wrong .mark{color:#B4442E}
+.opt.wrong{border-color:#C0392B;background:var(--surface);background:color-mix(in srgb,#C0392B 8%,var(--surface))}
+.opt.wrong .k{background:#C0392B;color:#fff}
+.opt.wrong .mark{color:#C0392B}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme=light]) .opt.wrong .mark{color:#FF8A70}
 }
@@ -301,28 +302,28 @@ body.care .opt .k{width:40px;height:40px}
 .anim .opt.right.reveal{animation:glow .6s ease-out 2}
 @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.045)}100%{transform:scale(1)}}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
-@keyframes glow{0%{box-shadow:0 0 0 0 var(--fun);box-shadow:0 0 0 0 color-mix(in srgb,var(--fun) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+@keyframes glow{0%{box-shadow:0 0 0 0 var(--ok);box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
 .float{position:fixed;z-index:60;font-weight:900;font-size:1.7em;color:var(--okText);pointer-events:none;transform:translate(-50%,0);text-shadow:0 2px 0 var(--surface)}
 .anim .float{animation:rise .6s ease-out forwards}
 @keyframes rise{0%{opacity:0;transform:translate(-50%,12px) scale(.8)}30%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-40px) scale(1)}}
-.timeup{margin-top:12px;text-align:center;font-weight:700;color:#B4442E}
+.timeup{margin-top:12px;text-align:center;font-weight:700;color:#C0392B}
 
 /* ---------- P04 / P05 feedback ---------- */
 .fbhead{text-align:center;padding:22px 8px 6px}
 .fbhead .circle{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;color:#fff}
-.fbhead.ok .circle{background:var(--fun)}
-.fbhead.no .circle{background:var(--care)}
+.fbhead.ok .circle{background:var(--ok)}
+.fbhead.no .circle{background:var(--err)}
 .anim .fbhead .circle{animation:popin .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes popin{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
 .fbhead h1{font-size:1.9em;font-weight:900}
-.fbhead.ok h1{color:var(--okText)} .fbhead.no h1{color:var(--careText)}
+.fbhead.ok h1{color:var(--okText)} .fbhead.no h1{color:var(--errText)}
 .fbhead p{color:var(--mute);margin-top:4px}
-.fbhead .reason{color:#B4442E;font-weight:700;font-size:1.1em;margin-top:6px}
-.pts{display:inline-flex;align-items:baseline;gap:6px;margin-top:12px;background:var(--surface);background:color-mix(in srgb,var(--fun) 12%,var(--surface));color:var(--okText);border-radius:99px;padding:6px 16px;font-weight:900}
+.fbhead .reason{color:#C0392B;font-weight:700;font-size:1.1em;margin-top:6px}
+.pts{display:inline-flex;align-items:baseline;gap:6px;margin-top:12px;background:var(--surface);background:color-mix(in srgb,var(--ok) 12%,var(--surface));color:var(--okText);border-radius:99px;padding:6px 16px;font-weight:900}
 .pts b{font-size:1.6em;font-variant-numeric:tabular-nums}
 .anim .pts b{display:inline-block;animation:jump .5s ease-out}
 @keyframes jump{0%{transform:translateY(10px);opacity:0}60%{transform:translateY(-6px);opacity:1}100%{transform:translateY(0)}}
-.fast{display:inline-block;margin-left:6px;background:var(--lime);color:#1F4D45;border-radius:99px;padding:1px 8px;font-size:.75em}
+.fast{display:inline-block;margin-left:6px;background:var(--lime);color:#1B2A3A;border-radius:99px;padding:1px 8px;font-size:.75em}
 .sec{margin-top:14px}
 .sec h3{display:flex;align-items:center;gap:8px;font-size:1.05em;font-weight:900;margin-bottom:8px}
 .why{line-height:var(--lh)}
@@ -334,9 +335,9 @@ body.care .steps li::before{width:34px;height:34px}
 body.care .compare{grid-template-columns:1fr}
 .cbox{border-radius:16px;padding:12px 14px;border:2px solid}
 .cbox .lbl{display:flex;align-items:center;gap:6px;font-size:.82em;font-weight:900;margin-bottom:4px}
-.cbox.mine{border-color:#B4442E;border-color:color-mix(in srgb,#B4442E 45%,var(--line));background:var(--surface);background:color-mix(in srgb,#B4442E 6%,var(--surface))}
-.cbox.mine .lbl{color:#B4442E}
-.cbox.good{border-color:var(--fun);border-color:color-mix(in srgb,var(--fun) 55%,var(--line));background:var(--surface);background:color-mix(in srgb,var(--fun) 8%,var(--surface))}
+.cbox.mine{border-color:#C0392B;border-color:color-mix(in srgb,#C0392B 45%,var(--line));background:var(--surface);background:color-mix(in srgb,#C0392B 6%,var(--surface))}
+.cbox.mine .lbl{color:#C0392B}
+.cbox.good{border-color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,var(--line));background:var(--surface);background:color-mix(in srgb,var(--ok) 8%,var(--surface))}
 .cbox.good .lbl{color:var(--okText)}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme=light]) .cbox.mine .lbl{color:#FF8A70}
@@ -365,7 +366,7 @@ body.care .compare{grid-template-columns:1fr}
 .bdg{font-size:.75em;font-weight:700;color:var(--mute);position:relative}
 .bdg svg{display:block;width:100%;max-width:64px;height:auto;margin:0 auto 4px}
 .bdg.got{color:var(--ink)}
-.bdg .new{position:absolute;top:-4px;right:2px;background:#A4541D;color:#fff;border-radius:99px;font-size:.85em;padding:0 6px;font-weight:900}
+.bdg .new{position:absolute;top:-4px;right:2px;background:#B04A18;color:#fff;border-radius:99px;font-size:.85em;padding:0 6px;font-weight:900}
 .anim .bdg.isnew svg{animation:popin .6s cubic-bezier(.3,1.6,.5,1)}
 .learned{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .learned li{display:flex;gap:10px;align-items:flex-start;background:var(--warnBg);border-radius:14px;padding:10px 12px}
@@ -373,7 +374,7 @@ body.care .compare{grid-template-columns:1fr}
 .sc-foot{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;align-items:center;font-size:.75em;color:var(--mute);border-top:1px dashed var(--line);padding:10px 18px}
 .resq{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .resq span{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:3px 10px;font-size:.8em;font-weight:700}
-.resq .y{background:var(--surface);background:color-mix(in srgb,var(--fun) 14%,var(--surface));color:var(--okText)}
+.resq .y{background:var(--surface);background:color-mix(in srgb,var(--ok) 14%,var(--surface));color:var(--okText)}
 .resq .n{background:var(--warnBg);color:var(--careText)}
 
 /* ---------- modal (P08 / confirm) ---------- */
@@ -385,12 +386,15 @@ body.care .compare{grid-template-columns:1fr}
 .dialog .di{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--warnBg);color:var(--careText)}
 .dialog h2{font-size:1.35em;font-weight:900}
 .dialog p{color:var(--mute);margin-top:8px}
+.homecta{position:sticky;z-index:15;bottom:calc(65px + env(safe-area-inset-bottom,0px) + 8px);margin-top:-8px;padding:8px 0;background:var(--bg);box-shadow:0 -10px 12px -6px var(--bg)}
+.homecta .textlink{margin-top:4px}
+/* 首頁主要按鈕固定在導覽列上方（拇指區），不會被導覽列蓋住 */
 .tomorrow{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--okText);font-weight:700;min-height:48px}
 .dialog .acts{display:grid;gap:10px;margin-top:20px}
 /* 取消類用文字連結，和主要、次要按鈕分出層級；點擊範圍仍保留 48px 高 */
 .novoice{display:flex;gap:8px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--warnBg);color:var(--ink);font-size:.92em;margin-bottom:12px}.novoice svg{flex:none;color:var(--careText);margin-top:3px}
 .textlink{min-height:48px;width:100%;background:none;border:0;color:var(--actText);font-weight:700;font-size:1em;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.btn.danger{background:var(--surface);color:#B4442E;border:2px solid #B4442E;border:2px solid color-mix(in srgb,#B4442E 40%,var(--line))}
+.btn.danger{background:var(--surface);color:#C0392B;border:2px solid #C0392B;border:2px solid color-mix(in srgb,#C0392B 40%,var(--line))}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme=light]) .btn.danger{color:#FF8A70}
 :root:not([data-theme=light]) .fbhead .reason{color:#FF8A70}
@@ -468,7 +472,7 @@ h1:focus,.title:focus,h2:focus{outline:none}
   .deskside b{display:block;margin-top:14px;font-size:1.05em}
   .deskside span{display:block;font-size:.85em;color:var(--mute);margin-top:4px;line-height:1.5}
   .deskleft{display:block;position:fixed;top:50%;transform:translateY(-50%);left:auto;right:calc(50% + 300px);width:240px;text-align:right}
-  .deskleft .word{font-size:2em;color:var(--okText)}
+  .deskleft .word{font-size:2em;color:var(--careText)}
   .deskleft .word small{color:var(--ink);opacity:.8}
   .deskleft p{margin-top:12px;color:var(--mute);line-height:1.6}
 }
@@ -546,7 +550,7 @@ const isCare = () => S.mode === 'care';
 
 /* ============ icons (inline SVG, no emoji) ============ */
 const I = {
-  shield:(s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 5 7v8c0 7 4.7 12 11 14 6.3-2 11-7 11-14V7L16 3Z" fill="#C5E03D"/><path d="m11 16 3.6 3.6L21.5 12" fill="none" stroke="#1F4D45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  shield:(s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 5 7v8c0 7 4.7 12 11 14 6.3-2 11-7 11-14V7L16 3Z" fill="#F2A66E"/><path d="m11 16 3.6 3.6L21.5 12" fill="none" stroke="#1B2A3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   bolt:(s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="currentColor"/></svg>`,
   leaf:(s=28)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16Z"/><path d="M5 21 14 12"/></svg>`,
   check:(s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>`,
@@ -706,7 +710,7 @@ function applyMode(){
   else delete document.documentElement.dataset.theme;
   const base = isCare() ? 1.375 : 1.125; // 內文：趣味 18px、安心 22px
   document.body.style.setProperty('--fs', String(base + (S.scale || 0) * 0.125));
-  document.querySelector('meta[name=theme-color]').content = '#1F4D45';
+  document.querySelector('meta[name=theme-color]').content = '#1B2A3A';
 }
 function setMode(m){ S.mode = m; S.scale = 0; save(); applyMode(); }
 
@@ -781,7 +785,7 @@ function viewHome(){
   const ds = dailyState();
   const care = isCare();
   return `
-  <header class="hero"><svg class="deco" width="120" height="120" viewBox="0 0 24 24" aria-hidden="true" fill="#C5E03D"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>
+  <header class="hero"><svg class="deco" width="120" height="120" viewBox="0 0 24 24" aria-hidden="true" fill="#F2A66E"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></svg>
     <div class="in">
     <div class="brandrow">${I.shield(36)}<div class="word">SCAMWISE<small>識詐日常</small></div></div>
     <p class="tagline">每天 1 分鐘，練出你的防詐判斷力</p>
@@ -801,20 +805,20 @@ function viewHome(){
           ${ds.finished ? `<p class="donebadge" style="margin-top:6px">${I.check(18)} 今日已完成${ds.correct === 3 ? '，3 題全對' : `，答對 ${ds.correct} 題`}</p>${ds.correct === 3 ? `<p class="sub" style="margin-top:4px">明天再來挑戰</p>` : ''}` : ''}
         </div>
       </div>
-      <div style="margin-top:16px">
+    </section>
+    <div class="homecta">
         ${ds.finished
           ? (ds.correct < 3 && S.wrong.length
             ? `<button class="btn primary" data-nav="review">${I.book()} 複習錯題（${S.wrong.length} 題）</button><button class="textlink" data-act="free">再練 3 題（自由練習）</button>`
             : `<button class="btn ghost" data-act="free">${I.shuffle()} 再練 3 題（自由練習）</button>`)
           : `<button class="btn primary" data-act="daily">${ds.done ? '繼續今日挑戰' : '開始今日挑戰'} ${I.arrow()}</button>`}
-      </div>
-    </section>
+    </div>
     ${care
       ? `<div class="chips"><span class="chip">${I.textBig(16)} 大字</span><span class="chip">${I.speaker(16)} 可朗讀</span><span class="chip">${I.check(16)} 不限時間</span></div>`
       : `<div class="stats">
-          <div class="stat" style="color:var(--okText)">${I.star()}<b style="color:var(--ink)">${S.points}</b><span>積分</span></div>
+          <div class="stat" style="color:var(--careText)">${I.star()}<b style="color:var(--ink)">${S.points}</b><span>積分</span></div>
           <div class="stat" style="color:var(--care)">${I.flame()}<b style="color:var(--ink)">${S.streak}</b><span>連續天數</span></div>
-          <div class="stat" style="color:var(--okText)">${I.medal()}<b style="color:var(--ink)">${S.badges.length}/4</b><span>徽章</span></div>
+          <div class="stat" style="color:var(--careText)">${I.medal()}<b style="color:var(--ink)">${S.badges.length}/4</b><span>徽章</span></div>
         </div>`}
     ${ds.finished ? '' : `<button class="card row" data-nav="review" style="padding:14px 16px">
       <span class="ico" style="background:var(--warnBg);color:var(--careText)">${I.book()}</span>
@@ -990,7 +994,7 @@ const BADGES = [
   { id:'hundred', name:'百分好手', desc:'累積 100 分' },
 ];
 function badgeSVG(id, got){
-  const bg = got ? '#1F4D45' : 'var(--surface2)', ac = got ? '#C5E03D' : 'var(--line)', dt = got ? '#1F4D45' : 'var(--surface2)', rim = got ? '#11806E' : 'var(--line)';
+  const bg = got ? '#1B2A3A' : 'var(--surface2)', ac = got ? '#F2A66E' : 'var(--line)', dt = got ? '#1B2A3A' : 'var(--surface2)', rim = got ? '#B04A18' : 'var(--line)';
   const f = c => `style="fill:${c}"`, s = (c, w) => `style="fill:none;stroke:${c};stroke-width:${w};stroke-linecap:round;stroke-linejoin:round"`;
   let inner = '';
   if (id === 'rookie') inner = `<path d="M32 14 18 19v10c0 9 6 15.5 14 18 8-2.5 14-9 14-18V19L32 14Z" ${f(ac)}/><path d="M32 40V29" ${s(dt,3)}/><path d="M32 31c-5 0-7-3-7-7 5 0 7 3 7 7Zm0-2c0-4 2-7 7-7 0 4-2 7-7 7Z" ${f(dt)}/>`;
