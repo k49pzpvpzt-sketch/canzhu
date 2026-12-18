@@ -31,7 +31,7 @@
   --okText:#0D6B5C; --careText:#A4541D; --warnBg:#FCF1E8;
   --shadow:0 1px 2px rgba(16,40,35,.06),0 6px 20px rgba(16,40,35,.07); --deskBg:#DCE5E1;
   --act:var(--fun); --actText:var(--okText);
-  --fs:1; --btnH:56px; --lh:1.6; --radius:18px;
+  --fs:1.125; --btnH:56px; --lh:1.7; --radius:18px;
 }
 @media (prefers-color-scheme:dark){
 :root:not([data-theme=light]){
@@ -317,6 +317,7 @@ body.care .opt .k{width:40px;height:40px}
 .fbhead h1{font-size:1.9em;font-weight:900}
 .fbhead.ok h1{color:var(--okText)} .fbhead.no h1{color:var(--careText)}
 .fbhead p{color:var(--mute);margin-top:4px}
+.fbhead .reason{color:#B4442E;font-weight:700;font-size:1.1em;margin-top:6px}
 .pts{display:inline-flex;align-items:baseline;gap:6px;margin-top:12px;background:var(--surface);background:color-mix(in srgb,var(--fun) 12%,var(--surface));color:var(--okText);border-radius:99px;padding:6px 16px;font-weight:900}
 .pts b{font-size:1.6em;font-variant-numeric:tabular-nums}
 .anim .pts b{display:inline-block;animation:jump .5s ease-out}
@@ -384,14 +385,18 @@ body.care .compare{grid-template-columns:1fr}
 .dialog .di{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--warnBg);color:var(--careText)}
 .dialog h2{font-size:1.35em;font-weight:900}
 .dialog p{color:var(--mute);margin-top:8px}
+.tomorrow{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--okText);font-weight:700;min-height:48px}
 .dialog .acts{display:grid;gap:10px;margin-top:20px}
 /* 取消類用文字連結，和主要、次要按鈕分出層級；點擊範圍仍保留 48px 高 */
+.novoice{display:flex;gap:8px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--warnBg);color:var(--ink);font-size:.92em;margin-bottom:12px}.novoice svg{flex:none;color:var(--careText);margin-top:3px}
 .textlink{min-height:48px;width:100%;background:none;border:0;color:var(--actText);font-weight:700;font-size:1em;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .btn.danger{background:var(--surface);color:#B4442E;border:2px solid #B4442E;border:2px solid color-mix(in srgb,#B4442E 40%,var(--line))}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme=light]) .btn.danger{color:#FF8A70}
+:root:not([data-theme=light]) .fbhead .reason{color:#FF8A70}
 }
 :root[data-theme=dark] .btn.danger{color:#FF8A70}
+:root[data-theme=dark] .fbhead .reason{color:#FF8A70}
 
 /* ---------- P07 review ---------- */
 .pagehead{padding:calc(22px + env(safe-area-inset-top,0px)) 20px 18px;background:var(--brand);color:#fff}
@@ -699,7 +704,7 @@ function applyMode(){
   document.body.classList.toggle('rm', !!S.reduceMotion);
   if (S.theme === 'light' || S.theme === 'dark') document.documentElement.dataset.theme = S.theme;
   else delete document.documentElement.dataset.theme;
-  const base = isCare() ? 1.375 : 1;
+  const base = isCare() ? 1.375 : 1.125; // 內文：趣味 18px、安心 22px
   document.body.style.setProperty('--fs', String(base + (S.scale || 0) * 0.125));
   document.querySelector('meta[name=theme-color]').content = '#1F4D45';
 }
@@ -793,12 +798,14 @@ function viewHome(){
         <div>
           <h2 id="dh">每日挑戰</h2>
           <p class="sub">今天 3 題，約 1 分鐘${care ? '，不限時間' : ''}</p>
-          ${ds.finished ? `<p class="donebadge" style="margin-top:6px">${I.check(18)} 今日已完成，答對 ${ds.correct} 題</p>` : ''}
+          ${ds.finished ? `<p class="donebadge" style="margin-top:6px">${I.check(18)} 今日已完成${ds.correct === 3 ? '，3 題全對' : `，答對 ${ds.correct} 題`}</p>${ds.correct === 3 ? `<p class="sub" style="margin-top:4px">明天再來挑戰</p>` : ''}` : ''}
         </div>
       </div>
       <div style="margin-top:16px">
         ${ds.finished
-          ? `<button class="btn ghost" data-act="free">${I.shuffle()} 再練 3 題（自由練習）</button>`
+          ? (ds.correct < 3 && S.wrong.length
+            ? `<button class="btn primary" data-nav="review">${I.book()} 複習錯題（${S.wrong.length} 題）</button><button class="textlink" data-act="free">再練 3 題（自由練習）</button>`
+            : `<button class="btn ghost" data-act="free">${I.shuffle()} 再練 3 題（自由練習）</button>`)
           : `<button class="btn primary" data-act="daily">${ds.done ? '繼續今日挑戰' : '開始今日挑戰'} ${I.arrow()}</button>`}
       </div>
     </section>
@@ -809,11 +816,11 @@ function viewHome(){
           <div class="stat" style="color:var(--care)">${I.flame()}<b style="color:var(--ink)">${S.streak}</b><span>連續天數</span></div>
           <div class="stat" style="color:var(--okText)">${I.medal()}<b style="color:var(--ink)">${S.badges.length}/4</b><span>徽章</span></div>
         </div>`}
-    <button class="card row" data-nav="review" style="padding:14px 16px">
+    ${ds.finished ? '' : `<button class="card row" data-nav="review" style="padding:14px 16px">
       <span class="ico" style="background:var(--warnBg);color:var(--careText)">${I.book()}</span>
       <span class="t"><b>錯題複習</b><span>${S.wrong.length ? '把答錯的題目再練一次' : '目前沒有錯題，很棒！'}</span></span>
       ${S.wrong.length ? `<span class="count">${S.wrong.length}</span>` : ''}${I.chevR()}
-    </button>
+    </button>`}
     ${!ds.finished ? `<button class="card row" data-act="free" style="padding:14px 16px">
       <span class="ico" style="background:var(--surface2);color:var(--actText)">${I.shuffle()}</span>
       <span class="t"><b>自由練習</b><span>隨機 3 題，不計入每日挑戰</span></span>${I.chevR()}
@@ -859,7 +866,7 @@ function viewQuiz(){
     ${q.情境 ? `<div class="scene">${I.info(20)}<p><b>情境：</b>${esc(q.情境)}</p></div>` : ''}
     ${renderMock(q)}
     <p class="fake">範例訊息，名稱、號碼與網址皆為虛構</p>
-    <div class="ask"><h2>你會怎麼做？</h2>${care && canSpeak ? `<button class="iconbtn" style="background:var(--warnBg);color:var(--careText)" data-act="speak">${I.speaker()} 朗讀</button>` : ''}</div>
+    <div class="ask"><h2>你會怎麼做？</h2>${care && canSpeak ? `<button class="iconbtn" style="background:var(--warnBg);color:var(--careText)" data-act="speak">${I.speaker()} 朗讀</button>` : ''}</div>${care && !canSpeak ? `<p class="novoice" role="note">${I.speaker(20)} ${NO_VOICE}</p>` : ''}
     <div class="opts" ${care ? 'role="radiogroup" aria-label="處理方式"' : ''}>${order.map((oi, k) => `<button class="opt" data-opt="${oi}" ${care ? 'role="radio" aria-checked="false"' : ''}><span class="k">${keys[k]}</span><span>${esc(q.選項[oi].文字)}</span></button>`).join('')}</div>
     <p class="kbd">電腦上可以按 <b>A</b> <b>B</b> <b>C</b> 選擇${care ? '，再按 <b>Enter</b> 送出' : ''}</p>
     ${care ? `<div class="confirmbar"><button class="btn primary" data-act="confirm" disabled>先點選上面一個做法</button><p class="mute">選好後按「送出」才會看到解析，可以先改選。</p></div>` : ''}
@@ -924,6 +931,7 @@ function speakFeedback(){
   setVoiceBtn(true);
   speak(feedbackScript(res, q), () => setVoiceBtn(false));
 }
+const NO_VOICE = '目前無法播放語音，請調高音量或改看文字';
 const canSpeak = (() => { try{ return 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function'; }catch(e){ return false; } })();
 /* 朗讀用文字：畫面不變，只改送給語音的文字。
    手機朗讀看到一串數字會當成「數量」唸（165 → 一百六十五），所以：
@@ -964,13 +972,14 @@ function speechText(t){
 function speak(text, onDone){
   text = speechText(text);
   try{
-    if (!canSpeak) { toast('這個瀏覽器不支援朗讀'); if (onDone) onDone(); return; }
+    if (!canSpeak) { toast(NO_VOICE); if (onDone) onDone(); return; }
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'zh-TW'; u.rate = 0.9;
-    if (onDone){ u.onend = onDone; u.onerror = onDone; }
+    u.onend = () => { if (onDone) onDone(); };
+    u.onerror = e => { if (e && (e.error === 'interrupted' || e.error === 'canceled')) { if (onDone) onDone(); return; } toast(NO_VOICE); if (onDone) onDone(); };
     speechSynthesis.speak(u);
-  }catch(e){ toast('朗讀功能暫時無法使用'); if (onDone) onDone(); }
+  }catch(e){ toast(NO_VOICE); if (onDone) onDone(); }
 }
 
 /* ============ badges (each has its own SVG) ============ */
@@ -1110,8 +1119,8 @@ function viewFeedback(){
     ${q.情境 ? `<div class="scene">${I.info(20)}<p><b>情境：</b>${esc(q.情境)}</p></div>` : ''}${renderMock(q, true)}</section>`;
   // 語音解說：用手機內建朗讀唸出「為什麼」與查證步驟；不支援朗讀的瀏覽器整塊不顯示
   const secs = Math.max(10, Math.round(feedbackScript(res, q).length / 4.2 / 5) * 5);
-  const voice = canSpeak ? `<section class="voice sec"><div class="vi">${I.speaker(26)}</div><div class="vt"><h3>語音解說</h3><p>唸出為什麼、怎麼查證，約 ${secs} 秒</p></div>
-    <button class="btn vbtn" data-act="voice" aria-pressed="false"><span class="vl">播放語音解說</span></button></section>` : '';
+  const voice = !canSpeak ? `<p class="novoice sec" role="note">${I.speaker(20)} ${NO_VOICE}</p>` : `<section class="voice sec"><div class="vi">${I.speaker(26)}</div><div class="vt"><h3>語音解說</h3><p>唸出為什麼、怎麼查證，約 ${secs} 秒</p></div>
+    <button class="btn vbtn" data-act="voice" aria-pressed="false"><span class="vl">播放語音解說</span></button></section>`;
   const nextBtn = `<div class="foot-actions"><button class="btn primary" data-act="next">${last ? '看今天的結果' : '下一題'} ${I.arrow()}</button></div>`;
   if (res.ok){
     return `${qHeader('fb')}<main style="padding-top:0">
@@ -1127,8 +1136,8 @@ function viewFeedback(){
   }
   const mine = res.timeout ? '時間到，沒有作答' : q.選項[res.chosen].文字;
   return `${qHeader('fb')}<main style="padding-top:0">
-    <div class="fbhead no" role="status"><div class="circle"><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg></div>
-      <h1>再想一下</h1><p>${res.timeout ? '時間到了，沒關係，一起看看怎麼做比較安全。' : '這種訊息很容易讓人上當，一起看看怎麼做比較安全。'}</p></div>
+    <div class="fbhead no" role="status"><div class="circle">${I.close(46)}</div>
+      <h1>${res.timeout ? '時間到了' : '答錯了'}</h1><p class="reason">${esc(verdict(q))}。</p><p>${res.timeout ? '沒關係，' : ''}一起看看怎麼做比較安全。</p></div>
     ${care ? voice : ''}
     <div class="compare sec">
       <div class="cbox mine"><div class="lbl">${I.close(16)} 你的選擇</div><p>${esc(mine)}</p></div>
@@ -1141,6 +1150,14 @@ function viewFeedback(){
     <p class="src sec">${I.book(18)}<span>資料來源：${esc(q.資料來源)}</span></p>
     <div class="added sec">${I.book(18)} ${R.kind === 'review' ? '仍保留在錯題複習，之後再練一次' : '已加入錯題複習'}</div>
     ${nextBtn}</main>`;
+}
+
+/* 答錯時用一句話說出原因，例如「這是假冒物流的詐騙簡訊」 */
+const SCAM_NAME = { 假冒銀行:'假冒銀行的詐騙', 網購:'網購詐騙', 票券:'票券詐騙', 求職:'求職詐騙', 物流:'假冒物流的詐騙', 親友借錢:'冒充親友借錢的詐騙', 假檢警:'假冒檢警的詐騙', 投資:'投資詐騙', 中獎:'假中獎詐騙' };
+const CH_NOUN = { 簡訊:'簡訊', 來電:'電話', LINE:' LINE 訊息', 'LINE 群組':' LINE 群組訊息', 社群私訊:'私訊', Email:'郵件' };
+function verdict(q){
+  if ((q.警訊 || []).length) return `這是${SCAM_NAME[q.類型] || '詐騙'}${CH_NOUN[q.管道] || '訊息'}`;
+  return q.為什麼.split(/[：，。]/)[0]; // 真的通知：說明它其實是真的，要用對的方式處理
 }
 
 /* ============ P06 result card ============ */
@@ -1171,7 +1188,9 @@ function viewDone(){
     </article>
     <div class="stack" style="margin-top:16px">
       <button class="btn primary" data-act="share">${I.share()} 分享給親友</button>
-      ${S.wrong.length ? `<button class="btn ghost" data-nav="review">${I.book()} 錯題複習（${S.wrong.length} 題）</button>` : ''}
+      ${correct === total
+        ? (R.kind === 'daily' ? `<p class="tomorrow">${I.check(18)} 全部答對，明天再來挑戰</p>` : '')
+        : S.wrong.length ? `<button class="btn ghost" data-nav="review">${I.book()} 錯題複習（${S.wrong.length} 題）</button>` : ''}
       <button class="btn ghost" data-act="home">${I.home()} 回首頁</button>
     </div>
   </main>`;
