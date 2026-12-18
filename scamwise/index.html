@@ -65,7 +65,7 @@ p{margin:0}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:var(--btnH);padding:10px 20px;border-radius:8px;font-weight:700;font-size:1.05em;text-align:center;transition:transform .12s}
 .btn:active{transform:scale(.98)}
 .btn.primary{background:var(--act);color:#fff;box-shadow:0 6px 16px rgba(27,42,58,.18);box-shadow:0 6px 16px color-mix(in srgb,var(--act) 30%,transparent)}
-.btn.ghost{background:var(--surface);color:var(--actText);border:2px solid var(--act);border:2px solid color-mix(in srgb,var(--act) 35%,var(--line))}
+.btn.ghost{background:var(--surface);color:var(--ink);border:2px solid var(--mute)}
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:48px;min-height:48px;border-radius:12px;padding:0 10px;font-weight:700;font-size:.9em}
 
 /* ---------- brand hero ---------- */
@@ -80,14 +80,12 @@ p{margin:0}
 .word small{display:block;color:#fff;font-size:.45em;letter-spacing:.12em;font-weight:500;margin-top:5px;opacity:.9}
 .tagline{margin-top:14px;font-size:1.1em;font-weight:700;text-wrap:balance}
 .tip{margin-top:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px;font-size:.93em}
-.tip b{display:block;color:var(--lime);font-weight:700;font-size:.85em;letter-spacing:.04em}
+.tip b{display:block;color:#C9D3DD;font-weight:700;font-size:.85em;letter-spacing:.04em}
 
 /* ---------- mode switch ---------- */
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface2);border-radius:14px;padding:4px;gap:8px;margin-top:-2px}
 .seg button{min-height:48px;border-radius:11px;font-weight:700;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:6px;font-size:.95em}
 .seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
-.seg button[aria-pressed=true].fun{color:var(--careText)}
-.seg button[aria-pressed=true].care{color:var(--careText)}
 
 /* ---------- cards ---------- */
 .card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
@@ -113,10 +111,10 @@ body.care .ring{width:104px;height:104px}
 .row .t b{display:block;font-weight:700}
 .row .t span{font-size:.88em;color:var(--mute)}
 .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
-.count{background:#B04A18;color:#fff;border-radius:99px;min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;font-weight:900;font-size:.85em}
+.count{background:var(--ink);color:var(--bg);border-radius:99px;min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;font-weight:900;font-size:.85em}
 .trust{display:flex;gap:12px;align-items:flex-start;font-size:.9em;padding:14px 16px;border-radius:16px;background:var(--surface);border:1.5px dashed var(--line)}
-.hotline{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--warnBg);color:var(--ink);text-decoration:none;border:1.5px solid var(--care);border:1.5px solid color-mix(in srgb,var(--care) 40%,transparent)}
-.hotline .big{font-size:1.6em;font-weight:900;color:var(--careText);line-height:1}
+.hotline{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--surface);color:var(--ink);text-decoration:none;border:1.5px solid var(--line)}
+.hotline .big{font-size:1.6em;font-weight:900;color:var(--ink);line-height:1}
 .hotline .t{flex:1;font-size:.9em}
 
 /* ---------- bottom nav ---------- */
@@ -125,7 +123,7 @@ body.care .ring{width:104px;height:104px}
 .nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;font-size:.8em;font-weight:700;color:var(--mute);position:relative}
 .nav button[aria-current=page]{color:var(--actText)}
 .nav button[aria-current=page]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--act)}
-.nav .dot{position:absolute;top:8px;left:calc(50% + 8px);background:#B04A18;color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.nav .dot{position:absolute;top:8px;left:calc(50% + 8px);background:var(--ink);color:var(--bg);font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
 
 /* ---------- P02 mode select ---------- */
 .ms-hero{padding:calc(36px + env(safe-area-inset-top,0px)) 22px 34px}
@@ -133,7 +131,7 @@ body.care .ring{width:104px;height:104px}
 .ms-hero p{opacity:.92;margin-top:8px}
 .modecard{display:block;width:100%;text-align:left;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:20px;border:2.5px solid transparent;position:relative;overflow:hidden}
 .modecard{background-image:radial-gradient(circle at 100% 0,transparent 0 70px,transparent 71px);background-image:radial-gradient(circle at 100% 0,color-mix(in srgb,currentColor 8%,transparent) 0 70px,transparent 71px)}
-.modecard.fun{color:var(--careText)} .modecard.care{color:var(--careText)}
+.modecard.fun,.modecard.care{color:var(--ink)}
 .modecard:hover,.modecard:focus-visible{border-color:currentColor}
 .modecard .head{display:flex;align-items:center;gap:14px}
 .modecard .badge{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff}
@@ -161,9 +159,9 @@ body.care .ring{width:104px;height:104px}
 .timer b{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-variant-numeric:tabular-nums}
 .timer.low b{color:#C2402B}
 .tools{display:flex;gap:6px}
-.tools .iconbtn{background:var(--surface);box-shadow:var(--shadow);color:var(--careText)}
+.tools .iconbtn{background:var(--surface);box-shadow:var(--shadow);color:var(--ink)}
 .qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px}
-.scene{display:flex;gap:10px;align-items:flex-start;background:var(--warnBg);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:.95em}
+.scene{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:.95em}
 .ask{display:flex;align-items:center;gap:10px;margin:20px 0 12px}
 .ask h2{font-size:1.3em;font-weight:900;flex:1}
 .opts{display:grid;gap:12px}
@@ -330,7 +328,7 @@ body.care .opt .k{width:40px;height:40px}
 .why{line-height:var(--lh)}
 .steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
 .steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}
-.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--act);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.85em;margin-top:.1em}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900;font-size:.85em;margin-top:.1em}
 body.care .steps li::before{width:34px;height:34px}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 body.care .compare{grid-template-columns:1fr}
@@ -345,7 +343,7 @@ body.care .compare{grid-template-columns:1fr}
 }
 :root[data-theme=dark] .cbox.mine .lbl{color:#FF8A70}
 .src{display:flex;gap:8px;align-items:flex-start;font-size:.85em;color:var(--mute)}
-.added{display:flex;align-items:center;gap:8px;justify-content:center;font-weight:700;color:var(--careText);background:var(--warnBg);border-radius:14px;padding:10px}
+.added{display:flex;align-items:center;gap:8px;justify-content:center;font-weight:700;color:var(--ink);background:var(--surface2);border-radius:14px;padding:10px}
 .foot-actions{position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%);margin-top:6px}
 
 /* ---------- P06 score card ---------- */
@@ -370,13 +368,13 @@ body.care .compare{grid-template-columns:1fr}
 .bdg .new{position:absolute;top:-4px;right:2px;background:#B04A18;color:#fff;border-radius:99px;font-size:.85em;padding:0 6px;font-weight:900}
 .anim .bdg.isnew svg{animation:popin .6s cubic-bezier(.3,1.6,.5,1)}
 .learned{margin:0;padding:0;list-style:none;display:grid;gap:10px}
-.learned li{display:flex;gap:10px;align-items:flex-start;background:var(--warnBg);border-radius:14px;padding:10px 12px}
-.learned li svg{color:var(--careText);margin-top:.25em}
+.learned li{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border-radius:14px;padding:10px 12px}
+.learned li svg{color:var(--okText);margin-top:.25em}
 .sc-foot{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;align-items:center;font-size:.75em;color:var(--mute);border-top:1px dashed var(--line);padding:10px 18px}
 .resq{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .resq span{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:3px 10px;font-size:.8em;font-weight:700}
 .resq .y{background:var(--surface);background:color-mix(in srgb,var(--ok) 14%,var(--surface));color:var(--okText)}
-.resq .n{background:var(--warnBg);color:var(--careText)}
+.resq .n{background:var(--surface2);color:var(--ink)}
 
 /* ---------- modal (P08 / confirm) ---------- */
 .scrim{position:fixed;inset:0;z-index:80;background:rgba(10,20,18,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
@@ -384,7 +382,7 @@ body.care .compare{grid-template-columns:1fr}
 .dialog{width:100%;max-width:440px;background:var(--surface);border-radius:24px;padding:24px 20px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 20px 50px rgba(0,0,0,.3);text-align:center}
 .anim .dialog{animation:up .3s ease-out}
 @keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
-.dialog .di{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--warnBg);color:var(--careText)}
+.dialog .di{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--surface2);color:var(--ink)}
 .dialog h2{font-size:1.35em;font-weight:900}
 .dialog p{color:var(--mute);margin-top:8px}
 .homecta{position:sticky;z-index:15;bottom:calc(65px + env(safe-area-inset-bottom,0px) + 8px);margin-top:-8px;padding:8px 0;background:var(--bg);box-shadow:0 -10px 12px -6px var(--bg)}
@@ -422,10 +420,10 @@ body.care .wq .btn{min-height:56px}
 .set h3{font-size:1.05em;font-weight:900;margin-bottom:10px}
 .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .themes button{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.2;font-size:.9em;color:var(--mute)}
-.themes button[aria-pressed=true]{border-color:var(--act);color:var(--actText);background:var(--surface);background:color-mix(in srgb,var(--act) 8%,var(--surface))}
+.themes button[aria-pressed=true],.sizes button[aria-pressed=true]{border:3px solid var(--ink);color:var(--ink);background:var(--surface);position:relative}
+.themes button[aria-pressed=true]::after,.sizes button[aria-pressed=true]::after{content:"✓";position:absolute;top:-9px;right:-9px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;line-height:22px;text-align:center;font-weight:900}
 .sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sizes button{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
-.sizes button[aria-pressed=true]{border-color:var(--act);color:var(--actText);background:var(--surface);background:color-mix(in srgb,var(--act) 8%,var(--surface))}
 .switch{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px}
 .switch .t{flex:1}
 .switch .t span{display:block;font-size:.85em;color:var(--mute)}
@@ -481,11 +479,11 @@ h1:focus,.title:focus,h2:focus{outline:none}
 /* ---------- 分享預覽 ---------- */
 .sharebox{white-space:pre-wrap;text-align:left;background:var(--surface2);border-radius:14px;padding:12px 14px;margin:14px 0 0;font:inherit;font-size:.9em;line-height:1.6;max-height:40vh;overflow:auto}
 .howto{margin:10px 0 0;padding-left:1.2em;display:grid;gap:6px}
-.voice{display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:center;padding:16px;border-radius:var(--radius);background:var(--warnBg);border:1.5px solid var(--care);border:1.5px solid color-mix(in srgb,var(--care) 35%,var(--line))}
-.voice .vi{width:48px;height:48px;border-radius:50%;background:var(--care);color:#fff;display:grid;place-items:center}
+.voice{display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:center;padding:16px;border-radius:var(--radius);background:var(--surface);border:1.5px solid var(--line)}
+.voice .vi{width:48px;height:48px;border-radius:50%;background:var(--surface2);color:var(--ink);display:grid;place-items:center}
 .voice h3{font-size:1.05em;color:var(--ink)}.voice p{font-size:.88em;color:var(--mute)}
-.voice .vbtn{grid-column:1/-1;background:var(--surface);color:var(--careText);border:2px solid var(--care);min-height:var(--btnH)}
-.voice .vbtn.on{background:var(--careText);color:var(--surface);border-color:var(--careText)}
+.voice .vbtn{grid-column:1/-1;background:var(--surface);color:var(--ink);border:2px solid var(--mute);min-height:var(--btnH)}
+.voice .vbtn.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 
 /* ---------- misc ---------- */
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1F2937;color:#fff;padding:10px 16px;border-radius:12px;font-size:.9em;z-index:50;max-width:90vw;box-shadow:var(--shadow)}
@@ -817,21 +815,21 @@ function viewHome(){
     ${care
       ? `<div class="chips"><span class="chip">${I.textBig(16)} 大字</span><span class="chip">${I.speaker(16)} 可朗讀</span><span class="chip">${I.check(16)} 不限時間</span></div>`
       : `<div class="stats">
-          <div class="stat" style="color:var(--careText)">${I.star()}<b style="color:var(--ink)">${S.points}</b><span>積分</span></div>
-          <div class="stat" style="color:var(--care)">${I.flame()}<b style="color:var(--ink)">${S.streak}</b><span>連續天數</span></div>
-          <div class="stat" style="color:var(--careText)">${I.medal()}<b style="color:var(--ink)">${S.badges.length}/4</b><span>徽章</span></div>
+          <div class="stat" style="color:var(--mute)">${I.star()}<b style="color:var(--ink)">${S.points}</b><span>積分</span></div>
+          <div class="stat" style="color:var(--mute)">${I.flame()}<b style="color:var(--ink)">${S.streak}</b><span>連續天數</span></div>
+          <div class="stat" style="color:var(--mute)">${I.medal()}<b style="color:var(--ink)">${S.badges.length}/4</b><span>徽章</span></div>
         </div>`}
     ${ds.finished ? '' : `<button class="card row" data-nav="review" style="padding:14px 16px">
-      <span class="ico" style="background:var(--warnBg);color:var(--careText)">${I.book()}</span>
+      <span class="ico" style="background:var(--surface2);color:var(--ink)">${I.book()}</span>
       <span class="t"><b>錯題複習</b><span>${S.wrong.length ? '把答錯的題目再練一次' : '目前沒有錯題，很棒！'}</span></span>
       ${S.wrong.length ? `<span class="count">${S.wrong.length}</span>` : ''}${I.chevR()}
     </button>`}
     ${!ds.finished ? `<button class="card row" data-act="free" style="padding:14px 16px">
-      <span class="ico" style="background:var(--surface2);color:var(--actText)">${I.shuffle()}</span>
+      <span class="ico" style="background:var(--surface2);color:var(--ink)">${I.shuffle()}</span>
       <span class="t"><b>自由練習</b><span>隨機 3 題，不計入每日挑戰</span></span>${I.chevR()}
     </button>` : ''}
     <div class="trust">${I.lock(22)}<p><b>本 App 不會要求你提供密碼、驗證碼或先付款領獎。</b><br><span class="mute">題目中的公司、電話、網址都是虛構範例。</span></p></div>
-    <a class="hotline" href="tel:165"><span class="ico" style="background:var(--care);color:#fff">${I.phone()}</span><span class="t"><b>收到可疑訊息？</b><br>撥打反詐騙諮詢專線</span><span class="big">165</span></a>
+    <a class="hotline" href="tel:165"><span class="ico" style="background:var(--surface2);color:var(--ink)">${I.phone()}</span><span class="t"><b>收到可疑訊息？</b><br>撥打反詐騙諮詢專線</span><span class="big">165</span></a>
   </main>`;
 }
 
@@ -871,7 +869,7 @@ function viewQuiz(){
     ${q.情境 ? `<div class="scene">${I.info(20)}<p><b>情境：</b>${esc(q.情境)}</p></div>` : ''}
     ${renderMock(q)}
     <p class="fake">範例訊息，名稱、號碼與網址皆為虛構</p>
-    <div class="ask"><h2>你會怎麼做？</h2>${care && canSpeak ? `<button class="iconbtn" style="background:var(--warnBg);color:var(--careText)" data-act="speak">${I.speaker()} 朗讀</button>` : ''}</div>${care && !canSpeak ? `<p class="novoice" role="note">${I.speaker(20)} ${NO_VOICE}</p>` : ''}
+    <div class="ask"><h2>你會怎麼做？</h2>${care && canSpeak ? `<button class="iconbtn" style="background:var(--surface2);color:var(--ink)" data-act="speak">${I.speaker()} 朗讀</button>` : ''}</div>${care && !canSpeak ? `<p class="novoice" role="note">${I.speaker(20)} ${NO_VOICE}</p>` : ''}
     <div class="opts" ${care ? 'role="radiogroup" aria-label="處理方式"' : ''}>${order.map((oi, k) => `<button class="opt" data-opt="${oi}" ${care ? 'role="radio" aria-checked="false"' : ''}><span class="k">${keys[k]}</span><span>${esc(q.選項[oi].文字)}</span></button>`).join('')}</div>
     <p class="kbd">電腦上可以按 <b>A</b> <b>B</b> <b>C</b> 選擇${care ? '，再按 <b>Enter</b> 送出' : ''}</p>
     ${care ? `<div class="confirmbar"><button class="btn primary" data-act="confirm" disabled>先點選上面一個做法</button><p class="mute">選好後按「送出」才會看到解析，可以先改選。</p></div>` : ''}
@@ -1290,7 +1288,7 @@ function viewReview(){
   return head + `<main class="stack">
     <button class="btn primary" data-act="reviewAll">${I.book()} 全部再練一次（${list.length} 題）</button>
     ${list.map(q => `<article class="card wq">
-      <div class="top"><span class="chip" style="background:var(--warnBg);color:var(--careText)">${esc(q.類型)}</span><span class="chico">${chIcon(q.管道)} ${esc(chName(q.管道))}・${esc(q.寄件人)}</span></div>
+      <div class="top"><span class="chip">${esc(q.類型)}</span><span class="chico">${chIcon(q.管道)} ${esc(chName(q.管道))}・${esc(q.寄件人)}</span></div>
       <p class="snip">${esc(snippet(q))}</p>
       <button class="btn ghost" data-review="${q.id}">再練一次 ${I.arrow(18)}</button>
     </article>`).join('')}
@@ -1334,7 +1332,7 @@ function viewMe(){
     <section class="card set"><h3>成就徽章（${S.badges.length}/4）</h3>
       <div class="blist">${BADGES.map(b => { const got = S.badges.includes(b.id); return `<div class="brow">${badgeSVG(b.id, got)}<div><b>${b.name}${got ? '' : '<span style="display:inline;margin-left:6px">（未取得）</span>'}</b><span>${b.desc}</span></div></div>`; }).join('')}</div></section>
     <div class="trust">${I.info(22)}<p><b>這是日常練習工具，不是鑑定訊息真偽的工具。</b><br><span class="mute">收到可疑訊息，請自己向官方管道查證，或撥打 165 反詐騙專線。本 App 不會要求你提供密碼、驗證碼或先付款領獎。</span></p></div>
-    <a class="hotline" href="tel:165"><span class="ico" style="background:var(--care);color:#fff">${I.phone()}</span><span class="t"><b>反詐騙諮詢專線</b><br>24 小時免付費</span><span class="big">165</span></a>
+    <a class="hotline" href="tel:165"><span class="ico" style="background:var(--surface2);color:var(--ink)">${I.phone()}</span><span class="t"><b>反詐騙諮詢專線</b><br>24 小時免付費</span><span class="big">165</span></a>
     <button class="btn danger" data-act="reset">${I.trash()} 清除所有紀錄</button>
   </main>`;
 }
