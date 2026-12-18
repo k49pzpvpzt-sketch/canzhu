@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>識詐日常 SCAMWISE｜UI 準則修改紀錄</title>
+<style>
+:root{--bg:#F7F5F0;--ink:#1B2A3A;--mute:#4F5B67;--line:#E2DDD3;--link:#2F6690;--surface:#fff;--acc:#B04A18}
+@media (prefers-color-scheme:dark){:root{--bg:#121A24;--ink:#E8EDF2;--mute:#B8C3CF;--line:#2E3B4C;--link:#8DB8E0;--surface:#1B2633;--acc:#F2A06E}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:28px;line-height:1.3;margin:40px 0 16px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+h2{font-size:22px;line-height:1.35;margin:32px 0 8px}
+h3{font-size:19px;margin:24px 0 8px}
+a{color:var(--link);text-decoration:underline}
+figure{margin:16px 0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px}
+figure img{width:100%;height:auto;display:block;border-radius:4px}
+figcaption{font-size:15px;color:var(--mute);padding:6px 4px 0}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:16px;margin:16px 0}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface)}
+code{font-size:.9em;background:var(--surface);padding:1px 4px;border-radius:4px}
+.top{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.top p{margin:4px 0}
+</style></head><body><main>
+<div class="top"><p><b>識詐日常 SCAMWISE</b>｜UI 準則修改紀錄（含修改前後手機截圖）</p>
+<p><a href="../../">開啟 App</a>　·　<a href="https://github.com/k49pzpvpzt-sketch/canzhu/tree/main/scamwise/docs/ui-w3">GitHub 資料夾</a>　·　<a href="UI準則修改紀錄.md">UI準則修改紀錄.md</a></p></div>
+<h1 id="scamwise-3-ui">識詐日常 SCAMWISE：第 3 週 UI 準則修改紀錄</h1>
+<p>作品網址：https://k49pzpvpzt-sketch.github.io/canzhu/scamwise/</p>
+<p>依本週 UI 準則，在現有版本上修改 3 處。配色、版面和其他功能都不變。截圖為手機尺寸（390×844），左邊是修改前，右邊是修改後。</p>
+<h2 id="1">修改 1：安心模式送出按鈕寫出動作結果</h2>
+<figure><a href="1-submit.jpg"><img alt="送出按鈕修改前後" src="1-submit.jpg" loading="lazy"></a><figcaption>送出按鈕修改前後</figcaption></figure>
+<p>【問題】違反「按鈕寫動作結果，不用『確定』『OK』」。安心模式選好答案後，主要按鈕寫「確定選 A」，下方說明也寫「按『確定』才會送出」。長輩看不出按下去會發生什麼事（是送出？還是只是選定？）。</p>
+<p>【修改】按鈕改成「送出 A，看解析」，直接說出按下後的結果。說明文字、首次使用說明和電腦鍵盤提示都改成「送出」，用詞一致。按鈕維持高 64px，放在畫面下半部，仍是這一頁唯一的實心主要按鈕。</p>
+<p>【保留】「先選再送出」的兩步驟流程、橘色主色、還沒選答案時的灰色停用狀態（「先點選上面一個做法」）都不變。</p>
+<h2 id="2">修改 2：對話框按鈕寫清楚結果，分出層級</h2>
+<figure><a href="2-exit.jpg"><img alt="離開確認修改前後" src="2-exit.jpg" loading="lazy"></a><figcaption>離開確認修改前後</figcaption></figure>
+<figure><a href="2b-reset.jpg"><img alt="清除紀錄確認修改前後" src="2b-reset.jpg" loading="lazy"></a><figcaption>清除紀錄確認修改前後</figcaption></figure>
+<p>【問題】違反「按鈕寫動作結果」和「主要實心、次要外框、取消用文字連結」。作答中途離開的確認框（P08），次要按鈕只寫「離開」，看不出會回到哪裡；清除紀錄的確認框寫「清除」，看不出清除範圍。分享預覽在不能直接分享的瀏覽器上，「先不要」是取消，卻和其他動作一樣用外框按鈕。</p>
+<p>【修改】
+- 「離開」改成「離開，回首頁」。
+- 「清除」改成「清除全部紀錄」，維持紅色外框，代表危險動作。
+- 分享預覽的「先不要」改成文字連結：底線、無外框，點擊範圍仍有 48px 高。</p>
+<p>每個對話框維持「1 個實心主要按鈕 + 1 個外框或文字連結」。</p>
+<p>【保留】主要按鈕「繼續作答」「保留紀錄」維持實心並預設聚焦（防誤觸），對話框位置、文字說明和 Esc 關閉都不變。</p>
+<h2 id="3-4848px">修改 3：觸控目標放大到 48×48px</h2>
+<figure><a href="3-target.jpg"><img alt="觸控目標修改前後" src="3-target.jpg" loading="lazy"></a><figcaption>觸控目標修改前後</figcaption></figure>
+<p>【問題】違反「觸控目標至少 48×48px」。作答頁上方的「✕ 離開」「A⁺ 放大文字」只有 44×44px，安心模式的「朗讀」按鈕高 44px（圖中紅框與尺寸標示）。手抖或手指較粗的長輩容易按不到，「✕」又在角落，誤觸會打斷作答。</p>
+<p>【修改】所有圖示按鈕的最小尺寸從 44×44px 放大到 48×48px，「朗讀」從 88×44px 變成 88×48px。修改後用程式掃描淺色、深色 × 兩種模式的所有畫面：可點的按鈕全部 ≥ 48×48px，文字對比全部 ≥ 4.5:1。</p>
+<p>【保留】按鈕的圖示、位置、顏色和標題列的排版都不變，只放大可點範圍。</p>
+<h2 id="_1">本週其他準則的檢查結果（不需修改）</h2>
+<table>
+<thead>
+<tr>
+<th>準則</th>
+<th>現況</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>對錯不能只靠顏色</td>
+<td>答錯時有 ✕ 圖示、「再想一下」標題、「你的選擇／正確做法」文字並列，並說明「為什麼」</td>
+</tr>
+<tr>
+<td>文字對比 ≥ 4.5:1</td>
+<td>全畫面掃描通過（上週已修正訊息畫面小字）</td>
+</tr>
+<tr>
+<td>內文字級與行高</td>
+<td>趣味模式內文 16px、行高 1.6；安心模式 22px、行高 1.75（可再放大）</td>
+</tr>
+<tr>
+<td>四種狀態</td>
+<td>空白：錯題清單空時有說明和按鈕；載入：「載入中…」；錯誤：題庫載入失敗、無法儲存、程式出錯都有提示；成功：答對、成績卡。作答中途離開會保留每日挑戰已答的題目</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="_2">對照設計規格提示詞的檢查與修改</h1>
+<h2 id="_3">已符合（不需修改）</h2>
+<ul>
+<li>產品：行動優先、全繁中、免登入；標語「每天 1 分鐘，練出你的防詐判斷力」；首頁和「我的」頁註明「是日常練習工具，不是鑑定訊息真偽的工具」。</li>
+<li>使用者與核心任務：兩種模式對應兩位人物誌。趣味挑戰有 15 秒倒數、積分、徽章；安心學習是大字、朗讀、不限時。今日挑戰 3 題、答完立即看結果；解析有警訊、為什麼、查證步驟和資料來源；可以從錯題複習再練。</li>
+<li>頁面 P01～P08 都有；作答中途按 ✕ 或返回鍵會出現 P08 離開確認。</li>
+<li>必須避免的項目都沒有：</li>
+<li>每題標示「第 N 題，共 3 題」，左上角有 ✕ 返回。</li>
+<li>安心模式沒有倒數。</li>
+<li>沒有登入、會員或廣告。</li>
+<li>按鈕沒有只寫「確定」的情況（修改 1）。</li>
+<li>字型：Noto Sans TC。</li>
+<li>對比：全畫面掃描，文字對比都 ≥ 4.5:1。</li>
+<li>按鈕層級：每頁一個實心主要按鈕，次要用外框，取消用文字連結（修改 2）。</li>
+<li>按鈕大小：可點的按鈕都 ≥ 48×48px（修改 3），主要按鈕滿寬、放在畫面下半部。</li>
+<li>狀態：</li>
+<li>空白：錯題清單空時有說明。</li>
+<li>載入：「載入中…」。</li>
+<li>錯誤：題庫載入失敗、無法儲存、程式出錯都有提示；中途離開會保留每日挑戰已答的題目。</li>
+<li>成功：答對、成績卡。</li>
+<li>資料：12 題假資料，公司、電話、網址都是虛構。</li>
+</ul>
+<h2 id="4">修改 4：答錯時用圖示和文字說出原因</h2>
+<figure><a href="spec-1-wrong.jpg"><img alt="答錯解析修改前後" src="spec-1-wrong.jpg" loading="lazy"></a><figcaption>答錯解析修改前後</figcaption></figure>
+<p>【問題】違反規格「對錯加圖示和文字，如『✗ 答錯了：這是假冒物流簡訊』」與「必須避免：答錯只顯示紅色沒說原因」。答錯頁原本是燈泡圖示加「再想一下」，沒有明確說答錯，也沒有一句話說出這是什麼訊息。</p>
+<p>【修改】
+- 圖示改成 ✗，標題改成「答錯了」（時間到時顯示「時間到了」）。
+- 標題下方加一行紅色粗體原因，依題目自動產生：
+  - 詐騙題：「這是假冒物流的詐騙簡訊。」「這是假冒檢警的詐騙電話。」
+  - 真實通知題（第 10、12 題）：說明它其實是真的，例如「這是你自己操作才收到的驗證碼。」
+- 原因文字字級 1.1 倍，對比 ≥ 4.5:1。</p>
+<p>【保留】「你的選擇／正確做法」並列、黃色警訊標記、為什麼、查證步驟、語音解說、下一題按鈕的位置都不變；語氣仍保留「一起看看怎麼做比較安全」。</p>
+<h2 id="5-vs">修改 5：今日完成狀態（有錯題 vs 全對）</h2>
+<figure><a href="spec-2b-home-wrong.jpg"><img alt="首頁有錯題修改前後" src="spec-2b-home-wrong.jpg" loading="lazy"></a><figcaption>首頁有錯題修改前後</figcaption></figure>
+<figure><a href="spec-2-home-allright.jpg"><img alt="首頁全對修改前後" src="spec-2-home-allright.jpg" loading="lazy"></a><figcaption>首頁全對修改前後</figcaption></figure>
+<figure><a href="spec-2c-done.jpg"><img alt="成績卡全對修改前後" src="spec-2c-done.jpg" loading="lazy"></a><figcaption>成績卡全對修改前後</figcaption></figure>
+<p>【問題】違反規格「今日完成時首頁顯示『今日已完成』＋錯題複習入口；全對不顯示錯題，改顯示『明天再來挑戰』」。原本完成後，每日挑戰卡只有「再練 3 題」，錯題複習入口在卡片外；全對時仍顯示錯題複習（舊錯題），沒有「明天再來挑戰」。</p>
+<p>【修改】
+- 有錯題時：每日挑戰卡顯示「今日已完成，答對 2 題」，主要按鈕改成「複習錯題（1 題）」，「再練 3 題」改成文字連結，每頁仍只有一個實心主要按鈕。
+- 全對時：顯示「今日已完成，3 題全對」和「明天再來挑戰」，首頁不顯示錯題複習卡片；成績卡也把「錯題複習」按鈕換成「全部答對，明天再來挑戰」。
+- 舊錯題仍可從下方「錯題」分頁進入。</p>
+<p>【保留】進度環、積分與徽章、165 專線、成績卡內容和「分享給親友」主要按鈕都不變。</p>
+<h2 id="6">修改 6：語音無法播放時的提示</h2>
+<figure><a href="spec-3-novoice.jpg"><img alt="無法播放語音修改前後" src="spec-3-novoice.jpg" loading="lazy"></a><figcaption>無法播放語音修改前後</figcaption></figure>
+<p>【問題】違反規格「語音無法播放顯示『目前無法播放語音，請調高音量或改看文字』，題目照常顯示」。原本不支援朗讀時，朗讀按鈕和語音解說直接消失，使用者不知道為什麼沒有語音；播放出錯時的提示是「朗讀功能暫時無法使用」。</p>
+<p>【修改】
+- 不支援朗讀時：安心模式作答頁和解析頁顯示提示框「目前無法播放語音，請調高音量或改看文字」，題目、選項、解析照常顯示。
+- 播放中出錯時：跳出同一句提示。</p>
+<p>【保留】支援朗讀的手機，畫面和操作都不變（播放／停止、約幾秒）。</p>
+<h2 id="7-18px-17">修改 7：內文字級 18px、行高 1.7</h2>
+<figure><a href="spec-4-font.jpg"><img alt="內文字級修改前後" src="spec-4-font.jpg" loading="lazy"></a><figcaption>內文字級修改前後</figcaption></figure>
+<p>【問題】違反規格「內文 18px、行高 1.7」。趣味模式內文原本 16px、行高 1.6。</p>
+<p>【修改】
+- 趣味模式內文從 16px 放大到 18px，所有元素依比例一起放大，行高從 1.6 改成 1.7。
+- 「我的」頁的文字大小「標準／大／特大」仍可再放大。
+- 修改後在 320～430px 寬的手機上都沒有破版。</p>
+<p>【保留】版面、配色、按鈕位置都不變；安心模式維持 22px（見下方「與規格不同」）。</p>
+<h2 id="_4">與規格不同、先回報不修改的部分</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>規格</th>
+<th>目前</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>色碼</td>
+<td>規格那組</td>
+<td>（已在修改 9 換成規格配色）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>白字配淺色按鈕</td>
+<td>不用</td>
+<td>（已在修改 9 改成 #B04A18，白字 5.47:1）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>安心模式字級</td>
+<td>20px</td>
+<td>22px（可再放大到特大）</td>
+<td>比規格大，對視力退化的使用者較友善，先保留</td>
+</tr>
+<tr>
+<td>安心模式行高</td>
+<td>1.7</td>
+<td>1.75</td>
+<td>差距小，先保留</td>
+</tr>
+<tr>
+<td>字級只用 32／24／20／16</td>
+<td>4 級</td>
+<td>以內文的倍數設定（例如標題 1.3～1.9 倍），超過 4 級</td>
+<td>要統一需調整全站字級，屬於大幅修改，先回報</td>
+</tr>
+<tr>
+<td>間距 8 的倍數、組間 32px</td>
+<td></td>
+<td>大多是 8 的倍數，部分為 10、12、14、18px；組間多為 12～16px</td>
+<td>同上，屬於全站調整，先回報</td>
+</tr>
+</tbody>
+</table>
+<h2 id="8">修改 8：首頁主要按鈕不再被導覽列蓋住</h2>
+<figure><a href="spec-5-cta-dark.jpg"><img alt="首頁按鈕修改前後（iPhone 小螢幕、深色）" src="spec-5-cta-dark.jpg" loading="lazy"></a><figcaption>首頁按鈕修改前後（iPhone 小螢幕、深色）</figcaption></figure>
+<figure><a href="spec-5b-cta-care.jpg"><img alt="首頁按鈕修改前後（安心模式）" src="spec-5b-cta-care.jpg" loading="lazy"></a><figcaption>首頁按鈕修改前後（安心模式）</figcaption></figure>
+<p>【問題】違反「觸控目標至少 48×48px、主要按鈕放在拇指容易按到的位置」。在 iPhone Safari 上，畫面扣掉瀏覽器工具列和底部安全區後，首頁最重要的「開始今日挑戰」會落在底部導覽列（首頁／錯題／我的）後面，被蓋住一半，字被切掉。安心模式字大，更容易被蓋到。</p>
+<p>【修改】首頁主要按鈕改成固定在導覽列上方。按鈕和導覽列的距離是導覽列高 65px＋iPhone 底部安全區（env(safe-area-inset-bottom)）＋8px；捲動時按鈕一直完整露出，內容從按鈕下方滑過。已在 390×844、390×664（有瀏覽器工具列）和 375×548（iPhone SE 小螢幕）三種高度確認：按鈕整顆都在導覽列上方，而且點得到。</p>
+<p>【保留】按鈕文字、大小（趣味 56px、安心 64px 高）和每日挑戰卡的內容都不變；今日完成後的「複習錯題」按鈕也套用同樣的位置。</p>
+<h2 id="9">修改 9：換成規格的橘色配色（淺色與深色）</h2>
+<figure><a href="spec-6-color-home-light.jpg"><img alt="淺色首頁換色前後" src="spec-6-color-home-light.jpg" loading="lazy"></a><figcaption>淺色首頁換色前後</figcaption></figure>
+<figure><a href="spec-6-color-home-dark.jpg"><img alt="深色首頁換色前後" src="spec-6-color-home-dark.jpg" loading="lazy"></a><figcaption>深色首頁換色前後</figcaption></figure>
+<figure><a href="spec-6b-color-wrong.jpg"><img alt="答錯頁換色前後" src="spec-6b-color-wrong.jpg" loading="lazy"></a><figcaption>答錯頁換色前後</figcaption></figure>
+<p>【問題】原本用綠色主色加螢光綠標誌，深色模式是墨綠底，和設計規格的 60-30-10 配色不符，使用者也覺得不好看。</p>
+<p>【修改】
+淺色：</p>
+<p>| 用途 | 色碼 | 規格那組 | （已在修改 9 換成規格配色） | — |
+|---|---|
+| 背景 | #F7F5F0 |
+| 文字 | #1B2A3A |
+| 主要按鈕與強調 | #B04A18（兩種模式都用） |
+| 錯誤 | #C0392B |
+| 成功 | #2E7D57（文字用 #276B4A） |
+| 頁首 | 深藍 #1B2A3A |
+| 標誌 | 淺橘 #F2A66E |</p>
+<p>深色改成深藍灰：</p>
+<p>| 用途 | 色碼 | 規格那組 | （已在修改 9 換成規格配色） | — |
+|---|---|
+| 背景 | #121A24 |
+| 卡片 | #1B2633 |
+| 文字 | #E8EDF2 |
+| 說明文字 | #B8C3CF |
+| 主要按鈕 | 維持 #B04A18 配白字 |
+| 橘色文字 | 改用較亮的 #F2A06E |
+| 成功文字 | #5CC28E |
+| 錯誤文字 | #FF8A70 |</p>
+<p>其他調整：
+- 答錯頁的 ✗ 圖示和標題改用錯誤紅，答對用成功綠，和橘色主要按鈕分開。
+- App 圖示、分享預覽圖、瀏覽器頂端顏色一起換成深藍＋橘。
+- 對比：主要按鈕白字 5.47:1（原本安心模式橘色按鈕只有 3.96:1）。程式掃描淺色、深色 × 兩種模式所有畫面，文字對比全部 ≥ 4.5:1。</p>
+<p>【保留】版面、字級、按鈕位置、圖示和所有功能都不變；訊息模擬畫面維持手機原生樣式（簡訊灰、LINE 綠泡泡）。</p>
+<h2 id="10">修改 10：深色模式說明文字對比</h2>
+<p>【問題】「今天 3 題，約 1 分鐘，不限時間」這行說明在深色底看起來偏淡。</p>
+<p>【修改】實際量測：原本 #A3B2AD 配 #16221F 是 7.43:1，已符合 4.5:1。為了看起來更清楚，深色模式說明文字再調亮成 #B8C3CF，配新的卡片底 #1B2633 約 8.6:1。</p>
+<p>【保留】字級與位置不變。</p>
+<hr />
+<h1 id="w15">對照更新版提示詞（W15）的檢查與修改</h1>
+<h2 id="_5">已符合</h2>
+<ul>
+<li>每頁一個焦點；P04／P05 第一行就是對錯結果（✓ 答對了！／✗ 答錯了）。</li>
+<li>字型 Noto Sans TC；內文 18px、行高 1.7；安心模式比規格大（22px、按鈕 64px），依指示不改小。</li>
+<li>配色 60-30-10（修改 9）；所有文字對比 ≥ 4.5:1，白字只配深色按鈕（#B04A18 5.47:1）。</li>
+<li>每頁一個實心主要按鈕，次要外框，取消用文字連結；按鈕寫動作結果。主要按鈕高 56px（安心 64px）、滿寬、在下半部；首頁主要按鈕固定在導覽列上方（修改 8）。</li>
+<li>所有可點元素 ≥ 48×48px。「清除全部紀錄」放在「我的」頁最下面，和常用按鈕分開，並跳出確認框。</li>
+<li>對錯都有圖示＋文字：答錯 ✗ 加原因、答對 ✓ 加原因（修改 11）。</li>
+<li>無障礙：圖示按鈕都有中文 aria-label（「離開」「放大文字」），朗讀按鈕有文字；訊息模擬畫面有中文說明，QR code 圖片有中文 alt。</li>
+<li>沒有預設勾選分享或通知；沒有羞辱式拒絕文案，取消一律寫「先不要」「保留紀錄」「繼續作答」。</li>
+<li>語音無法播放時的提示（修改 6）、今日完成狀態（修改 5）。</li>
+</ul>
+<h2 id="11p03-p04">修改 11：P03 題號、P04 答對也說原因</h2>
+<figure><a href="w15-1-right.jpg"><img alt="答對頁修改前後" src="w15-1-right.jpg" loading="lazy"></a><figcaption>答對頁修改前後</figcaption></figure>
+<p>【問題】
+- 規格要「P03 最上方顯示『第 2／3 題』」，原本寫「第 1 題，共 3 題」，字比較多。
+- 規格要「對錯加圖示和文字，例如『✓ 答對了：先打 165 查證』」，答對頁原本只有 ✓ 和「答對了！」，沒說對在哪裡。</p>
+<p>【修改】
+- 作答頁和解析頁上方改成「第 1／3 題」。
+- 答對頁標題下加一行綠色粗體原因：
+  - 詐騙題：「你看出這是假冒物流的詐騙簡訊。」
+  - 真實通知題：「這是你自己操作才收到的驗證碼。」
+  - 成功綠字對比 ≥ 4.5:1。</p>
+<p>【保留】進度條、積分與快速加分、解析內容和「下一題」按鈕都不變。</p>
+<h2 id="12">修改 12：連結顏色與按鈕圓角</h2>
+<figure><a href="w15-2-link-radius.jpg"><img alt="連結與按鈕圓角修改前後" src="w15-2-link-radius.jpg" loading="lazy"></a><figcaption>連結與按鈕圓角修改前後</figcaption></figure>
+<p>【問題】規格要「連結一律 #2F6690 加底線」和「主要按鈕圓角 8px」；原本文字連結是橘色，按鈕圓角 16px。模式切換的兩個按鈕間距只有 4px，規格要至少 8px。</p>
+<p>【修改】
+- 文字連結（例如「再練 3 題（自由練習）」「先不要」）改成 #2F6690 加底線，深色模式用 #8DB8E0，兩者對比都 ≥ 4.5:1。
+- 所有按鈕圓角從 16px 改成 8px。
+- 模式切換按鈕間距從 4px 改成 8px。</p>
+<p>【保留】按鈕高度、寬度、文字與位置不變；選項卡片和資訊卡片維持原本的圓角。</p>
+<h2 id="13">修改 13：空白、載入中、錯誤、成功四種狀態的文案</h2>
+<figure><a href="w15-3-empty.jpg"><img alt="錯題複習空白修改前後" src="w15-3-empty.jpg" loading="lazy"></a><figcaption>錯題複習空白修改前後</figcaption></figure>
+<figure><a href="w15-4-loading.jpg"><img alt="載入中修改前後" src="w15-4-loading.jpg" loading="lazy"></a><figcaption>載入中修改前後</figcaption></figure>
+<figure><a href="w15-5-error.jpg"><img alt="網路中斷修改前後" src="w15-5-error.jpg" loading="lazy"></a><figcaption>網路中斷修改前後</figcaption></figure>
+<figure><a href="w15-6-done.jpg"><img alt="今日完成修改前後" src="w15-6-done.jpg" loading="lazy"></a><figcaption>今日完成修改前後</figcaption></figure>
+<p>【問題】規格提供四種狀態的範例文案，原本的寫法比較籠統，例如載入只寫「載入中…」，錯誤寫「題庫載入失敗」，沒有告訴使用者作答有沒有保存。</p>
+<p>【修改】
+- 空白：錯題複習沒有題目時顯示「目前沒有錯題，明天再來挑戰」。
+- 載入中：「正在準備今日題目…」。
+- 錯誤：「網路中斷」＋「已保存你的作答，請按『重新載入』」，按鈕改成「重新載入」。作答紀錄存在手機裡，不會因為網路中斷消失；題庫載入失敗會先自動重試一次。
+- 成功：成績卡顯示「今日挑戰完成！」並加一行「明天會有 3 題新題目。」</p>
+<p>【保留】各狀態的版面、圖示和按鈕位置不變。</p>
+<h2 id="w15_1">與規格不同、先回報不修改的部分（W15）</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>規格</th>
+<th>目前</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字級只用 32／24／20／18／16</td>
+<td>5 級</td>
+<td>內文 18px，但標題、小標、說明是以內文的倍數設定，實際約 14～34px，超過 5 級</td>
+<td>統一要調整全站字級，屬於大幅修改；時間有限先回報</td>
+</tr>
+<tr>
+<td>間距 8 的倍數、組間 32px</td>
+<td></td>
+<td>大多是 8 的倍數，部分 10、12、14、18px；組間多為 12～16px</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>強調色只用一兩處</td>
+<td></td>
+<td>橘色用在主要按鈕、目前模式、圖示和標籤，部分頁面超過兩處</td>
+<td>可再收斂，例如統計圖示改成文字色</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>
