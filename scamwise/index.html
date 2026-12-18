@@ -153,7 +153,7 @@ body.care .ring{width:104px;height:104px}
 .bars i{flex:1}
 .bars i{height:6px;border-radius:3px;background:var(--line)}
 .bars i.on{background:var(--act)}
-.bars i.now{background:var(--line);background:color-mix(in srgb,var(--act) 45%,var(--line))}
+.bars i.now{background:var(--surface);box-shadow:inset 0 0 0 2px var(--act)}
 .timer{position:relative;width:46px;height:46px}
 .timer svg{width:100%;height:100%;transform:rotate(-90deg)}
 .timer b{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-variant-numeric:tabular-nums}
@@ -186,7 +186,7 @@ body.care .opt .k{width:40px;height:40px}
 .sms .bub{background:#E9E9EB;color:#111;border-radius:20px 20px 20px 6px;padding:10px 14px;max-width:88%;line-height:1.55}
 .sms .bub a,.mail a{color:#0558C0;text-decoration:underline;word-break:break-all;pointer-events:none}
 .sms .ft{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #ECECF0;background:#fff}
-.sms .ft span{flex:1;border:1px solid #D6D6DC;border-radius:18px;padding:4px 12px;font-size:.78em;color:#9CA0A8}
+.sms .ft span{flex:1;border:1px solid #D6D6DC;border-radius:18px;padding:4px 12px;font-size:.78em;color:#6B7079}
 /* LINE-like chat */
 .chat{background:#E7EDF1;color:#111}
 .chat .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#2C3A47;color:#fff}
@@ -215,7 +215,7 @@ body.care .opt .k{width:40px;height:40px}
 .dm .bd{padding:12px 14px 16px}
 .dm .bub{background:#EFEFF2;border-radius:22px;padding:10px 14px;line-height:1.55;max-width:90%}
 .dm .ft{display:flex;align-items:center;gap:8px;padding:8px 12px 12px}
-.dm .ft span{flex:1;border:1px solid #DADADF;border-radius:22px;padding:5px 14px;font-size:.78em;color:#9CA0A8}
+.dm .ft span{flex:1;border:1px solid #DADADF;border-radius:22px;padding:5px 14px;font-size:.78em;color:#6B7079}
 /* incoming call */
 .call{background:radial-gradient(120% 80% at 50% 0%,#2D4A44,#121A1C 70%);color:#fff;padding:20px 16px 18px;text-align:center}
 .call .av{width:64px;height:64px;border-radius:50%;margin:4px auto 8px;background:rgba(255,255,255,.14);display:grid;place-items:center}
@@ -257,6 +257,7 @@ body.care .opt .k{width:40px;height:40px}
 :root:not([data-theme=light]) .chat .ft{background:#222C33}
 :root:not([data-theme=light]) .chat .ft span{background:#2D3840}
 :root:not([data-theme=light]) .dm .ring2 i{background:#1C1C1E;border-color:#1C1C1E}
+  :root:not([data-theme=light]) .sms .ft span,:root:not([data-theme=light]) .dm .ft span{color:#A1A6AE}
 :root:not([data-theme=light]) .dm .req{background:#2A2540;color:#CFC5FF}
 :root:not([data-theme=light]) .mail .from .who span,:root:not([data-theme=light]) .mail .from time{color:#A1A1AA}
 :root:not([data-theme=light]) .mail .foot{border-color:#333;color:#A0A6AD}
@@ -276,6 +277,7 @@ body.care .opt .k{width:40px;height:40px}
 :root[data-theme=dark] .chat .ft{background:#222C33}
 :root[data-theme=dark] .chat .ft span{background:#2D3840}
 :root[data-theme=dark] .dm .ring2 i{background:#1C1C1E;border-color:#1C1C1E}
+:root[data-theme=dark] .sms .ft span,:root[data-theme=dark] .dm .ft span{color:#A1A6AE}
 :root[data-theme=dark] .dm .req{background:#2A2540;color:#CFC5FF}
 :root[data-theme=dark] .mail .from .who span,:root[data-theme=dark] .mail .from time{color:#A1A1AA}
 :root[data-theme=dark] .mail .foot{border-color:#333;color:#A0A6AD}
@@ -324,7 +326,7 @@ body.care .opt .k{width:40px;height:40px}
 @keyframes jump{0%{transform:translateY(10px);opacity:0}60%{transform:translateY(-6px);opacity:1}100%{transform:translateY(0)}}
 .fast{display:inline-block;margin-left:6px;background:var(--lime);color:#1B2A3A;border-radius:99px;padding:1px 8px;font-size:.75em}
 .sec{margin-top:14px}
-.sec h3{display:flex;align-items:center;gap:8px;font-size:1.05em;font-weight:900;margin-bottom:8px}
+.sec h2{display:flex;align-items:center;gap:8px;font-size:1.05em;font-weight:900;margin-bottom:8px}
 .why{line-height:var(--lh)}
 .steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
 .steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}
@@ -365,6 +367,7 @@ body.care .compare{grid-template-columns:1fr}
 .bdg{font-size:.75em;font-weight:700;color:var(--mute);position:relative}
 .bdg svg{display:block;width:100%;max-width:64px;height:auto;margin:0 auto 4px}
 .bdg.got{color:var(--ink)}
+.bdg .notyet{display:block;font-size:.9em;font-weight:400}
 .bdg .new{position:absolute;top:-4px;right:2px;background:#B04A18;color:#fff;border-radius:99px;font-size:.85em;padding:0 6px;font-weight:900}
 .anim .bdg.isnew svg{animation:popin .6s cubic-bezier(.3,1.6,.5,1)}
 .learned{margin:0;padding:0;list-style:none;display:grid;gap:10px}
@@ -417,7 +420,7 @@ body.care .wq .btn{min-height:56px}
 .empty p{color:var(--mute);margin:6px 0 18px}
 
 /* ---------- me ---------- */
-.set h3{font-size:1.05em;font-weight:900;margin-bottom:10px}
+.set h2{font-size:1.05em;font-weight:900;margin-bottom:10px}
 .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .themes button{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.2;font-size:.9em;color:var(--mute)}
 .themes button[aria-pressed=true],.sizes button[aria-pressed=true]{border:3px solid var(--ink);color:var(--ink);background:var(--surface);position:relative}
@@ -443,6 +446,9 @@ body.care .wq .btn{min-height:56px}
 
 /* ---------- W14 fixes ---------- */
 mark.flag{background:#FFE14D;color:#111;border-radius:4px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:0 0 0 2px #FFE14D}
+mark.flag::before,mark.safe::before{display:inline-block;width:1.15em;height:1.15em;line-height:1.15em;text-align:center;border-radius:50%;color:#fff;font-size:.72em;font-weight:900;margin-right:3px;vertical-align:.12em}
+mark.flag::before{content:"!";content:"!" / "";background:#6B4400}
+mark.safe::before{content:"✓";content:"✓" / "";background:#0B3D33}
 mark.safe{background:#BDEBD9;color:#0B3D33;border-radius:4px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;box-shadow:0 0 0 2px #BDEBD9}
 .legend{font-size:.9em;color:var(--mute);margin:-2px 0 10px}
 .opt.picked{border-color:var(--act);background:var(--surface);background:color-mix(in srgb,var(--act) 10%,var(--surface));box-shadow:0 0 0 3px transparent;box-shadow:0 0 0 3px color-mix(in srgb,var(--act) 25%,transparent)}
@@ -481,7 +487,7 @@ h1:focus,.title:focus,h2:focus{outline:none}
 .howto{margin:10px 0 0;padding-left:1.2em;display:grid;gap:6px}
 .voice{display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:center;padding:16px;border-radius:var(--radius);background:var(--surface);border:1.5px solid var(--line)}
 .voice .vi{width:48px;height:48px;border-radius:50%;background:var(--surface2);color:var(--ink);display:grid;place-items:center}
-.voice h3{font-size:1.05em;color:var(--ink)}.voice p{font-size:.88em;color:var(--mute)}
+.voice h2{font-size:1.05em;color:var(--ink)}.voice p{font-size:.88em;color:var(--mute)}
 .voice .vbtn{grid-column:1/-1;background:var(--surface);color:var(--ink);border:2px solid var(--mute);min-height:var(--btnH)}
 .voice .vbtn.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 
@@ -1000,7 +1006,7 @@ function badgeSVG(id, got){
   if (id === 'perfect') inner = `<circle cx="32" cy="32" r="16" ${s(ac,3.5)}/><circle cx="32" cy="32" r="9" ${s(ac,3.5)}/><circle cx="32" cy="32" r="3" ${f(ac)}/><path d="M37 13l2.2 4.4 4.8.7-3.5 3.4.8 4.8L37 24l-4.3 2.3.8-4.8-3.5-3.4 4.8-.7Z" ${f(ac)} transform="translate(9 -2) scale(.8)"/>`;
   if (id === 'streak3') inner = `<path d="M32 13c2 7 12 11 12 22a12 12 0 0 1-24 0c0-5 2.5-8.5 5.5-11 .5 3.5 2 5.5 4.5 6.5-.8-7 .5-12 2-17.5Z" ${f(ac)}/><text x="32" y="45" text-anchor="middle" font-size="15" font-weight="900" font-family="Noto Sans TC,sans-serif" ${f(dt)}>3</text>`;
   if (id === 'hundred') inner = `<path d="M17 40c-4-6-4-14 0-20M47 40c4-6 4-14 0-20" ${s(ac,3)}/><path d="M15 26l-4-2M15 33l-4.5 0M17 39l-4 2M49 26l4-2M49 33l4.5 0M47 39l4 2" ${s(ac,2.5)}/><text x="32" y="37" text-anchor="middle" font-size="14" font-weight="900" font-family="Noto Sans TC,sans-serif" ${f(ac)}>100</text><path d="M24 44h16" ${s(ac,3)}/>`;
-  return `<svg viewBox="0 0 64 64" role="img" aria-label="${got ? '已取得' : '未取得'}"><circle cx="32" cy="32" r="30" ${f(bg)}/><circle cx="32" cy="32" r="27" ${s(rim,2)}/>${inner}</svg>`;
+  return `<svg viewBox="0 0 64 64" role="img" aria-label="${got ? '已取得' : '未取得'}"><circle cx="32" cy="32" r="30" ${f(bg)}/><circle cx="32" cy="32" r="27" ${s(rim,2)}${got ? '' : ' stroke-dasharray="4 4"'}/>${inner}</svg>`;
 }
 
 /* ============ answering ============ */
@@ -1113,16 +1119,16 @@ function viewFeedback(){
   const res = R.results[R.i], q = byId(res.id), care = isCare();
   const last = R.i >= R.ids.length - 1;
   const ci = q.選項.findIndex(o => o.正確);
-  const steps = `<section class="card sec"><h3>${I.check(20)} 查證步驟</h3><ol class="steps">${q.查證步驟.map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>`;
+  const steps = `<section class="card sec"><h2>${I.check(20)} 查證步驟</h2><ol class="steps">${q.查證步驟.map(s => `<li>${esc(s)}</li>`).join('')}</ol></section>`;
   const flagged = (q.警訊 || []).length, safe = (q.安全線索 || []).length;
-  const legend = flagged ? `<p class="legend"><mark class="flag">黃色標記</mark> 是這則訊息的 ${flagged} 個警訊</p>`
-    : safe ? `<p class="legend"><mark class="safe">綠色標記</mark> 是這則訊息可以放心的線索</p>` : '';
+  const legend = flagged ? `<p class="legend"><mark class="flag">黃色標記</mark>（前面有 ! 號）是這則訊息的 ${flagged} 個警訊</p>`
+    : safe ? `<p class="legend"><mark class="safe">綠色標記</mark>（前面有 ✓）是這則訊息可以放心的線索</p>` : '';
   const srList = flagged ? `<p class="sr">警訊：${q.警訊.map(esc).join('、')}</p>` : safe ? `<p class="sr">安全線索：${q.安全線索.map(esc).join('、')}</p>` : '';
-  const msg = `<section class="sec"><h3>${I.info(20)} ${flagged ? '警訊在哪裡？' : '回頭看這則訊息'}</h3>${legend}${srList}
+  const msg = `<section class="sec"><h2>${I.info(20)} ${flagged ? '警訊在哪裡？' : '回頭看這則訊息'}</h2>${legend}${srList}
     ${q.情境 ? `<div class="scene">${I.info(20)}<p><b>情境：</b>${esc(q.情境)}</p></div>` : ''}${renderMock(q, true)}</section>`;
   // 語音解說：用手機內建朗讀唸出「為什麼」與查證步驟；不支援朗讀的瀏覽器整塊不顯示
   const secs = Math.max(10, Math.round(feedbackScript(res, q).length / 4.2 / 5) * 5);
-  const voice = !canSpeak ? `<p class="novoice sec" role="note">${I.speaker(20)} ${NO_VOICE}</p>` : `<section class="voice sec"><div class="vi">${I.speaker(26)}</div><div class="vt"><h3>語音解說</h3><p>唸出為什麼、怎麼查證，約 ${secs} 秒</p></div>
+  const voice = !canSpeak ? `<p class="novoice sec" role="note">${I.speaker(20)} ${NO_VOICE}</p>` : `<section class="voice sec"><div class="vi">${I.speaker(26)}</div><div class="vt"><h2>語音解說</h2><p>唸出為什麼、怎麼查證，約 ${secs} 秒</p></div>
     <button class="btn vbtn" data-act="voice" aria-pressed="false"><span class="vl">播放語音解說</span></button></section>`;
   const nextBtn = `<div class="foot-actions"><button class="btn primary" data-act="next">${last ? '看今天的結果' : '下一題'} ${I.arrow()}</button></div>`;
   if (res.ok){
@@ -1132,7 +1138,7 @@ function viewFeedback(){
       </div>
       ${care ? voice : ''}
       ${msg}
-      <section class="card sec"><h3>${I.info(20)} 為什麼</h3><p class="why">${esc(q.為什麼)}</p></section>
+      <section class="card sec"><h2>${I.info(20)} 為什麼</h2><p class="why">${esc(q.為什麼)}</p></section>
       ${care ? steps : voice}
       ${R.kind === 'review' ? `<div class="added sec">${I.check(18)} 已從錯題複習移除</div>` : ''}
       ${nextBtn}</main>`;
@@ -1147,7 +1153,7 @@ function viewFeedback(){
       <div class="cbox good"><div class="lbl">${I.check(16)} 正確做法</div><p>${esc(q.選項[ci].文字)}</p></div>
     </div>
     ${msg}
-    <section class="card sec"><h3>${I.info(20)} 為什麼</h3><p class="why">${esc(q.為什麼)}</p></section>
+    <section class="card sec"><h2>${I.info(20)} 為什麼</h2><p class="why">${esc(q.為什麼)}</p></section>
     ${steps}
     ${care ? '' : voice}
     <p class="src sec">${I.book(18)}<span>資料來源：${esc(q.資料來源)}</span></p>
@@ -1179,7 +1185,7 @@ function viewDone(){
   const msg = correct === total ? '全部答對，判斷力滿分！' : correct ? '做得不錯，錯的題目已幫你收好。' : '沒關係，練習就是為了遇到時不慌。';
   const next = R.kind === 'daily' ? '明天會有 3 題新題目。' : '';
   const resq = R.results.map((r, i) => `<span class="${r.ok ? 'y' : 'n'}">${r.ok ? I.check(14) : I.close(14)} 第 ${i + 1} 題 ${esc(byId(r.id).類型)}</span>`).join('');
-  const badges = `<div class="badges">${BADGES.map(b => { const got = S.badges.includes(b.id), isNew = (R.newBadges || []).includes(b.id); return `<div class="bdg ${got ? 'got' : ''} ${isNew ? 'isnew' : ''}">${badgeSVG(b.id, got)}${isNew ? '<span class="new">NEW</span>' : ''}${b.name}</div>`; }).join('')}</div>`;
+  const badges = `<div class="badges">${BADGES.map(b => { const got = S.badges.includes(b.id), isNew = (R.newBadges || []).includes(b.id); return `<div class="bdg ${got ? 'got' : ''} ${isNew ? 'isnew' : ''}">${badgeSVG(b.id, got)}${isNew ? '<span class="new">NEW</span>' : ''}${b.name}${got ? '' : '<small class="notyet">未取得</small>'}</div>`; }).join('')}</div>`;
   const learned = `<ul class="learned">${R.results.map(r => `<li>${I.check(18)}<span>${esc(firstSentence(byId(r.id).為什麼))}</span></li>`).join('')}</ul>`;
   return `<main style="padding-top:calc(12px + env(safe-area-inset-top,0px))">
     <article class="scorecard" aria-label="成績卡">
@@ -1191,7 +1197,7 @@ function viewDone(){
       <div class="sc-body">
         ${care ? '' : `<div class="sc-stats"><div><b>+${pts}</b><span>本次積分</span></div><div><b>${S.streak}</b><span>連續天數</span></div><div><b>${S.points}</b><span>累積積分</span></div></div>`}
         <div class="resq">${resq}</div>
-        <section class="sec"><h3>${care ? I.leaf(20) + ' 今天學到的查證重點' : I.medal(20) + ((R.newBadges || []).length ? ' 獲得新徽章！' : ' 我的徽章')}</h3>${care ? learned : badges}</section>
+        <section class="sec"><h2>${care ? I.leaf(20) + ' 今天學到的查證重點' : I.medal(20) + ((R.newBadges || []).length ? ' 獲得新徽章！' : ' 我的徽章')}</h2>${care ? learned : badges}</section>
       </div>
       <div class="sc-foot"><span>每天 1 分鐘，練出你的防詐判斷力</span><span>反詐騙專線 165</span></div>
     </article>
@@ -1303,20 +1309,20 @@ function viewMe(){
   const sizes = sizeNames.map((n, i) => `<button data-size="${i}" aria-pressed="${(S.scale || 0) === i}"><span style="font-size:${1 + i * 0.25}em">字</span><small>${n}</small></button>`).join('');
   return `<header class="pagehead"><h1>我的</h1><p>調整練習方式，看看自己的累積成果。</p></header>
   <main class="stack">${storageNote()}
-    <section class="card set"><h3>練習模式</h3>
+    <section class="card set"><h2>練習模式</h2>
       <div class="seg" role="group" aria-label="練習模式">
         <button class="fun" data-mode="fun" aria-pressed="${!care}">${I.bolt(18)}趣味挑戰</button>
         <button class="care" data-mode="care" aria-pressed="${care}">${I.leaf(18)}安心學習</button>
       </div>
       <p class="mute" style="font-size:.85em;margin-top:8px">${care ? '大字、可朗讀、不限時間，每題都教查證步驟。' : '每題 15 秒、答對得分、搶快加分、收集徽章。'}</p>
     </section>
-    <section class="card set"><h3>文字大小</h3><div class="sizes" role="group" aria-label="文字大小">${sizes}</div>
+    <section class="card set"><h2>文字大小</h2><div class="sizes" role="group" aria-label="文字大小">${sizes}</div>
       <p style="margin-top:10px">範例：銀行不會用簡訊跟你要驗證碼。</p></section>
-    <section class="card set"><h3>外觀</h3>
+    <section class="card set"><h2>外觀</h2>
       <div class="themes" role="group" aria-label="外觀">${[['system','跟隨系統',I.phoneDev(22)],['light','淺色',I.sun(22)],['dark','深色',I.moon(22)]].map(([v, n, ic]) => `<button data-theme-set="${v}" aria-pressed="${(S.theme || 'system') === v}">${ic}<span>${n}</span></button>`).join('')}</div>
       <p class="mute" style="font-size:.85em;margin-top:8px">${(S.theme || 'system') === 'system' ? '跟著手機的深色／淺色模式自動切換。' : '固定使用' + (S.theme === 'dark' ? '深色' : '淺色') + '，不受手機設定影響。'}</p>
     </section>
-    ${isStandalone() ? '' : `<section class="card set"><h3>放到手機主畫面</h3>
+    ${isStandalone() ? '' : `<section class="card set"><h2>放到手機主畫面</h2>
       <p>像 App 一樣一點就開，沒有網路也能練習。</p>
       ${installEvt ? `<button class="btn primary" style="margin-top:12px" data-act="install">${I.phoneDev()} 加到主畫面</button>`
         : `<ol class="howto"><li><b>iPhone：</b>用 Safari 開啟，點下方「分享」，再點「加入主畫面」。</li><li><b>Android：</b>用 Chrome 開啟，點右上角「⋮」，再點「加到主畫面」或「安裝應用程式」。</li></ol>`}
@@ -1324,12 +1330,12 @@ function viewMe(){
     <section class="card set">
       <button class="switch" role="switch" aria-checked="${!!S.reduceMotion}" data-act="motion"><span class="t"><b>減少動態效果</b><span>關閉答題動畫與彈出效果</span></span><span class="track"></span></button>
     </section>
-    <section class="card set"><h3>累積紀錄</h3>
+    <section class="card set"><h2>累積紀錄</h2>
       <div class="recs">
         <div><b>${S.points}</b><span>累積積分</span></div><div><b>${S.streak}</b><span>連續天數</span></div><div><b>${S.rounds}</b><span>完成輪數</span></div>
         <div><b>${S.answered}</b><span>作答題數</span></div><div><b>${rate}</b><span>答對率</span></div><div><b>${S.wrong.length}</b><span>待複習</span></div>
       </div></section>
-    <section class="card set"><h3>成就徽章（${S.badges.length}/4）</h3>
+    <section class="card set"><h2>成就徽章（${S.badges.length}/4）</h2>
       <div class="blist">${BADGES.map(b => { const got = S.badges.includes(b.id); return `<div class="brow">${badgeSVG(b.id, got)}<div><b>${b.name}${got ? '' : '<span style="display:inline;margin-left:6px">（未取得）</span>'}</b><span>${b.desc}</span></div></div>`; }).join('')}</div></section>
     <div class="trust">${I.info(22)}<p><b>這是日常練習工具，不是鑑定訊息真偽的工具。</b><br><span class="mute">收到可疑訊息，請自己向官方管道查證，或撥打 165 反詐騙專線。本 App 不會要求你提供密碼、驗證碼或先付款領獎。</span></p></div>
     <a class="hotline" href="tel:165"><span class="ico" style="background:var(--surface2);color:var(--ink)">${I.phone()}</span><span class="t"><b>反詐騙諮詢專線</b><br>24 小時免付費</span><span class="big">165</span></a>

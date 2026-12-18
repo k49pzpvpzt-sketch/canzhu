@@ -393,4 +393,528 @@ code{font-size:.9em;background:var(--surface);padding:1px 4px;border-radius:4px}
 </table>
 <p>每一頁的橘色面積都在 10% 以內，而且每頁只有 1～2 個橘色元件。作答頁的背景比例較低，是因為手機畫面模擬卡占了大半畫面，那張卡用白色和灰色，不算強調色。</p>
 <p>檢查：自動驗收 0 個問題、文字對比（淺色／深色 × 兩種模式）0 個不合格、觸控目標 48px 0 個不合格。</p>
+<h1 id="_7">色盲與色弱辨識檢查</h1>
+<p>方法：用 Chromium 內建的視覺模擬（Playwright 搭配 DevTools 的 <code>Emulation.setEmulatedVisionDeficiency</code>），把每個畫面分別用一般視覺、紅色盲（protanopia）、綠色盲（deuteranopia）、藍黃色盲（tritanopia）、全色盲（灰階，achromatopsia）各截一次，淺色和深色模式都做。</p>
+<h2 id="_8">檢查結果</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>不靠顏色的提示</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>答對／答錯標題</td>
+<td>✓／✕ 圖示，加上「答對了！」「答錯了」文字</td>
+<td>符合</td>
+</tr>
+<tr>
+<td>選項對錯（你的選擇／正確做法）</td>
+<td>✕／✓ 圖示，加上文字標籤</td>
+<td>符合</td>
+</tr>
+<tr>
+<td>今日成績卡每題結果</td>
+<td>每個標籤前有 ✓ 或 ✕</td>
+<td>符合</td>
+</tr>
+<tr>
+<td>安心模式選中的選項</td>
+<td>粗框、實心字母，送出按鈕寫出「送出 B」</td>
+<td>符合</td>
+</tr>
+<tr>
+<td>模式切換（趣味／安心）</td>
+<td>選中的是白色凸起按鈕，未選是灰底</td>
+<td>符合</td>
+</tr>
+<tr>
+<td>目前分頁</td>
+<td>上方有橫條，文字加粗</td>
+<td>符合</td>
+</tr>
+<tr>
+<td>首頁進度圈、倒數圈</td>
+<td>圈內有「0/3」或秒數</td>
+<td>符合</td>
+</tr>
+<tr>
+<td>連結</td>
+<td>有底線</td>
+<td>符合</td>
+</tr>
+<tr>
+<td>設定選中（字級、外觀）</td>
+<td>修改 14 已加 ✓ 和深藍粗框</td>
+<td>符合</td>
+</tr>
+<tr>
+<td>錯誤狀態（網路中斷、畫面出錯、無法播放語音）</td>
+<td>有標題文字和說明，不只是紅色</td>
+<td>符合</td>
+</tr>
+<tr>
+<td><strong>訊息裡的警訊／安心標記</strong></td>
+<td>只有黃色和綠色螢光底</td>
+<td><strong>不符合</strong>：灰階和藍黃色盲下幾乎看不出來，紅綠色盲分不出黃和綠</td>
+</tr>
+<tr>
+<td><strong>作答頁上方進度條</strong></td>
+<td>已完成、目前、未做只靠深淺不同</td>
+<td><strong>不符合</strong>：灰階下「目前」和「未做」很像</td>
+</tr>
+<tr>
+<td><strong>成績卡徽章已取得／未取得</strong></td>
+<td>只靠深色和淺灰</td>
+<td><strong>不符合</strong>：成績卡上沒有文字說明</td>
+</tr>
+</tbody>
+</table>
+<p>App 裡沒有需要輸入文字的表單，所以沒有表單錯誤狀態要檢查。</p>
+<h2 id="15">修改 15：標記、進度條、徽章加上非顏色提示</h2>
+<p>【問題】三個地方只靠顏色區分。訊息裡的警訊標記（黃）和安心線索（綠）在全色盲下只剩淺灰底，看不出哪裡被標記；紅綠色盲分不出黃和綠，說明文字「黃色標記」「綠色標記」也只講顏色。作答頁上方進度條的「目前這題」只是比較淡的橘色，灰階下和「還沒做」很像。成績卡上未取得的徽章只是變淺，沒有文字。</p>
+<p>【修改】
+- 警訊標記前加「!」圓點，安心線索前加「✓」圓點，說明改成「黃色標記（前面有 ! 號）」「綠色標記（前面有 ✓）」。符號只是畫面上的標示，報讀軟體不會念出來。
+- 進度條「目前這題」改成空心框，已完成是實心，還沒做是淺灰。
+- 成績卡上未取得的徽章外圈改成虛線，名稱下面加「未取得」。</p>
+<p>【保留】黃、綠螢光的配色，進度條、徽章的顏色和位置都不變，只是多了形狀和文字。</p>
+<figure><a href="cvd-1-marks.jpg"><img alt="警訊標記：五種視覺模擬修改前後" src="cvd-1-marks.jpg" loading="lazy"></a><figcaption>警訊標記：五種視覺模擬修改前後</figcaption></figure>
+<figure><a href="cvd-1b-marks-dark.jpg"><img alt="警訊標記（深色）" src="cvd-1b-marks-dark.jpg" loading="lazy"></a><figcaption>警訊標記（深色）</figcaption></figure>
+<figure><a href="cvd-2-progress.jpg"><img alt="進度條：目前這題改空心框" src="cvd-2-progress.jpg" loading="lazy"></a><figcaption>進度條：目前這題改空心框</figcaption></figure>
+<figure><a href="cvd-2b-progress-dark.jpg"><img alt="進度條（深色）" src="cvd-2b-progress-dark.jpg" loading="lazy"></a><figcaption>進度條（深色）</figcaption></figure>
+<figure><a href="cvd-3-badges.jpg"><img alt="成績卡徽章：未取得加虛線外圈和文字" src="cvd-3-badges.jpg" loading="lazy"></a><figcaption>成績卡徽章：未取得加虛線外圈和文字</figcaption></figure>
+<figure><a href="cvd-3b-badges-dark.jpg"><img alt="成績卡徽章（深色）" src="cvd-3b-badges-dark.jpg" loading="lazy"></a><figcaption>成績卡徽章（深色）</figcaption></figure>
+<h2 id="_9">修改後整頁模擬</h2>
+<figure><a href="cvd-0-wrong-light.jpg"><img alt="答錯解析頁五種模擬" src="cvd-0-wrong-light.jpg" loading="lazy"></a><figcaption>答錯解析頁五種模擬</figcaption></figure>
+<figure><a href="cvd-0b-wrong-dark.jpg"><img alt="答錯解析頁五種模擬（深色）" src="cvd-0b-wrong-dark.jpg" loading="lazy"></a><figcaption>答錯解析頁五種模擬（深色）</figcaption></figure>
+<figure><a href="cvd-0c-home-light.jpg"><img alt="首頁五種模擬" src="cvd-0c-home-light.jpg" loading="lazy"></a><figcaption>首頁五種模擬</figcaption></figure>
+<figure><a href="cvd-0d-picked.jpg"><img alt="安心模式選取五種模擬" src="cvd-0d-picked.jpg" loading="lazy"></a><figcaption>安心模式選取五種模擬</figcaption></figure>
+<h1 id="_10">發布前四項檢查</h1>
+<h2 id="_11">一、三個核心任務與手機實測檢查點</h2>
+<p>請用自己的手機（iPhone 或 Android 都可以）打開 https://k49pzpvpzt-sketch.github.io/canzhu/scamwise/ ，照下面三個任務各做一次，每一項打勾。建議找一位長輩一起試第 3 項。</p>
+<p><strong>任務 1：第一次打開，完成今日 3 題</strong>
+- [ ] 第一次打開會先問「你想怎麼練習？」，兩種模式的差別看得懂
+- [ ] 首頁「開始今日挑戰」一眼就找得到，沒有被下方導覽列蓋住（小螢幕也一樣）
+- [ ] 題目的模擬訊息看得清楚，字不會太小，可以不用放大
+- [ ] 趣味模式倒數 15 秒時切到別的 App 再回來，秒數有暫停
+- [ ] 答完 3 題看到「今日挑戰完成！」和成績卡，分享按鈕可以叫出手機的分享選單</p>
+<p><strong>任務 2：答錯後看懂原因，再去複習</strong>
+- [ ] 答錯時看得到紅色叉、「答錯了」和一句原因，不只是顏色
+- [ ] 「播放語音解說」有聲音，再按一次會停（沒聲音時先檢查音量和靜音鍵）
+- [ ] 黃色警訊標記前面有「!」，知道哪幾處是警訊
+- [ ] 底部「錯題」分頁有數字，點進去可以「再練一次」，答對後該題會消失
+- [ ] 全部答對時，首頁和成績卡會寫「明天再來挑戰」</p>
+<p><strong>任務 3：調成自己看得舒服的樣子（給長輩）</strong>
+- [ ] 「我的」裡切到安心學習，題目變大字、不限時、要按「送出」才看解析
+- [ ] 文字大小調到「特大」，每頁都不會有字被切掉或重疊
+- [ ] 外觀切到深色，再切回「跟隨系統」，畫面顏色正確
+- [ ] 點首頁下方的 165 專線卡片，會跳出手機撥號畫面
+- [ ] 加到主畫面後，關掉網路再打開，仍然可以作答</p>
+<h2 id="lighthouse">二、Lighthouse 無障礙分數</h2>
+<p>方法：Lighthouse 12 使用者流程（User Flow），手機尺寸 390×844。依序測首頁、作答、答錯解析、今日完成、錯題複習、我的，共 6 個畫面；淺色和深色各一輪，另外用安心模式再測一輪。</p>
+<table>
+<thead>
+<tr>
+<th>畫面</th>
+<th>修改前（淺色）</th>
+<th>修改前（深色）</th>
+<th>修改後（淺色／深色，趣味模式）</th>
+<th>修改後（淺色／深色，安心模式）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首頁</td>
+<td>100</td>
+<td>100</td>
+<td>100 / 100</td>
+<td>100 / 100</td>
+</tr>
+<tr>
+<td>作答</td>
+<td>95</td>
+<td>100</td>
+<td>100 / 100</td>
+<td>100 / 100</td>
+</tr>
+<tr>
+<td>答錯解析</td>
+<td>94</td>
+<td>98</td>
+<td>100 / 100</td>
+<td>100 / 100</td>
+</tr>
+<tr>
+<td>今日完成</td>
+<td>100</td>
+<td>100</td>
+<td>100 / 100</td>
+<td>100 / 100</td>
+</tr>
+<tr>
+<td>錯題複習</td>
+<td>100</td>
+<td>100</td>
+<td>100 / 100</td>
+<td>100 / 100</td>
+</tr>
+<tr>
+<td>我的</td>
+<td>98</td>
+<td>98</td>
+<td>100 / 100</td>
+<td>100 / 100</td>
+</tr>
+</tbody>
+</table>
+<h3 id="16lighthouse">修改 16：Lighthouse 扣分項目</h3>
+<p>【問題】
+- 模擬簡訊、私訊下方的假輸入框文字是 #9CA0A8，白底對比只有 2.62:1。
+- 解析頁和「我的」頁的段落標題用 h3，但上面只有 h1，標題層級跳號，報讀軟體的標題清單會亂。
+- 改淺色後，深色模式的同一個輸入框也只剩 3.41:1，第二輪測到後一起修。</p>
+<p>【修改】
+- 假輸入框文字：淺色改 #6B7079（4.98:1），深色改 #A1A6AE（6.95:1）。
+- 解析頁、成績卡、「我的」的段落標題改成 h2，字級和外觀都沒變。</p>
+<p>【保留】版面、配色、字級都不變，只改這兩處。</p>
+<figure><a href="lh-1-light.jpg"><img alt="Lighthouse 淺色修改前後" src="lh-1-light.jpg" loading="lazy"></a><figcaption>Lighthouse 淺色修改前後</figcaption></figure>
+<figure><a href="lh-2-dark.jpg"><img alt="Lighthouse 深色修改前後" src="lh-2-dark.jpg" loading="lazy"></a><figcaption>Lighthouse 深色修改前後</figcaption></figure>
+<p>完整報告（可以點開看每一項）：
+- <a href="lighthouse/before-light.html">修改前 淺色</a>
+- <a href="lighthouse/before-dark.html">修改前 深色</a>
+- <a href="lighthouse/after-light-fun.html">修改後 淺色 趣味</a>
+- <a href="lighthouse/after-dark-fun.html">修改後 深色 趣味</a>
+- <a href="lighthouse/after-light-care.html">修改後 淺色 安心</a>
+- <a href="lighthouse/after-dark-care.html">修改後 深色 安心</a></p>
+<h2 id="_12">三、各頁主要文字與背景對比表</h2>
+<p>公式：WebAIM／WCAG 相對亮度，對比 =（較亮 + 0.05）÷（較暗 + 0.05）。一般文字的標準是 4.5:1，大字、圖示和外框是 3:1。顏色直接取自程式裡的色碼；半透明的底色先算出疊在深藍上的實際顏色。</p>
+<table>
+<thead>
+<tr>
+<th>頁面</th>
+<th>元素</th>
+<th>淺色（前景／背景）</th>
+<th>淺色對比</th>
+<th>深色（前景／背景）</th>
+<th>深色對比</th>
+<th>標準</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全部頁面</td>
+<td>內文</td>
+<td>#1B2A3A / #F7F5F0</td>
+<td>13.40:1</td>
+<td>#E8EDF2 / #121A24</td>
+<td>14.87:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>全部頁面</td>
+<td>卡片內文</td>
+<td>#1B2A3A / #FFFFFF</td>
+<td>14.59:1</td>
+<td>#E8EDF2 / #1B2633</td>
+<td>13.00:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>全部頁面</td>
+<td>說明文字（灰）</td>
+<td>#4F5B67 / #FFFFFF</td>
+<td>6.94:1</td>
+<td>#B8C3CF / #1B2633</td>
+<td>8.56:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>全部頁面</td>
+<td>說明文字（背景上）</td>
+<td>#4F5B67 / #F7F5F0</td>
+<td>6.37:1</td>
+<td>#B8C3CF / #121A24</td>
+<td>9.80:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>全部頁面</td>
+<td>導覽列未選分頁</td>
+<td>#4F5B67 / #FFFFFF</td>
+<td>6.94:1</td>
+<td>#B8C3CF / #1B2633</td>
+<td>8.56:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>全部頁面</td>
+<td>導覽列目前分頁</td>
+<td>#B04A18 / #FFFFFF</td>
+<td>5.47:1</td>
+<td>#F2A06E / #1B2633</td>
+<td>7.31:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>全部頁面</td>
+<td>主要按鈕（白字橘底）</td>
+<td>#FFFFFF / #B04A18</td>
+<td>5.47:1</td>
+<td>#FFFFFF / #B04A18</td>
+<td>5.47:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>全部頁面</td>
+<td>次要按鈕（外框）</td>
+<td>#1B2A3A / #FFFFFF</td>
+<td>14.59:1</td>
+<td>#E8EDF2 / #1B2633</td>
+<td>13.00:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>全部頁面</td>
+<td>次要按鈕外框（非文字）</td>
+<td>#4F5B67 / #FFFFFF</td>
+<td>6.94:1</td>
+<td>#B8C3CF / #1B2633</td>
+<td>8.56:1</td>
+<td>3.0:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>全部頁面</td>
+<td>文字連結</td>
+<td>#2F6690 / #F7F5F0</td>
+<td>5.63:1</td>
+<td>#8DB8E0 / #121A24</td>
+<td>8.39:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>首頁</td>
+<td>上方標題區</td>
+<td>#FFFFFF / #1B2A3A</td>
+<td>14.59:1</td>
+<td>#FFFFFF / #0F1722</td>
+<td>18.01:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>首頁</td>
+<td>今日小提醒標籤</td>
+<td>#C9D3DD / #323F4E</td>
+<td>7.08:1</td>
+<td>#C9D3DD / #272E38</td>
+<td>9.02:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>首頁</td>
+<td>錯題數字圓點</td>
+<td>#F7F5F0 / #1B2A3A</td>
+<td>13.40:1</td>
+<td>#121A24 / #E8EDF2</td>
+<td>14.87:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>作答</td>
+<td>模式切換灰底未選</td>
+<td>#4F5B67 / #EFEBE3</td>
+<td>5.84:1</td>
+<td>#B8C3CF / #243142</td>
+<td>7.37:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>作答</td>
+<td>模擬訊息輸入框</td>
+<td>#6B7079 / #FFFFFF</td>
+<td>4.98:1</td>
+<td>#A1A6AE / #1C1C1E</td>
+<td>6.95:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>作答／解析</td>
+<td>警訊標記（黃）</td>
+<td>#111111 / #FFE14D</td>
+<td>14.50:1</td>
+<td>#111111 / #FFE14D</td>
+<td>14.50:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>作答／解析</td>
+<td>安心標記（綠）</td>
+<td>#0B3D33 / #BDEBD9</td>
+<td>9.28:1</td>
+<td>#0B3D33 / #BDEBD9</td>
+<td>9.28:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>作答／解析</td>
+<td>標記前的 ! 圓點</td>
+<td>#FFFFFF / #6B4400</td>
+<td>8.56:1</td>
+<td>#FFFFFF / #6B4400</td>
+<td>8.56:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>解析</td>
+<td>答對說明（綠字）</td>
+<td>#276B4A / #F7F5F0</td>
+<td>5.86:1</td>
+<td>#5CC28E / #121A24</td>
+<td>7.98:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>解析</td>
+<td>答錯說明（紅字）</td>
+<td>#C0392B / #F7F5F0</td>
+<td>4.99:1</td>
+<td>#FF8A70 / #121A24</td>
+<td>7.61:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>解析</td>
+<td>答對圓圈（白勾綠底）</td>
+<td>#FFFFFF / #2E7D57</td>
+<td>5.02:1</td>
+<td>#FFFFFF / #3E9A6C</td>
+<td>3.47:1</td>
+<td>3.0:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>解析</td>
+<td>答錯圓圈（白叉紅底）</td>
+<td>#FFFFFF / #C0392B</td>
+<td>5.44:1</td>
+<td>#FFFFFF / #C0392B</td>
+<td>5.44:1</td>
+<td>3.0:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>解析</td>
+<td>情境框</td>
+<td>#1B2A3A / #EFEBE3</td>
+<td>12.28:1</td>
+<td>#E8EDF2 / #243142</td>
+<td>11.19:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>今日完成</td>
+<td>答對題數（大字）</td>
+<td>#F2A66E / #1B2A3A</td>
+<td>7.27:1</td>
+<td>#F2A66E / #0F1722</td>
+<td>8.97:1</td>
+<td>3.0:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>今日完成</td>
+<td>未取得徽章文字</td>
+<td>#4F5B67 / #FFFFFF</td>
+<td>6.94:1</td>
+<td>#B8C3CF / #1B2633</td>
+<td>8.56:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>我的</td>
+<td>設定選中（深藍粗框）</td>
+<td>#1B2A3A / #FFFFFF</td>
+<td>14.59:1</td>
+<td>#E8EDF2 / #1B2633</td>
+<td>13.00:1</td>
+<td>3.0:1</td>
+<td>通過</td>
+</tr>
+</tbody>
+</table>
+<p>26 組全部通過。另外用 Playwright 掃描每一頁的實際文字（淺色、深色 × 趣味、安心），沒有低於標準的文字。只有題目模擬畫面裡不能點的假連結例外：那是模仿詐騙訊息的外觀，不是 App 的操作。</p>
+<h2 id="nielsen">四、Nielsen 十大原則自評</h2>
+<table>
+<thead>
+<tr>
+<th>原則</th>
+<th>自評（一句話）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 系統狀態看得見</td>
+<td>上方有「第 2／3 題」和進度條，倒數圈顯示秒數，載入時顯示「正在準備今日題目…」，答完馬上看到對錯。</td>
+</tr>
+<tr>
+<td>2. 貼近真實世界</td>
+<td>題目做成簡訊、LINE、來電、Email 的手機畫面，用語是「查證」「165 專線」這類日常說法，不用術語。</td>
+</tr>
+<tr>
+<td>3. 使用者能控制、能離開</td>
+<td>作答中隨時可按 ✕ 離開，會先確認「離開，回首頁」；安心模式可以先改答案再送出。</td>
+</tr>
+<tr>
+<td>4. 一致性與標準</td>
+<td>主要按鈕一律是橘底白字、次要是外框、連結是藍色底線，三個分頁固定在底部。</td>
+</tr>
+<tr>
+<td>5. 預防錯誤</td>
+<td>清除紀錄要再確認，按鈕寫明「清除全部紀錄」；安心模式要按「送出 B，看解析」才算答案，不會誤觸。</td>
+</tr>
+<tr>
+<td>6. 辨識而非回憶</td>
+<td>答錯時把「你的選擇」和「正確做法」並排，訊息裡直接標出警訊，不用自己記哪裡有問題。</td>
+</tr>
+<tr>
+<td>7. 彈性與效率</td>
+<td>趣味模式限時加分，安心模式大字不限時；電腦可以用 A／B／C 和 Enter 作答；可以加到主畫面離線使用。</td>
+</tr>
+<tr>
+<td>8. 美觀與簡約</td>
+<td>每頁只有一個橘色主要按鈕，橘色面積約 7%，其他資訊收在卡片裡，沒有廣告和排行榜。</td>
+</tr>
+<tr>
+<td>9. 幫助使用者認出、診斷、修復錯誤</td>
+<td>網路中斷時寫「已保存你的作答，請按『重新載入』」，語音不能播放時提示調高音量或改看文字。</td>
+</tr>
+<tr>
+<td>10. 說明與文件</td>
+<td>第一次使用有模式說明，每題解析附查證步驟和語音解說，首頁和「我的」頁都有 165 專線。</td>
+</tr>
+</tbody>
+</table>
 </main></body></html>
