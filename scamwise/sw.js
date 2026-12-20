@@ -1,8 +1,8 @@
 // 識詐日常 SCAMWISE：離線快取
 // 頁面與題庫「網路優先」：有網路就拿最新版，沒網路才用上次存下的版本。
 // 圖示與字型「快取優先」：不常變動，存一次就好。
-const CACHE = 'scamwise-v12';
-const SHELL = ['./', './index.html', './questions.json', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg'];
+const CACHE = 'scamwise-v13';
+const SHELL = ['./', './index.html', './questions.json', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg', './story/'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

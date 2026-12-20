@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1B2A3A">
+<title>劇情模式：十二點前｜識詐日常 SCAMWISE</title>
+<meta name="description" content="識詐日常的劇情模式：接手一支手機，面對一通假客服電話，六個選擇、三種結局。">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --brand:#1B2A3A; --act:#B04A18; --ok:#2E7D57; --err:#C0392B; --mid:#8A5A00; --link:#2F6690;
+  --bg:#F7F5F0; --surface:#FFFFFF; --surface2:#EFEBE3; --ink:#1B2A3A; --mute:#4F5B67; --line:#E2DDD3;
+  --actText:#B04A18; --fs:1.125; --btnH:56px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){--brand:#0F1722; --bg:#121A24; --surface:#1B2633; --surface2:#243142; --ink:#E8EDF2; --mute:#B8C3CF; --line:#2E3B4C; --link:#8DB8E0; --actText:#F2A06E}
+}
+:root[data-theme=dark]{color-scheme:dark;--brand:#0F1722; --bg:#121A24; --surface:#1B2633; --surface2:#243142; --ink:#E8EDF2; --mute:#B8C3CF; --line:#2E3B4C; --link:#8DB8E0; --actText:#F2A06E}
+:root[data-theme=light]{color-scheme:light}
+body.care{--fs:1.375; --btnH:64px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 外框：SCAMWISE 樣式 */
+.app{height:100dvh;display:flex;flex-direction:column}
+.top{flex:none;display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top,0px)) 8px 6px;background:var(--brand);color:#fff}
+.top a{display:inline-flex;align-items:center;gap:4px;min-height:48px;padding:0 10px;color:#fff;text-decoration:none;font-weight:700;border-radius:8px;font-size:15px}
+.top .ttl{flex:1;text-align:center;font-weight:900;font-size:16px;line-height:1.3}
+.top .ttl small{display:block;font-weight:400;font-size:12px;color:#C9D3DD}
+.top .step{min-width:86px;text-align:right;padding-right:8px;font-size:13px;color:#C9D3DD}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px;width:100%;margin:0 auto}
+.cap{flex:none;font-size:calc(15px * var(--fs) / 1.125)}
+.cap .at{color:var(--mute);font-weight:700;font-size:.86em;margin:0}
+.cap .nar{margin:2px 0 0;line-height:1.55}
+.cap .who,.cap h1{display:none}
+.phone{flex:1;min-height:0;width:100%;border-radius:24px;box-shadow:0 0 0 1px var(--line),0 6px 20px rgba(27,42,58,.08)}
+@media (min-width:761px){
+  .stage{max-width:1100px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center;padding:16px 28px}
+  .cap{font-size:20px}.cap .at{font-size:15px}
+  .cap h1{display:block;font-size:44px;line-height:1.1;margin:0 0 18px;font-weight:900}
+  .cap .who{display:block;color:var(--mute);font-size:14px;margin:28px 0 0}
+  .phone{width:392px;height:min(820px,calc(100dvh - 110px));border-radius:48px;background:#050b0b;padding:11px;box-shadow:0 30px 80px rgba(0,0,0,.35),inset 0 0 0 2px #2a3a3a}
+  .phone .scr{border-radius:38px}
+  .island{display:block!important}
+}
+
+/* 手機模擬畫面：維持原劇情樣式 */
+.scr{position:relative;height:100%;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;background:#f3f5f3;color:#17211f;--b:15px;--ch:15px}
+body.care .scr{--b:18px;--ch:18px}
+.sb{flex:none;display:flex;justify-content:space-between;align-items:center;padding:10px 26px 6px;font-size:14px;font-weight:700;position:relative;z-index:3}
+.sb i{display:inline-block;width:22px;height:11px;border:1.5px solid currentColor;border-radius:3px;position:relative}
+.sb i::after{content:"";position:absolute;inset:1.5px;width:65%;background:currentColor;border-radius:1px}
+.island{display:none;position:absolute;top:10px;left:50%;translate:-50% 0;width:104px;height:28px;border-radius:20px;background:#000;z-index:4}
+.dark{background:#10201f;color:#eef3ef}
+.scr.plain{background:var(--surface);color:var(--ink)}
+.body{flex:1;min-height:0;overflow-y:auto;position:relative}
+.lock{background:linear-gradient(180deg,#2c4d4c 0%,#16302f 55%,#0b1a1a 100%);color:#fff}
+.lock .clock{text-align:center;padding-top:18px}
+.lock .clock small{display:block;font-size:16px;opacity:.85}
+.lock .clock b{display:block;font-size:76px;line-height:1;font-weight:700;letter-spacing:-1px}
+.note{margin:10px 14px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.16)}
+.note .h{display:flex;justify-content:space-between;font-size:13px;opacity:.85}
+.note p{margin:2px 0 0;font-size:var(--b);line-height:1.45}
+.ring{margin:18px 14px;padding:16px;border-radius:22px;background:rgba(255,255,255,.94);color:#17211f;display:flex;gap:12px;align-items:center;animation:pulse 1.6s ease-in-out infinite}
+.ring .av{width:46px;height:46px;border-radius:50%;background:#c9d3d0;display:grid;place-items:center;font-weight:700;flex:none}
+.ring b{display:block;font-size:17px}.ring small{color:#4f5d5a;font-size:13px}
+@keyframes pulse{50%{transform:scale(1.02)}}
+.call{background:linear-gradient(180deg,#1d3534,#0e1b1b);color:#fff}
+.call .top2{text-align:center;padding:8px 16px 12px}
+.call .top2 .av{width:68px;height:68px;border-radius:50%;margin:0 auto 8px;background:#3b5553;display:grid;place-items:center;font-size:26px;font-weight:700}
+.call .top2 b{font-size:20px;display:block}.call .top2 small{opacity:.8;font-size:14px}
+.chat{background:#dbe5e2}
+.chead{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px 10px;background:#fff;border-bottom:1px solid #d3dbd8}
+.chead .av{width:36px;height:36px;border-radius:50%;background:#2f6b4f;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700;flex:none}
+.chead b{display:block;font-size:16px;line-height:1.3}.chead small{color:#2f6b4f;font-size:12px}
+.log{padding:12px 12px 16px;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:82%;padding:9px 13px;border-radius:18px;font-size:var(--b);line-height:1.5;animation:in .25s ease-out;word-break:break-word}
+.t{align-self:flex-start;background:#fff;border-top-left-radius:6px}
+.m{align-self:flex-end;background:#1f7a63;color:#fff;border-top-right-radius:6px}
+.call .t{background:rgba(255,255,255,.12)}
+.call .m{background:#B04A18}
+.call .lab{font-size:12px;opacity:.75;margin:4px 4px -4px}
+.call .lab.r{text-align:right}
+.typ{align-self:flex-start;background:#fff;border-radius:18px;padding:12px 14px;display:flex;gap:4px}
+.typ i{width:7px;height:7px;border-radius:50%;background:#8a9a96;animation:dot 1s infinite}
+.typ i:nth-child(2){animation-delay:.15s}.typ i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25}}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.ahead{flex:none;padding:10px 18px 14px;color:#fff}
+.ahead b{font-size:20px}.ahead small{display:block;opacity:.9;font-size:13px}
+.shop .ahead{background:#B8561C}.bank .ahead{background:#2f6b4f}
+.mcard{margin:12px 14px;padding:14px 16px;border-radius:16px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);font-size:var(--b)}
+.mcard h3{margin:0 0 6px;font-size:14px;color:#4f5d5a;font-weight:500}
+.mrow{display:flex;justify-content:space-between;gap:10px}
+.big{font-size:30px;font-weight:700;margin:2px 0}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:#e3f3ec;color:#1f6b52}
+.warn{background:#fff1ee;border:1px solid #f4b3a8}
+.warn b{color:#B23A28}
+.ban{position:absolute;left:10px;right:10px;top:40px;z-index:5;padding:10px 14px;border-radius:18px;background:rgba(250,250,250,.98);color:#17211f;box-shadow:0 8px 24px rgba(0,0,0,.25);transform:translateY(-140%);transition:transform .35s}
+.ban.on{transform:none}
+.ban .h{font-size:12px;color:#4f5d5a;display:flex;justify-content:space-between}
+.ban p{margin:2px 0 0;font-size:calc(var(--b) - 1px);line-height:1.45}
+.sheet{flex:none;background:#fff;border-top:1px solid #d3dbd8;padding:10px 12px 14px;color:#17211f}
+.sheet[hidden]{display:none}
+.sheet .h{font-size:13px;color:#4f5d5a;margin:0 4px 4px}
+.ch{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;min-height:var(--btnH);padding:10px 14px;margin-top:8px;border:1.5px solid #c9d1ce;border-radius:8px;background:#f6f8f7;font-size:var(--ch);color:#17211f}
+.ch::after{content:"›";font-size:22px;color:#5c6b68}
+.ch:active{background:#e6eeeb}
+.skip{position:absolute;right:10px;bottom:10px;z-index:6;border:0;border-radius:24px;min-height:48px;padding:0 16px;background:rgba(0,0,0,.6);color:#fff;font-size:14px}
+
+/* 開始與結局：SCAMWISE 樣式 */
+.start,.end{background:var(--surface);color:var(--ink)}
+.start{display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px 24px;font-size:calc(16px * var(--fs) / 1.125)}
+.start h2{font-size:44px;font-weight:900;line-height:1.1;margin:0 0 12px}
+.start p{margin:0 0 8px;color:var(--mute)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:var(--btnH);border-radius:8px;font-weight:700;font-size:1.05em;text-decoration:none;margin-top:10px}
+.btn.primary{border:0;background:var(--act);color:#fff}
+.btn.ghost{border:2px solid var(--mute);background:var(--surface);color:var(--ink)}
+.start .btn.primary{margin:18px 0 12px}
+.fine{font-size:.82em;color:var(--mute);line-height:1.6}
+.end{padding:4px 18px 24px;font-size:calc(16px * var(--fs) / 1.125)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.9em;padding:4px 12px;border-radius:99px;color:#fff}
+.tag .ic{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.25);font-weight:900;font-size:13px}
+.end h2{font-size:1.5em;line-height:1.3;margin:12px 0 8px}
+.end p{color:var(--mute);margin:0 0 12px}
+.tip{border-left:4px solid var(--ink);background:var(--surface2);border-radius:0 8px 8px 0;padding:10px 12px;margin:14px 0;color:var(--ink)}
+.tip small{display:block;color:var(--mute);font-size:.85em}
+.tabs{display:flex;gap:4px;margin:6px 0 14px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;min-height:48px;border:0;background:none;color:var(--mute);border-bottom:3px solid transparent;font-weight:700}
+.tabs button[aria-pressed=true]{color:var(--actText);border-color:var(--act)}
+.got{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0 4px;font-size:.85em;color:var(--mute)}
+.got>span{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:99px;border:1.5px dashed var(--mute)}
+.got>span.y{color:#fff;border:1.5px solid transparent}
+.rv{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:12px 2px;min-height:48px}
+.rv small{display:block;color:var(--mute);font-size:.8em}
+.rv b{font-weight:700}.rv em{display:block;font-style:normal;color:var(--mute);font-size:.92em;margin-top:4px}
+.rv .back{color:var(--link);font-size:.85em;text-decoration:underline}
+body.rm *,body.rm *::before{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <a href="../" aria-label="回識詐日常首頁"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>首頁</a>
+  <div class="ttl">十二點前<small>劇情模式</small></div>
+  <div class="step" id="step" aria-live="polite"></div>
+ </header>
+ <main class="stage">
+  <section class="cap" aria-live="polite">
+   <h1 id="ttl">一通客服電話</h1>
+   <p class="at" id="at">20:41　台北　租屋處</p>
+   <p class="nar" id="nar">下班剛到家，手機響了。</p>
+   <p class="who">主角：宇辰，27 歲，上班族。存款 38,240 元。</p>
+  </section>
+  <div class="phone"><div class="scr" id="scr"></div></div>
+ </main>
+</div>
+<noscript><p style="padding:16px">這個劇情需要開啟 JavaScript 才能玩。</p></noscript>
+<script>
+{
+/* 沿用 SCAMWISE 的外觀、安心模式、字級設定（只讀，不改原本紀錄） */
+let P = {};
+try { P = JSON.parse(localStorage.getItem('scamwise.v2') || '{}') || {}; } catch (e) { P = {}; }
+const care = P.mode === 'care';
+if (P.theme === 'light' || P.theme === 'dark') document.documentElement.dataset.theme = P.theme;
+document.body.classList.toggle('care', care);
+document.body.classList.toggle('rm', !!P.reduceMotion);
+document.body.style.setProperty('--fs', String((care ? 1.375 : 1.125) + (Number(P.scale) || 0) * 0.125));
+
+const now = new Date(), MD = `${now.getMonth() + 1}月${now.getDate()}日`, SD = `${now.getMonth() + 1}/${now.getDate()}`;
+const N={
+ start:{label:'來電',scr:'lock',at:'20:41　台北　租屋處',time:'20:41',
+  nar:'下班剛到家，手機響了。是剛剛取貨的那家購物網站嗎？',
+  ch:[{t:'接起來',go:'call1',note:'來電顯示可以造假。接電話不危險，危險的是照著對方的指示做。'},
+      {t:'先不接，打開拾貨網 App 看訂單',go:'shop',note:'先回到自己熟悉的官方管道查，是最穩的第一步。'}]},
+ call1:{label:'自稱客服的來電',scr:'call',th:'call',fresh:true,at:'20:42　通話中',time:'20:42',
+  nar:'三萬五千多。我明明只買了一件外套。',
+  lines:[['t','您好，這邊是拾貨網客服，敝姓林。'],['t','您 12 月 3 號那筆訂單，倉管人員操作錯誤，把您設成了批發會員。'],['t','如果不處理，今晚 12 點起每個月會從您帳戶扣 2,980 元，一共 12 期。']],
+  ch:[{t:'「那要怎麼取消？」',say:'那要怎麼取消？',go:'chat1',note:'「誤設批發會員」「解除分期」是常見的詐騙開場，電商不會打電話叫你處理扣款。'},
+      {t:'「我自己打官方客服確認。」',say:'我自己打官方客服確認。',go:'shop',note:'掛斷後自己查證，對方就沒機會繼續帶著你走。'}]},
+ shop:{label:'拾貨網 App',scr:'shop',at:'20:44　拾貨網 App',time:'20:44',
+  nar:'訂單一切正常，也沒看到什麼批發會員。',
+  ch:[{t:'打 App 裡的官方客服電話',go:'safe',note:'用自己查到的官方電話回撥，不要用對方報給你的號碼。'},
+      {t:'還是回撥剛剛那支號碼問清楚',go:'call1',note:'回撥來路不明的號碼，等於回到對方準備好的劇本裡。'}]},
+ chat1:{label:'訊聊：陳專員',scr:'chat',th:'chat',at:'20:47　訊聊',time:'20:47',
+  who:'青禾銀行 陳專員',nar:'林先生說會請銀行專員加我。不到一分鐘，好友邀請就來了。',
+  lines:[['t','您好，我是青禾銀行反詐騙中心陳專員，員工編號 A0937。'],['t','拾貨網已經通報這筆錯誤扣款，我協助您在系統上解除。'],['t','請提供您的網銀帳號，以及金融卡卡號末四碼。']],
+  ch:[{t:'照著提供',say:'帳號 0921-……，末四碼 6021',go:'sms1',note:'銀行不會用私人聊天帳號找你處理扣款。名稱、頭像、「官方」字樣都能自己取。'},
+      {t:'「我打卡片背面的銀行電話確認。」',say:'我打卡片背面的銀行電話確認。',go:'safe',note:'卡片背面的電話是自己就能查到的官方管道。'}]},
+ sms1:{label:'驗證碼簡訊',scr:'chat',th:'chat',at:'20:51　訊聊',time:'20:51',
+  who:'青禾銀行 陳專員',nar:'簡訊最後一句寫著：「請勿告知他人」。',
+  banner:{app:'簡訊',from:'青禾銀行',x:'您正在設定約定轉入帳號 812-•••4417，驗證碼 482913，請勿告知他人。'},
+  lines:[['t','好的，系統已經送出驗證。'],['t','請把剛剛收到的 6 位數驗證碼回傳給我，才能完成解除。']],
+  ch:[{t:'把驗證碼傳給他',say:'482913',go:'bank1',note:'驗證碼是轉帳和設定帳號的鑰匙，誰要都不能給，包括自稱銀行的人。'},
+      {t:'「簡訊說是設定約定帳號，不是取消扣款？」',say:'簡訊說是設定約定帳號，不是取消扣款？',go:'chat2',note:'簡訊寫的事跟對方說的不一樣，這就是警訊。'}]},
+ chat2:{label:'陳專員催促',scr:'chat',th:'chat',at:'20:53　訊聊',time:'20:53',
+  who:'青禾銀行 陳專員',nar:'他越講越急。',
+  lines:[['t','那是系統的固定用語，您不用擔心。'],['t','現在快 9 點了，12 點前沒處理完，第一期就會扣款。'],['t','後面還有很多客戶在排，請您配合。']],
+  ch:[{t:'怕被扣錢，還是把驗證碼給他',say:'482913',go:'bank1',note:'催促和倒數是詐騙最常用的壓力。越急，越要停下來。'},
+      {t:'封鎖他，打 165 問清楚',go:'safe',note:'165 反詐騙諮詢專線可以幫你判斷是不是詐騙。'}]},
+ bank1:{label:'網銀通知',scr:'bank',at:'21:14　青禾銀行 App',time:'21:14',
+  nar:'帳戶裡多了一個我不認識的約定帳號。',
+  banner:{app:'訊聊',from:'青禾銀行 陳專員',x:'解除完成一半了。請把餘額先轉到安全帳戶做驗證，30 分鐘內原路退回。'},
+  ch:[{t:'照他說的轉出 38,000 元',go:'bad',note:'沒有「安全帳戶」或「轉帳驗證」這種事，錢轉出去就很難追回。'},
+      {t:'停下來，馬上打給銀行',go:'half',note:'發現不對就打銀行凍結、報警，還來得及擋下損失。'}]}
+};
+/* 結局：顏色之外另有圖示和文字（色盲也分得出來） */
+const E={
+ bad:{tag:'被騙',ic:'✕',c:'var(--err)',t:'三萬八，轉進了「安全帳戶」',
+  x:'你照著陳專員的話轉出 38,000 元。30 分鐘過去，錢沒有退回，聊天帳號也不見了。打去拾貨網的官方客服，對方說從來沒打過電話給你。',
+  tip:'ATM 和網路銀行只能轉帳，不能「解除分期」。接到要你操作帳戶的電話，直接掛斷。'},
+ half:{tag:'半路察覺',ic:'!',c:'var(--mid)',t:'錢還在，但帳戶已經被動過',
+  x:'銀行客服立刻凍結了那個陌生的約定帳號，錢沒有轉出去。不過你得改網銀密碼、跑分行重新設定，還要去派出所報案。',
+  tip:'驗證碼給出去，就像鑰匙被複製。一發現就打銀行凍結。'},
+ safe:{tag:'及時識破',ic:'✓',c:'var(--ok)',t:'掛掉電話，什麼都沒少',
+  x:'你自己查證，確認拾貨網和銀行都沒打過這通電話。帳戶裡的 38,240 元一塊都沒少，那件外套也好好掛在衣櫃裡。',
+  tip:'掛斷，自己找官方電話回撥，或打 165 反詐騙諮詢專線。'}
+};
+const KEY='scamwise.story.twelve';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||!!P.reduceMotion||care;
+const $=i=>document.getElementById(i);
+const scr=$('scr');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={view:'start',cur:'start',path:[],end:null,tab:'end'};
+let timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const stop=()=>{timers.forEach(clearTimeout);timers=[]};
+function got(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v.filter(k=>E[k]):[]}catch(e){return[]}}
+function unlock(k){try{const u=got();if(!u.includes(k)){u.push(k);localStorage.setItem(KEY,JSON.stringify(u))}}catch(e){}}
+function cap(at,nar,ttl){$('at').textContent=at;$('nar').textContent=nar;if(ttl)$('ttl').textContent=ttl}
+function stepText(t){$('step').textContent=t}
+const sb=t=>`<div class="island"></div><div class="sb" aria-hidden="true"><span>${t}</span><span>▂▄▆ <i></i></span></div>`;
+const bub=(l,call)=>(call?`<div class="lab ${l[0]=='m'?'r':''}">${l[0]=='m'?'你':'林先生'}</div>`:'')+`<div class="bub ${l[0]}">${esc(l[1])}</div>`;
+const tagHTML=e=>`<span class="tag" style="background:${e.c}"><span class="ic" aria-hidden="true">${e.ic}</span>${e.tag}</span>`;
+
+function threads(){
+ const th={};
+ for(const p of S.path){const n=N[p.id];if(!n.th)continue;if(n.fresh)th[n.th]=[];(th[n.th]=th[n.th]||[]).push(...n.lines);const c=n.ch[p.pick];if(c.say)th[n.th].push(['m',c.say])}
+ return th;
+}
+function screenHTML(n,old){
+ if(n.scr=='lock')return `<div class="body lock">${sb(n.time)}<div class="clock"><small>${MD}</small><b>${n.time}</b></div>
+  <div class="note"><div class="h"><span>簡訊　拾貨網</span><span>1 小時前</span></div><p>您的訂單 #A2381 已在超商取貨完成，感謝購買。</p></div>
+  <div class="ring"><div class="av">?</div><div><b>02-2●●●-1688</b><small>來電中　未儲存的號碼</small></div></div></div>`;
+ if(n.scr=='call')return `<div class="body call">${sb(n.time)}<div class="top2"><div class="av">林</div><b>02-2●●●-1688</b><small>通話中　自稱拾貨網客服</small></div><div class="log" id="log">${old.map(l=>bub(l,1)).join('')}</div></div>`;
+ if(n.scr=='chat')return `${sb(n.time)}<div class="chead"><span aria-hidden="true">‹</span><div class="av">青</div><div><b>${esc(n.who)}</b><small>✔ 官方帳號</small></div></div><div class="body chat"><div class="log" id="log">${old.map(l=>bub(l)).join('')}</div></div>`;
+ if(n.scr=='shop')return `${sb(n.time)}<div class="body shop"><div class="ahead"><b>拾貨網</b><small>我的訂單</small></div>
+  <div class="mcard"><h3>訂單 #A2381　12/03</h3><div class="mrow"><span>防潑水連帽外套</span><b>NT$1,290</b></div><p style="margin:6px 0 0"><span class="pill">已取貨</span>　付款方式：超商取貨付款</p></div>
+  <div class="mcard"><h3>會員等級</h3><div class="mrow"><span>一般會員</span><span>無分期、無定期扣款</span></div></div>
+  <div class="mcard warn"><b>客服公告</b><p style="margin:4px 0 0">本站不會以電話要求您操作 ATM、網路銀行，也不會向您索取驗證碼。客服專線請以 App 內顯示為準。</p></div></div>`;
+ if(n.scr=='bank')return `${sb(n.time)}<div class="body bank"><div class="ahead"><b>青禾銀行</b><small>行動銀行</small></div>
+  <div class="mcard"><h3>活期存款　0921-…-6021</h3><div class="big">NT$38,240</div><div class="mrow"><span>可用餘額</span><span>今日 21:14</span></div></div>
+  <div class="mcard warn"><b>約定轉入帳號已新增</b><p style="margin:4px 0 0">812-•••4417　今日 20:52 設定完成。若非本人操作，請立即與本行聯絡。</p></div>
+  <div class="mcard"><h3>最近交易</h3><div class="mrow"><span>${SD} 薪資入帳</span><span>+42,000</span></div><div class="mrow"><span>${SD} 房租轉出</span><span>-16,500</span></div></div></div>`;
+}
+function sheet(n){return `<div class="sheet" id="sheet" hidden><p class="h">選擇下一步</p>${n.ch.map((c,i)=>`<button class="ch" data-i="${i}">${esc(c.t)}</button>`).join('')}</div>`}
+function banner(n){return n.banner?`<div class="ban" id="ban" role="status"><div class="h"><span>${esc(n.banner.app)}　${esc(n.banner.from)}</span><span>現在</span></div><p>${esc(n.banner.x)}</p></div>`:''}
+
+function renderPlay(anim){
+ stop();
+ const n=N[S.cur];cap(n.at,n.nar,'一通客服電話');stepText(`第 ${S.path.length+1} 個選擇`);
+ const th=threads();let old=[];
+ if(n.th)old=n.fresh?[]:(th[n.th]||[]);
+ const fresh=n.th?n.lines:[];
+ const quick=!anim||reduce;
+ scr.className='scr'+(n.scr=='call'||n.scr=='lock'?' dark':'');
+ scr.innerHTML=screenHTML(n,quick?old.concat(fresh):old)+banner(n)+sheet(n)+(quick?'':'<button class="skip" id="skip">略過動畫</button>');
+ const log=$('log');
+ const show=()=>{const b=$('ban');if(b)b.classList.add('on');$('sheet').hidden=false;const k=$('skip');if(k)k.remove();if(log&&log.lastElementChild)log.lastElementChild.scrollIntoView({block:'end'})};
+ scr.querySelectorAll('.ch').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+ if(quick){show();return}
+ $('skip').onclick=()=>renderPlay(false);
+ let i=0;
+ const step=()=>{
+  if(i>=fresh.length){if(n.banner){later(()=>{$('ban').classList.add('on');later(show,900)},300)}else later(show,250);return}
+  const l=fresh[i++];
+  const put=()=>{log.insertAdjacentHTML('beforeend',bub(l,n.scr=='call'));log.lastElementChild.scrollIntoView({block:'end'});later(step,n.scr=='call'?900:350)};
+  if(n.scr=='chat'&&l[0]=='t'){log.insertAdjacentHTML('beforeend','<div class="typ" aria-hidden="true"><i></i><i></i><i></i></div>');const ty=log.lastElementChild;ty.scrollIntoView({block:'end'});later(()=>{ty.remove();put()},800)}
+  else put();
+ };
+ later(step,n.scr=='call'?500:300);
+}
+function pick(i){
+ const c=N[S.cur].ch[i];
+ S.path.push({id:S.cur,pick:i});
+ if(E[c.go]){S.view='end';S.end=c.go;S.tab='end';unlock(c.go);render(true)}
+ else{S.cur=c.go;render(true)}
+}
+function renderStart(){
+ stop();cap('一個晚上，六個選擇','你接手宇辰的手機。對方說今晚 12 點前不處理，就要開始扣款。','十二點前');stepText('');
+ scr.className='scr plain';
+ const u=got();
+ scr.innerHTML=`<div class="body start">${sb('20:41')}<div style="flex:1"></div>
+  <h2>十二點前</h2><p>一通「客服」來電，說你被設成了分期扣款。</p><p>讀訊息、接電話、開 App，決定要照做、查證，還是掛斷。</p>
+  <button class="btn primary" id="go">開始劇情</button>
+  ${u.length?`<p class="fine" style="margin:0 0 8px">已解鎖 ${u.length} / 3 個結局</p>`:''}
+  <p class="fine">約 3 分鐘${care?'，安心模式會直接顯示全部對話':''}。劇情、人物、公司、號碼都是虛構的，不會讀取你的手機或任何資料。遇到可疑電話可撥 165 反詐騙諮詢專線。</p></div>`;
+ $('go').onclick=()=>{S={view:'play',cur:'start',path:[],end:null,tab:'end'};render(true)};
+}
+function renderEnd(){
+ stop();const e=E[S.end],u=got();
+ cap('結局　'+e.tag,e.t,'一通客服電話');stepText(`做了 ${S.path.length} 個選擇`);
+ scr.className='scr plain';
+ const tabs=`<div class="tabs"><button data-t="end" aria-pressed="${S.tab=='end'}">你的結局</button><button data-t="rv" aria-pressed="${S.tab=='rv'}">回看選擇</button></div>`;
+ const body=S.tab=='end'?`${tagHTML(e)}<h2>${e.t}</h2><p>${e.x}</p>
+  <div class="tip"><small>如果遇到相同情況</small>${e.tip}</div>
+  <div class="got">已解鎖 ${u.length} / 3 個結局：${Object.keys(E).map(k=>u.includes(k)?`<span class="y" style="background:${E[k].c}"><span aria-hidden="true">${E[k].ic}</span>${E[k].tag}</span>`:'<span>未解鎖</span>').join('')}</div>
+  <button class="btn primary" id="rvgo">回看我的選擇</button>
+  <a class="btn ghost" href="tel:165">撥打 165 反詐騙諮詢專線</a>
+  <button class="btn ghost" id="again">從頭再玩</button>
+  <a class="btn ghost" href="../">回 SCAMWISE 首頁</a>`
+ :`<p>點任一個選擇，回到那一刻重選。</p>${S.path.map((p,k)=>{const n=N[p.id],c=n.ch[p.pick];return `<button class="rv" data-k="${k}"><small>${String(k+1).padStart(2,'0')}　${n.label}</small><b>${esc(c.t)}</b><em>${esc(c.note)}</em><span class="back">回到這一刻重選 ›</span></button>`}).join('')}
+  <button class="btn ghost" id="again">從頭再玩</button>`;
+ scr.innerHTML=`${sb('21:30')}<div class="body end">${tabs}${body}</div>`;
+ scr.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;renderEnd()});
+ scr.querySelectorAll('.rv').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;S.cur=S.path[k].id;S.path=S.path.slice(0,k);S.view='play';S.end=null;render(false)});
+ const r=$('rvgo');if(r)r.onclick=()=>{S.tab='rv';renderEnd()};
+ $('again').onclick=()=>{S={view:'play',cur:'start',path:[],end:null,tab:'end'};render(true)};
+}
+function render(anim){if(S.view=='start')renderStart();else if(S.view=='end')renderEnd();else renderPlay(anim)}
+render(false);
+}
+</script>
+</body>
+</html>
