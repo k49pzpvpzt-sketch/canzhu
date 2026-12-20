@@ -44,6 +44,7 @@ a{color:var(--link)}
 .cap{flex:none;font-size:calc(18px * var(--fs) / 1.125);line-height:1.7}
 .cap .at{color:var(--mute);font-weight:700;font-size:max(15px,.8em);margin:0}
 .cap .nar{margin:0;line-height:1.7}
+[tabindex="-1"]:focus{outline:none}
 .cap .who,.cap h1{display:none}
 .phone{flex:1;min-height:0;width:100%;border-radius:24px;box-shadow:0 0 0 1px var(--line),0 6px 20px rgba(27,42,58,.08)}
 @media (min-width:761px){
@@ -124,8 +125,8 @@ body.care .lab{font-size:16px}
 
 /* 開始與結局：SCAMWISE 樣式 */
 .start,.end{background:var(--surface);color:var(--ink)}
-.start{display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px 24px;font-size:calc(18px * var(--fs) / 1.125);line-height:1.7}
-.start h2{font-size:44px;font-weight:900;line-height:1.1;margin:0 0 12px}
+.start{display:flex;flex-direction:column;justify-content:flex-start;padding:0 22px 24px;font-size:calc(18px * var(--fs) / 1.125);line-height:1.7}
+.start h2{font-size:min(44px,11vw);font-weight:900;line-height:1.1;margin:0 0 12px}
 .start p{margin:0 0 8px;color:var(--mute)}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:var(--btnH);border-radius:8px;font-weight:700;font-size:1.05em;text-decoration:none;margin-top:10px}
 .btn.primary{border:0;background:var(--act);color:#fff}
@@ -419,7 +420,7 @@ function renderPlay(anim){
  if(P.voice)speak(nodeSpeech(n,true));
  $('top').querySelector('.ttl small').textContent=`第 ${S.path.length+1} 個選擇・${st.kind}`;
  if(quick){show();return}
- $('skip').onclick=()=>{const v=P.voice;P.voice=false;renderPlay(false);P.voice=v};
+ $('skip').onclick=()=>{const v=P.voice;P.voice=false;renderPlay(false);P.voice=v;land(document.querySelector('.ch'))};
  let i=0;
  const step=()=>{
   if(i>=fresh.length){if(n.banner){later(()=>{$('ban').classList.add('on');later(show,900)},300)}else later(show,250);return}
@@ -496,14 +497,16 @@ function renderEnd(){
  :`<p>點任一個選擇，回到那一刻重選。</p>${S.path.map((p,k)=>{const n=st.N[p.id],c=n.ch[p.pick];return `<button class="rv" data-k="${k}"><small>${String(k+1).padStart(2,'0')}　${esc(n.label)}</small><b>${esc(c.t)}</b><em>${esc(c.note)}</em><span class="back">回到這一刻重選 ›</span></button>`}).join('')}
   <div class="acts"><button class="btn ghost" id="again">從頭再玩</button></div>`;
  scr.innerHTML=`${sb(st.endTime)}<div class="body end">${tabs}${body}</div>`;
- scr.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;hush();renderEnd()});
+ scr.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;hush();renderEnd();land(document.querySelector(`.tabs button[data-t="${S.tab}"]`))});
  scr.querySelectorAll('.rv').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;S.cur=S.path[k].id;S.path=S.path.slice(0,k);S.view='play';S.end=null;render(false)});
- const r=$('rvgo');if(r)r.onclick=()=>{S.tab='rv';hush();renderEnd()};
+ const r=$('rvgo');if(r)r.onclick=()=>{S.tab='rv';hush();renderEnd();land(document.querySelector('.tabs button[data-t="rv"]'))};
  $('again').onclick=()=>{S.view='play';S.cur='start';S.path=[];S.end=null;render(true)};
  const nx=$('nextst');if(nx)nx.onclick=()=>openStory(nextSt.id);
  const tl=$('tolist');if(tl)tl.onclick=()=>{S.view='home';render()};
  if(P.voice&&S.tab==='end')speak([`結局：${em.tag}。${e.t}`,e.x,'如果遇到相同情況：'+e.tip]);
 }
+let booted=false;
+function land(el){if(!el)return;if(!el.matches('button,a[href],input,select,textarea,[tabindex]'))el.setAttribute('tabindex','-1');el.focus({preventScroll:true})}
 function render(anim){
  const inStory=S.view==='intro'||S.view==='play'||S.view==='end';
  $('page').hidden=inStory;$('stage').hidden=!inStory;
@@ -511,6 +514,8 @@ function render(anim){
  if(S.view==='home')renderHome();else if(S.view==='settings')renderSettings();
  else if(S.view==='intro')renderIntro();else if(S.view==='end')renderEnd();else renderPlay(anim);
  if(!inStory)$('page').scrollTop=0;
+ if(booted)land(S.view==='end'?document.querySelector('.body.end h2'):inStory?$('nar'):$('pagein').querySelector('h1,h2'));
+ booted=true;
 }
 /* 從 SCAMWISE 進來可帶 #twelve 之類直接開故事 */
 const h=location.hash.slice(1);if(h&&ST.find(s=>s.id===h))S={view:'intro',sid:h,cur:'start',path:[],end:null,tab:'end'};
