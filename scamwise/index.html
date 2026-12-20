@@ -834,6 +834,10 @@ function viewHome(){
       <span class="ico" style="background:var(--surface2);color:var(--ink)">${I.shuffle()}</span>
       <span class="t"><b>自由練習</b><span>隨機 3 題，不計入每日挑戰</span></span>${I.chevR()}
     </button>` : ''}
+    <a class="card row" href="story/" style="padding:14px 16px;color:inherit;text-decoration:none">
+      <span class="ico" style="background:var(--surface2);color:var(--ink)">${I.phone()}</span>
+      <span class="t"><b>劇情模式：十二點前</b><span>接手一支手機，六個選擇、三種結局，約 3 分鐘</span></span>${I.chevR()}
+    </a>
     <div class="trust">${I.lock(22)}<p><b>本 App 不會要求你提供密碼、驗證碼或先付款領獎。</b><br><span class="mute">題目中的公司、電話、網址都是虛構範例。</span></p></div>
     <a class="hotline" href="tel:165"><span class="ico" style="background:var(--surface2);color:var(--ink)">${I.phone()}</span><span class="t"><b>收到可疑訊息？</b><br>撥打反詐騙諮詢專線</span><span class="big">165</span></a>
   </main>`;
@@ -1338,6 +1342,7 @@ function viewMe(){
     <section class="card set"><h2>成就徽章（${S.badges.length}/4）</h2>
       <div class="blist">${BADGES.map(b => { const got = S.badges.includes(b.id); return `<div class="brow">${badgeSVG(b.id, got)}<div><b>${b.name}${got ? '' : '<span style="display:inline;margin-left:6px">（未取得）</span>'}</b><span>${b.desc}</span></div></div>`; }).join('')}</div></section>
     <div class="trust">${I.info(22)}<p><b>這是日常練習工具，不是鑑定訊息真偽的工具。</b><br><span class="mute">收到可疑訊息，請自己向官方管道查證，或撥打 165 反詐騙專線。本 App 不會要求你提供密碼、驗證碼或先付款領獎。</span></p></div>
+    <section class="card set"><h2>劇情模式</h2><p class="mute" style="margin:0 0 4px">「十二點前」：一通假客服電話，看你怎麼選。</p><a class="btn ghost" href="story/" style="text-decoration:none">開始劇情：十二點前</a></section>
     <a class="hotline" href="tel:165"><span class="ico" style="background:var(--surface2);color:var(--ink)">${I.phone()}</span><span class="t"><b>反詐騙諮詢專線</b><br>24 小時免付費</span><span class="big">165</span></a>
     <button class="btn danger" data-act="reset">${I.trash()} 清除所有紀錄</button>
   </main>`;
