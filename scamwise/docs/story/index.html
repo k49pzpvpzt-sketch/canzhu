@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>識詐劇場｜成品說明與 UI 準則檢查紀錄</title>
+<style>
+:root{--bg:#F7F5F0;--ink:#1B2A3A;--mute:#4F5B67;--line:#E2DDD3;--link:#2F6690;--surface:#fff;--acc:#B04A18}
+@media (prefers-color-scheme:dark){:root{--bg:#121A24;--ink:#E8EDF2;--mute:#B8C3CF;--line:#2E3B4C;--link:#8DB8E0;--surface:#1B2633;--acc:#F2A06E}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:880px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:28px;line-height:1.3;margin:40px 0 16px;border-bottom:3px solid var(--acc);padding-bottom:8px}
+h2{font-size:22px;line-height:1.35;margin:32px 0 8px}
+h3{font-size:19px;margin:24px 0 8px}
+a{color:var(--link);text-decoration:underline}
+figure{margin:16px 0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px}
+figure img{width:100%;height:auto;display:block;border-radius:4px}
+figcaption{font-size:15px;color:var(--mute);padding:6px 4px 0}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:16px;margin:16px 0}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface)}
+code{font-size:.9em;background:var(--surface);padding:1px 4px;border-radius:4px}
+.top{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.top p{margin:4px 0}
+</style></head><body><main>
+<div class="top"><p><b>識詐劇場</b>｜成品說明與 UI 準則檢查紀錄（含修改前後手機截圖）</p>
+<p><a href="../../story/">開啟識詐劇場</a>　·　<a href="../ui-w3/">SCAMWISE 的 UI 紀錄</a>　·　<a href="https://github.com/k49pzpvpzt-sketch/canzhu/tree/main/scamwise/docs/story">GitHub 資料夾</a>　·　<a href="識詐劇場UI紀錄.md">識詐劇場UI紀錄.md</a></p></div>
+<h1 id="ui">識詐劇場：成品說明與 UI 準則檢查紀錄</h1>
+<ul>
+<li>成品網址：<a href="https://k49pzpvpzt-sketch.github.io/canzhu/scamwise/story/">https://k49pzpvpzt-sketch.github.io/canzhu/scamwise/story/</a></li>
+<li>對應課程：人性化設計 W3 UI 準則（層級、間距、字級、60-30-10、對比、不只靠顏色、48px 觸控目標、四種狀態、UX 文案、不使用黑暗模式）</li>
+<li>檢查日期：2026/12/20</li>
+</ul>
+<h2 id="_1">一、成品說明</h2>
+<p><strong>一句話介紹</strong>：接手一支手機，在 4 個改編自真實新聞的詐騙故事裡做選擇，看自己會不會被騙；選錯可以回到那一刻重選。</p>
+<p><strong>和識詐日常 SCAMWISE 的關係</strong>：兩個是可以各自交出的作品。SCAMWISE 是「每天 3 題」的題庫練習；識詐劇場是「一個情境走到底」的互動劇情。識詐劇場有自己的首頁、故事清單和設定，不用先打開 SCAMWISE 也能完整使用；兩邊的首頁互相有入口。</p>
+<p><strong>目標使用者</strong></p>
+<table>
+<thead>
+<tr>
+<th>類型</th>
+<th>特徵</th>
+<th>設計上的回應</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 類：20～40 歲常用手機的人</td>
+<td>會網購、賣二手、加群組，最常遇到假買家和假投資</td>
+<td>故事節奏快，可略過動畫；每篇 3～4 分鐘</td>
+</tr>
+<tr>
+<td>B 類：55 歲以上或較少用 App 的人</td>
+<td>最常遇到假檢警和假客服，看小字吃力</td>
+<td>安心模式（大字、對話一次顯示）、文字大小三段、語音朗讀、用說的選</td>
+</tr>
+</tbody>
+</table>
+<p><strong>核心任務</strong></p>
+<ol>
+<li>從劇情清單選一個故事，玩到結局。</li>
+<li>在結局頁找到「撥打 165 反詐騙諮詢專線」。</li>
+<li>用「回看我的選擇」回到某一刻重選，找到另一種結局。</li>
+<li>打開語音朗讀，或用說的完成一個選擇。</li>
+</ol>
+<p><strong>功能</strong></p>
+<ul>
+<li>4 個故事、每篇 3 種結局（被騙／半路察覺／及時識破），結局徽章用顏色＋符號（✕ ! ✓）。</li>
+<li>劇情清單記住每個故事解鎖了哪些結局；首頁主按鈕會變成「開始第一個故事」或「繼續：故事名」。</li>
+<li>設定：文字大小（標準／大／特大）、外觀（跟隨系統／淺色／深色）、安心模式、語音朗讀、用說的選。</li>
+<li>語音朗讀：念旁白、對方說的話和選項（「請選擇。第一，…第二，…」），標題列可隨時開關，每個選擇下方有「再聽一次」。</li>
+<li>用說的選：按麥克風說「第一個」「第二個」，或說出選項裡的幾個字。畫面會顯示「聽到「…」：選擇「…」」，聽不懂時會說明原因並請使用者直接點選。</li>
+<li>不用登入、不收集個資。進度只存在這支手機的瀏覽器（localStorage，存不了時會提示）。</li>
+</ul>
+<p><strong>語音與隱私</strong>：識詐劇場不錄音、不保存聲音。「用說的選」使用瀏覽器內建的語音辨識，聲音可能會傳到瀏覽器公司的伺服器處理，這點寫在設定頁。不支援的瀏覽器會隱藏這個功能，並說明可以改用 Safari（iPhone）或 Chrome（Android）。</p>
+<p><strong>虛構聲明</strong>：故事裡的人名、公司、App、銀行、機關、電話和網址都是虛構範例（例如「鼎盛智投」「青禾銀行」「高港地方檢察署」「綠點超商」），沒有使用真實品牌、標誌或網址。手法改編自下方新聞與警方宣導。</p>
+<figure><a href="img/p0-home.jpg"><img alt="上一版只有「十二點前」一個故事；這一版是有清單、設定和語音的「識詐劇場」" src="img/p0-home.jpg" loading="lazy"></a><figcaption>上一版只有「十二點前」一個故事；這一版是有清單、設定和語音的「識詐劇場」</figcaption></figure>
+<h2 id="_2">二、故事與新聞來源</h2>
+<table>
+<thead>
+<tr>
+<th>故事</th>
+<th>主角</th>
+<th>詐騙手法</th>
+<th>敘事脈絡（開場 → 升高 → 關鍵選擇 → 結局）</th>
+<th>參考來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>十二點前</td>
+<td>宇辰，27 歲上班族</td>
+<td>假網購客服解除分期</td>
+<td>網購簡訊 → 自稱客服來電說誤設分期 → 要求操作網銀／給驗證碼 → 查證或被騙</td>
+<td>警方長年宣導的「解除分期付款」詐騙（原作，文字未改動）</td>
+</tr>
+<tr>
+<td>穩賺的群組</td>
+<td>淑芬，52 歲會計</td>
+<td>假投資群組、假 App</td>
+<td>名人廣告 → 加「助理」進 VIP 群組 → 小額獲利、出金成功 → 加碼後出金被凍結、要繳解凍金</td>
+<td><a href="https://news.pts.org.tw/article/826031">公視新聞網：假投資詐騙</a>、<a href="https://www.bnext.com.tw/article/78345/financial-fraud">數位時代：金融詐騙</a>、<a href="https://supertaste.tvbs.com.tw/hot/355795">食尚玩家：投資詐騙手法</a>、<a href="https://www.businesstoday.com.tw/article/category/183027/post/202507160037">今周刊：假投資案例</a></td>
+</tr>
+<tr>
+<td>不能說的祕密</td>
+<td>阿桂姨，74 歲獨居</td>
+<td>假戶政轉接假檢警、監管帳戶</td>
+<td>自稱戶政來電 → 轉接「警察」「檢察官」 → 要求保密、交出存款「監管」 → 到銀行臨櫃前後的決定</td>
+<td><a href="https://www.moi.gov.tw/News_Content.aspx?n=4&amp;s=339591">內政部：假冒檢警詐騙宣導</a>、<a href="https://udn.com/news/story/124490/9034972">聯合新聞網：假檢警詐騙案</a></td>
+</tr>
+<tr>
+<td>賣出去的相機</td>
+<td>品妤，22 歲大學生</td>
+<td>二手拍假買家、假客服「簽署金流」</td>
+<td>買家要求改用超商店到店 → 傳假連結說賣場未認證 → 假客服要求「簽署金流」 → 收到 OTP 驗證碼時的決定</td>
+<td><a href="https://udn.com/news/story/124490/9508133">聯合新聞網：假買家詐騙</a>、<a href="https://www.thenewslens.com/article/265791">關鍵評論網：二手交易詐騙</a></td>
+</tr>
+</tbody>
+</table>
+<p>每個故事都依照「正常生活 → 詐騙接觸 → 壓力升高 → 關鍵選擇 → 結局與解說」的順序鋪陳，結局頁會說明這個手法的破綻、真正的機關會怎麼做，並附上 165 專線。</p>
+<h2 id="_3">三、語音互動設計</h2>
+<figure><a href="img/voice-mic.jpg"><img alt="用說的選：按下後提示可以怎麼說（左）；說完後顯示聽到什麼、選了哪一個（右）" src="img/voice-mic.jpg" loading="lazy"></a><figcaption>用說的選：按下後提示可以怎麼說（左）；說完後顯示聽到什麼、選了哪一個（右）</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>準則</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>系統狀態可見</td>
+<td>聆聽時按鈕變深色並改成「停止聆聽」，下方提示「正在聽。請說…」；說完顯示「聽到「…」：選擇「…」」，停約 0.7 秒再前進，讓使用者看得到選了哪一個。</td>
+</tr>
+<tr>
+<td>容錯</td>
+<td>說「第一個」「第二」或選項裡的幾個字都可以；聽不清楚、沒有聲音、沒有麥克風權限、網路斷線各有中文說明，並提醒「也可以直接點選項」。</td>
+</tr>
+<tr>
+<td>不只靠聲音</td>
+<td>朗讀的內容全部也在畫面上；語音只是加選，關掉後功能完全一樣。</td>
+</tr>
+<tr>
+<td>使用者掌控</td>
+<td>朗讀可在標題列一鍵開關、可「再聽一次」；預設關閉，不會一打開就出聲。</td>
+</tr>
+<tr>
+<td>隱私</td>
+<td>設定頁寫明聲音由瀏覽器處理、本站不錄音。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="w3-ui">四、W3 UI 準則逐項自評</h2>
+<table>
+<thead>
+<tr>
+<th>準則</th>
+<th>檢查方式</th>
+<th>結果</th>
+<th>證據</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>視覺層級</td>
+<td>首頁只有一個主按鈕（橘色），故事卡用標題 → 簡介 → 結局徽章的順序</td>
+<td>通過</td>
+<td><a href="img/light-home.jpg">淺色首頁</a></td>
+</tr>
+<tr>
+<td>間距</td>
+<td>卡片內 16px、卡片之間 12px、段落群組 24px、按鈕群組間距 32px（延續修改 18）</td>
+<td>通過</td>
+<td><a href="img/light-settings.jpg">設定頁</a></td>
+</tr>
+<tr>
+<td>字級</td>
+<td>內文 18px（安心模式 22px）；手機畫面內最小字 14px（修改 21）</td>
+<td>通過（修改 21 後）</td>
+<td>修改 21</td>
+</tr>
+<tr>
+<td>60-30-10</td>
+<td>橘色只用在主按鈕與重點，佔畫面約 5～6%（見第六節）</td>
+<td>通過</td>
+<td>第六節表格</td>
+</tr>
+<tr>
+<td>對比</td>
+<td>28 組新元素逐一計算，全部 ≥ 4.5:1（非文字 ≥ 3:1）</td>
+<td>通過</td>
+<td>第六節表格</td>
+</tr>
+<tr>
+<td>不只靠顏色</td>
+<td>結局徽章有 ✕ ! ✓ 符號；設定已選有粗框＋✓；開關寫「開／關」；朗讀開關寫「朗讀開／朗讀關」</td>
+<td>通過</td>
+<td>色盲模擬圖</td>
+</tr>
+<tr>
+<td>觸控目標 48px</td>
+<td>自動掃描所有畫面（淺色、深色、安心模式），沒有小於 48px 的按鈕</td>
+<td>通過</td>
+<td>自動檢查紀錄</td>
+</tr>
+<tr>
+<td>四種狀態</td>
+<td>空（還沒解鎖結局的說明）、載入中（「正在載入劇情…」）、錯誤（儲存失敗、不支援語音、語音辨識失敗都有中文說明）、正常</td>
+<td>通過</td>
+<td><a href="img/care-home.jpg">安心模式首頁</a></td>
+</tr>
+<tr>
+<td>UX 文案</td>
+<td>按鈕用動詞（開始、繼續、再聽一次、停止聆聽、撥打 165）；修改 23 把兩行的按鈕文字縮短</td>
+<td>通過（修改 23 後）</td>
+<td>修改 23</td>
+</tr>
+<tr>
+<td>不使用黑暗模式（dark pattern）</td>
+<td>沒有廣告、排行榜、倒數催促、預先勾選或誘導分享；語音預設關閉</td>
+<td>通過</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2123">五、本次修改紀錄（修改 21～23）</h2>
+<p>修改 17～20 是上一版劇情模式的修改，紀錄在 <a href="../ui-w3/">UI 準則修改紀錄</a>。</p>
+<h3 id="21">修改 21：手機畫面裡的小字太小</h3>
+<p>【問題】模擬手機畫面裡的說話者名字、通知標題、App 標籤和徽章只有 12～13px，而且說話者名字是淡灰色。長輩看不清是誰在說話，也違反 W3「最小字級」的要求。</p>
+<p>【修改】說話者名字改成 14px 粗體深灰（安心模式 16px）；通知標題、聊天室副標、來電副標、App 副標、標題列副標、小標籤一律提高到 14px，並拿掉通知標題的透明度。</p>
+<p>【保留】手機畫面的整體樣子和故事文字不變，仍然像真的手機，只是小字變清楚。</p>
+<figure><a href="img/s21-labels.jpg"><img alt="修改 21：通話中的說話者名字由 12px 淡灰改為 14px 粗體" src="img/s21-labels.jpg" loading="lazy"></a><figcaption>修改 21：通話中的說話者名字由 12px 淡灰改為 14px 粗體</figcaption></figure>
+<figure><a href="img/s21-notif.jpg"><img alt="修改 21：鎖定畫面通知的標題由 12px 改為 14px，並拿掉透明度" src="img/s21-notif.jpg" loading="lazy"></a><figcaption>修改 21：鎖定畫面通知的標題由 12px 改為 14px，並拿掉透明度</figcaption></figure>
+<h3 id="22">修改 22：螢幕報讀的標題順序和按鈕名稱</h3>
+<p>【問題】Lighthouse 無障礙檢查找到兩個問題：（1）App 畫面的名稱是一般粗體字，下面的卡片標題卻是 h3，螢幕報讀使用者會以為少了一層；（2）「朗讀關」按鈕的報讀名稱寫成「語音朗讀」，跟畫面上看到的字不一樣，用語音控制的人說「按朗讀關」會找不到。分數：第二個選擇的畫面 98 分。</p>
+<p>【修改】App 名稱改成 h2，副標同時從 13px 提高到 14px；朗讀按鈕拿掉另外設定的名稱，直接用畫面上的「朗讀開／朗讀關」，狀態仍用 aria-pressed 告訴報讀軟體。</p>
+<p>【保留】畫面外觀幾乎不變。修改後淺色、深色、安心模式的 6 個畫面（共 18 次）全部 100 分。</p>
+<figure><a href="img/s22-app.jpg"><img alt="修改 22：App 名稱改為標題層級，副標 13px → 14px" src="img/s22-app.jpg" loading="lazy"></a><figcaption>修改 22：App 名稱改為標題層級，副標 13px → 14px</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>畫面</th>
+<th>淺色 修改前 → 後</th>
+<th>深色 修改前 → 後</th>
+<th>安心模式 修改前 → 後</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>劇情清單</td>
+<td>100 → 100</td>
+<td>100 → 100</td>
+<td>100 → 100</td>
+</tr>
+<tr>
+<td>設定</td>
+<td>100 → 100</td>
+<td>100 → 100</td>
+<td>100 → 100</td>
+</tr>
+<tr>
+<td>故事開場</td>
+<td>100 → 100（有 1 項未通過）</td>
+<td>100 → 100（有 1 項未通過）</td>
+<td>100 → 100（有 1 項未通過）</td>
+</tr>
+<tr>
+<td>第一個選擇</td>
+<td>100 → 100（有 1 項未通過）</td>
+<td>100 → 100（有 1 項未通過）</td>
+<td>100 → 100（有 1 項未通過）</td>
+</tr>
+<tr>
+<td>第二個選擇（App 畫面）</td>
+<td><strong>98</strong> → 100</td>
+<td><strong>98</strong> → 100</td>
+<td><strong>98</strong> → 100</td>
+</tr>
+<tr>
+<td>結局</td>
+<td>100 → 100（有 1 項未通過）</td>
+<td>100 → 100（有 1 項未通過）</td>
+<td>100 → 100（有 1 項未通過）</td>
+</tr>
+</tbody>
+</table>
+<p>「有 1 項未通過」指的是朗讀按鈕名稱不一致；Lighthouse 對這項權重低，分數仍顯示 100，但修改前確實沒過，修改後已通過。完整報告：<a href="lighthouse/theater-light-before.html">淺色 修改前</a>／<a href="lighthouse/theater-light-after.html">修改後</a>、<a href="lighthouse/theater-dark-before.html">深色 修改前</a>／<a href="lighthouse/theater-dark-after.html">修改後</a>、<a href="lighthouse/theater-light-care-before.html">安心模式 修改前</a>／<a href="lighthouse/theater-light-care-after.html">修改後</a>。</p>
+<h3 id="23">修改 23：「用說的選」聆聽中的按鈕文字擠成兩行</h3>
+<p>【問題】按下「用說的選」後，按鈕變成「正在聽…再按一次停止」，在半寬按鈕裡擠成兩行，旁邊的「再聽一次」只有一行，看起來不整齊，也要讀比較久才知道怎麼停。</p>
+<p>【修改】按鈕文字改成動作「停止聆聽」；「正在聽」的狀態移到下方提示（「正在聽。請說「第一個」「第二個」，或說出選項裡的話。」），這個提示會被螢幕報讀念出。按鈕同時拿掉 aria-pressed，避免報讀成「停止聆聽，已按下」。</p>
+<p>【保留】按鈕位置、大小、深色的聆聽中樣式不變；說法提示的內容不變。</p>
+<figure><a href="img/s23-mic.jpg"><img alt="修改 23：聆聽中按鈕由兩行「正在聽…再按一次停止」改為一行「停止聆聽」" src="img/s23-mic.jpg" loading="lazy"></a><figcaption>修改 23：聆聽中按鈕由兩行「正在聽…再按一次停止」改為一行「停止聆聽」</figcaption></figure>
+<h2 id="_4">六、發布前四項檢查</h2>
+<h3 id="1-webaim">1. 對比（WebAIM 公式）</h3>
+<p>新元素 28 組，全部通過。上一版的 22 組見 <a href="../ui-w3/">UI 準則修改紀錄</a>。</p>
+<table>
+<thead>
+<tr>
+<th>畫面</th>
+<th>元素</th>
+<th>淺色（前景／背景）</th>
+<th>淺色對比</th>
+<th>深色（前景／背景）</th>
+<th>深色對比</th>
+<th>標準</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>劇情清單</td>
+<td>標題列副標「SCAMWISE 防詐互動劇情」</td>
+<td><code>#C9D3DD</code>／<code>#1B2A3A</code></td>
+<td>9.62</td>
+<td><code>#C9D3DD</code>／<code>#0F1722</code></td>
+<td>11.87</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>劇情清單</td>
+<td>主標「接手一支手機…」</td>
+<td><code>#1B2A3A</code>／<code>#FFFFFF</code></td>
+<td>14.59</td>
+<td><code>#E8EDF2</code>／<code>#1B2633</code></td>
+<td>13.00</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>劇情清單</td>
+<td>說明／進度文字</td>
+<td><code>#4F5B67</code>／<code>#FFFFFF</code></td>
+<td>6.94</td>
+<td><code>#B8C3CF</code>／<code>#1B2633</code></td>
+<td>8.56</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>劇情清單</td>
+<td>主要按鈕「開始第一個故事」</td>
+<td><code>#FFFFFF</code>／<code>#B04A18</code></td>
+<td>5.47</td>
+<td><code>#FFFFFF</code>／<code>#B04A18</code></td>
+<td>5.47</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>劇情清單</td>
+<td>故事卡類別標籤</td>
+<td><code>#1B2A3A</code>／<code>#EFEBE3</code></td>
+<td>12.28</td>
+<td><code>#E8EDF2</code>／<code>#243142</code></td>
+<td>11.19</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>劇情清單</td>
+<td>故事卡簡介</td>
+<td><code>#4F5B67</code>／<code>#FFFFFF</code></td>
+<td>6.94</td>
+<td><code>#B8C3CF</code>／<code>#1B2633</code></td>
+<td>8.56</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>劇情清單</td>
+<td>「開始 ›」連結</td>
+<td><code>#2F6690</code>／<code>#FFFFFF</code></td>
+<td>6.13</td>
+<td><code>#8DB8E0</code>／<code>#1B2633</code></td>
+<td>7.34</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>劇情清單</td>
+<td>未解鎖結局「?」虛線圈</td>
+<td><code>#4F5B67</code>／<code>#FFFFFF</code></td>
+<td>6.94</td>
+<td><code>#B8C3CF</code>／<code>#1B2633</code></td>
+<td>8.56</td>
+<td>3.0:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>劇情清單</td>
+<td>已解鎖 ✕ 徽章</td>
+<td><code>#FFFFFF</code>／<code>#C0392B</code></td>
+<td>5.44</td>
+<td><code>#FFFFFF</code>／<code>#C0392B</code></td>
+<td>5.44</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>劇情清單</td>
+<td>已解鎖 ! 徽章</td>
+<td><code>#FFFFFF</code>／<code>#8A5A00</code></td>
+<td>5.93</td>
+<td><code>#FFFFFF</code>／<code>#8A5A00</code></td>
+<td>5.93</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>劇情清單</td>
+<td>已解鎖 ✓ 徽章</td>
+<td><code>#FFFFFF</code>／<code>#2E7D57</code></td>
+<td>5.02</td>
+<td><code>#FFFFFF</code>／<code>#2E7D57</code></td>
+<td>5.02</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>設定</td>
+<td>未選選項</td>
+<td><code>#4F5B67</code>／<code>#FFFFFF</code></td>
+<td>6.94</td>
+<td><code>#B8C3CF</code>／<code>#1B2633</code></td>
+<td>8.56</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>設定</td>
+<td>已選選項（粗框＋✓）</td>
+<td><code>#1B2A3A</code>／<code>#FFFFFF</code></td>
+<td>14.59</td>
+<td><code>#E8EDF2</code>／<code>#1B2633</code></td>
+<td>13.00</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>設定</td>
+<td>已選選項外框</td>
+<td><code>#1B2A3A</code>／<code>#F7F5F0</code></td>
+<td>13.40</td>
+<td><code>#E8EDF2</code>／<code>#121A24</code></td>
+<td>14.87</td>
+<td>3.0:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>設定</td>
+<td>開關狀態「開／關」</td>
+<td><code>#1B2A3A</code>／<code>#FFFFFF</code></td>
+<td>14.59</td>
+<td><code>#E8EDF2</code>／<code>#1B2633</code></td>
+<td>13.00</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>故事中</td>
+<td>標題列「朗讀關」</td>
+<td><code>#FFFFFF</code>／<code>#1B2A3A</code></td>
+<td>14.59</td>
+<td><code>#FFFFFF</code>／<code>#0F1722</code></td>
+<td>18.01</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>故事中</td>
+<td>標題列「朗讀開」（橘字）</td>
+<td><code>#F2A66E</code>／<code>#1B2A3A</code></td>
+<td>7.27</td>
+<td><code>#F2A66E</code>／<code>#0F1722</code></td>
+<td>8.97</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>故事中</td>
+<td>聊天說話者標籤（14px 粗體）</td>
+<td><code>#3D4A47</code>／<code>#DBE5E2</code></td>
+<td>7.19</td>
+<td><code>#3D4A47</code>／<code>#DBE5E2</code></td>
+<td>7.19</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>故事中</td>
+<td>通話說話者標籤</td>
+<td><code>#C9D3D0</code>／<code>#1D3534</code></td>
+<td>8.51</td>
+<td><code>#C9D3D0</code>／<code>#1D3534</code></td>
+<td>8.51</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>故事中</td>
+<td>「再聽一次」「用說的選」</td>
+<td><code>#17211F</code>／<code>#FFFFFF</code></td>
+<td>16.49</td>
+<td><code>#17211F</code>／<code>#FFFFFF</code></td>
+<td>16.49</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>故事中</td>
+<td>「用說的選」聆聽中</td>
+<td><code>#FFFFFF</code>／<code>#17211F</code></td>
+<td>16.49</td>
+<td><code>#FFFFFF</code>／<code>#17211F</code></td>
+<td>16.49</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>故事中</td>
+<td>語音辨識結果「聽到…」</td>
+<td><code>#17211F</code>／<code>#F2F4F3</code></td>
+<td>14.92</td>
+<td><code>#17211F</code>／<code>#F2F4F3</code></td>
+<td>14.92</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>故事中</td>
+<td>假投資 App 標題（紫）</td>
+<td><code>#FFFFFF</code>／<code>#7A3E9D</code></td>
+<td>6.99</td>
+<td><code>#FFFFFF</code>／<code>#7A3E9D</code></td>
+<td>6.99</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>故事中</td>
+<td>搜尋／瀏覽器標題（藍）</td>
+<td><code>#FFFFFF</code>／<code>#2F6690</code></td>
+<td>6.13</td>
+<td><code>#FFFFFF</code>／<code>#2F6690</code></td>
+<td>6.13</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>故事中</td>
+<td>銀行 App 標題（綠）</td>
+<td><code>#FFFFFF</code>／<code>#2F6B4F</code></td>
+<td>6.29</td>
+<td><code>#FFFFFF</code>／<code>#2F6B4F</code></td>
+<td>6.29</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>故事中</td>
+<td>超商官網標題（綠）</td>
+<td><code>#FFFFFF</code>／<code>#2E7D57</code></td>
+<td>5.02</td>
+<td><code>#FFFFFF</code>／<code>#2E7D57</code></td>
+<td>5.02</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>故事中</td>
+<td>購物 App 標題（橘）</td>
+<td><code>#FFFFFF</code>／<code>#B8561C</code></td>
+<td>4.79</td>
+<td><code>#FFFFFF</code>／<code>#B8561C</code></td>
+<td>4.79</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>故事中</td>
+<td>App 標題副標（14px）</td>
+<td><code>#FFFFFF</code>／<code>#7A3E9D</code></td>
+<td>6.99</td>
+<td><code>#FFFFFF</code>／<code>#7A3E9D</code></td>
+<td>6.99</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+</tbody>
+</table>
+<p>模擬手機畫面在深色模式下仍維持手機本身的配色，所以淺色和深色欄位相同。</p>
+<h3 id="2-chrome">2. 色盲模擬（Chrome 視覺缺陷模擬）</h3>
+<figure><a href="img/cvd-list-light.jpg"><img alt="劇情清單在五種視覺下：結局徽章除了顏色，還有叉、驚嘆號、勾三種符號" src="img/cvd-list-light.jpg" loading="lazy"></a><figcaption>劇情清單在五種視覺下：結局徽章除了顏色，還有叉、驚嘆號、勾三種符號</figcaption></figure>
+<figure><a href="img/cvd-list-dark.jpg"><img alt="深色模式的劇情清單" src="img/cvd-list-dark.jpg" loading="lazy"></a><figcaption>深色模式的劇情清單</figcaption></figure>
+<figure><a href="img/cvd-settings.jpg"><img alt="設定頁：已選項目用粗框加勾號，開關用「開／關」文字" src="img/cvd-settings.jpg" loading="lazy"></a><figcaption>設定頁：已選項目用粗框加勾號，開關用「開／關」文字</figcaption></figure>
+<p>結論：在紅色盲、綠色盲下，被騙（紅）和半路察覺（深黃）的徽章顏色接近，但分別有 ✕ 和 ! 符號，仍能分辨；全色盲（灰階）下也能用符號分辨。</p>
+<h3 id="3-60-30-10">3. 60-30-10 色彩比例</h3>
+<p>用程式把手機截圖每個像素分類（背景／中性色／橘色強調／狀態色）：</p>
+<table>
+<thead>
+<tr>
+<th>畫面</th>
+<th>背景（60）</th>
+<th>中性色：深藍標題列、文字、白卡（30）</th>
+<th>橘色強調（10）</th>
+<th>狀態色</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>劇情清單（淺色）</td>
+<td>45.6%</td>
+<td>49.1%</td>
+<td>5.2%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>劇情清單（深色）</td>
+<td>45.7%</td>
+<td>49.0%</td>
+<td>5.2%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>劇情清單（安心模式）</td>
+<td>42.9%</td>
+<td>51.3%</td>
+<td>5.8%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>設定</td>
+<td>63.4%</td>
+<td>36.6%</td>
+<td>0%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>故事開場</td>
+<td>56.8%</td>
+<td>37.7%</td>
+<td>5.4%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>故事中（聊天畫面）</td>
+<td>36.7%</td>
+<td>61.0%</td>
+<td>0%</td>
+<td>綠 2.3%</td>
+</tr>
+<tr>
+<td>結局</td>
+<td>48.0%</td>
+<td>44.8%</td>
+<td>6.0%</td>
+<td>紅 1.2%</td>
+</tr>
+</tbody>
+</table>
+<p>橘色只出現在主按鈕和重點，佔 5～6%，低於 10%，不會搶走注意力。故事中的手機畫面以模擬 App 為主，中性色比例較高是正常的。設定頁刻意不用橘色，因為沒有「一定要按」的主要行動。</p>
+<h3 id="4-lighthouse">4. Lighthouse 無障礙</h3>
+<p>見修改 22：修改後淺色、深色、安心模式 × 6 個畫面全部 100 分，沒有未通過項目。</p>
+<p>另外用自動腳本把 4 個故事的每一條路線都走過一次：所有節點都走得到、每個故事 3 種結局都出現、沒有 JavaScript 錯誤；語音朗讀和用說的選（模擬說「第二個」和說出選項關鍵字）都會選到正確的選項。</p>
+<h2 id="nielsen">七、Nielsen 十大可用性原則自評</h2>
+<table>
+<thead>
+<tr>
+<th>原則</th>
+<th>識詐劇場的做法</th>
+<th>評分（1～5）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 系統狀態可見</td>
+<td>標題列顯示「第 n 個選擇」；聆聽中有提示；結局頁顯示這次解鎖了哪種結局</td>
+<td>5</td>
+</tr>
+<tr>
+<td>2. 符合真實世界</td>
+<td>畫面就是手機的鎖定畫面、來電、聊天和 App；用語是日常說法</td>
+<td>5</td>
+</tr>
+<tr>
+<td>3. 使用者掌控與自由</td>
+<td>隨時可回清單；「略過動畫」；「回看我的選擇」可回到任一刻重選；朗讀隨時開關</td>
+<td>5</td>
+</tr>
+<tr>
+<td>4. 一致性與標準</td>
+<td>4 個故事共用同一套畫面元件、按鈕位置和結局頁結構；和 SCAMWISE 用同一套顏色</td>
+<td>5</td>
+</tr>
+<tr>
+<td>5. 預防錯誤</td>
+<td>選項沒有預先選取；語音辨識顯示聽到什麼再前進</td>
+<td>4</td>
+</tr>
+<tr>
+<td>6. 辨識而非回憶</td>
+<td>選項一直顯示在畫面下方；結局頁列出每一步的選擇和解說</td>
+<td>5</td>
+</tr>
+<tr>
+<td>7. 彈性與效率</td>
+<td>熟手可略過動畫；安心模式一次顯示全部對話；可用說的選</td>
+<td>4</td>
+</tr>
+<tr>
+<td>8. 美感與簡約</td>
+<td>首頁一個主按鈕；設定分 4 組；橘色只佔約 5%</td>
+<td>4</td>
+</tr>
+<tr>
+<td>9. 協助辨識錯誤並復原</td>
+<td>被騙結局說明哪一步出問題、真正的機關會怎麼做；語音錯誤有中文說明</td>
+<td>5</td>
+</tr>
+<tr>
+<td>10. 說明與文件</td>
+<td>首頁說明玩法；設定頁說明每個選項；結局附 165 專線</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">八、使用者測試計畫（識詐劇場）</h2>
+<p>測試日期：12/27 之前完成第一輪
+受測者：A 類、B 類各至少 2 位（同 SCAMWISE 測試計畫，可在同一場一起做）
+指標：任務成功率、完成時間、SUS 問卷</p>
+<p><strong>任務 1：選一個新故事玩到結局</strong>
+- 成功條件：走到任一個結局頁
+- [ ] 看得懂首頁的主按鈕和故事清單
+- [ ] 知道要點手機畫面下方的選項
+- [ ] 說得出自己是「被騙」「半路察覺」還是「及時識破」</p>
+<p><strong>任務 2：在結局頁找到 165</strong>
+- 成功條件：指出「撥打 165 反詐騙諮詢專線」按鈕（不用真的撥出）</p>
+<p><strong>任務 3：回到某一刻重選，找到另一種結局</strong>
+- 成功條件：用「回看我的選擇」重選，並在清單上看到新的結局徽章
+- [ ] 找得到「回看我的選擇」
+- [ ] 看得懂清單上 ✕ ! ✓ 和「?」的意思</p>
+<p><strong>任務 4：用語音完成一個選擇</strong>
+- 成功條件：打開語音朗讀聽完一段，再用「用說的選」選一個選項
+- [ ] 找得到設定裡的語音開關，或標題列的「朗讀關」
+- [ ] 知道可以說「第一個」或選項裡的話
+- [ ] 聽不清楚時，看得懂錯誤說明並改用點選</p>
+<p><strong>放聲思考紀錄表</strong></p>
+<table>
+<thead>
+<tr>
+<th>受測者代號</th>
+<th>類型（A／B）</th>
+<th>任務</th>
+<th>成功？（是／否／協助後）</th>
+<th>完成時間（秒）</th>
+<th>卡住的畫面</th>
+<th>受測者原話</th>
+<th>問題類型</th>
+<th>嚴重度（1 輕～3 重）</th>
+<th>建議修改</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td></td>
+<td>1 玩到結局</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P1</td>
+<td></td>
+<td>2 找到 165</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P1</td>
+<td></td>
+<td>3 重選另一結局</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P1</td>
+<td></td>
+<td>4 用語音選擇</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P2</td>
+<td></td>
+<td>1 玩到結局</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P2</td>
+<td></td>
+<td>2 找到 165</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P2</td>
+<td></td>
+<td>3 重選另一結局</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P2</td>
+<td></td>
+<td>4 用語音選擇</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P3</td>
+<td></td>
+<td>1 玩到結局</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P3</td>
+<td></td>
+<td>2 找到 165</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P3</td>
+<td></td>
+<td>3 重選另一結局</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P3</td>
+<td></td>
+<td>4 用語音選擇</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P4</td>
+<td></td>
+<td>1 玩到結局</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P4</td>
+<td></td>
+<td>2 找到 165</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P4</td>
+<td></td>
+<td>3 重選另一結局</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P4</td>
+<td></td>
+<td>4 用語音選擇</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>劇情觀察欄</strong></p>
+<table>
+<thead>
+<tr>
+<th>受測者代號</th>
+<th>玩的故事</th>
+<th>走到的結局</th>
+<th>關鍵時刻怎麼選、為什麼</th>
+<th>有沒有用語音？感覺如何</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>手機實測檢查清單</strong>（iPhone Safari 與 Android Chrome 各一台）
+- [ ] 文字大小切到「特大」，每個畫面沒有字被切掉或重疊
+- [ ] 深色模式下手機畫面、結局頁都看得清楚
+- [ ] 語音朗讀有聲音、是中文；關掉後立刻停止
+- [ ] 用說的選第一次會詢問麥克風權限；拒絕後有中文說明
+- [ ] 「撥打 165」按下會跳出撥號
+- [ ] 加到主畫面後離線還能打開故事</p>
+<h2 id="_6">九、畫面一覽</h2>
+<figure><a href="img/light-home.jpg"><img alt="劇情清單（淺色）" src="img/light-home.jpg" loading="lazy"></a><figcaption>劇情清單（淺色）</figcaption></figure>
+<figure><a href="img/dark-home.jpg"><img alt="劇情清單（深色）" src="img/dark-home.jpg" loading="lazy"></a><figcaption>劇情清單（深色）</figcaption></figure>
+<figure><a href="img/care-home.jpg"><img alt="劇情清單（安心模式）" src="img/care-home.jpg" loading="lazy"></a><figcaption>劇情清單（安心模式）</figcaption></figure>
+<figure><a href="img/light-settings.jpg"><img alt="設定" src="img/light-settings.jpg" loading="lazy"></a><figcaption>設定</figcaption></figure>
+<figure><a href="img/light-police-intro.jpg"><img alt="故事開場：不能說的祕密" src="img/light-police-intro.jpg" loading="lazy"></a><figcaption>故事開場：不能說的祕密</figcaption></figure>
+<figure><a href="img/light-buyer-n1.jpg"><img alt="故事中：賣出去的相機的聊天畫面" src="img/light-buyer-n1.jpg" loading="lazy"></a><figcaption>故事中：賣出去的相機的聊天畫面</figcaption></figure>
+<figure><a href="img/dark-group-n2.jpg"><img alt="故事中（深色）：穩賺的群組" src="img/dark-group-n2.jpg" loading="lazy"></a><figcaption>故事中（深色）：穩賺的群組</figcaption></figure>
+<figure><a href="img/care-twelve-n1.jpg"><img alt="故事中（安心模式）：十二點前" src="img/care-twelve-n1.jpg" loading="lazy"></a><figcaption>故事中（安心模式）：十二點前</figcaption></figure>
+<figure><a href="img/light-police-end.jpg"><img alt="結局：不能說的祕密" src="img/light-police-end.jpg" loading="lazy"></a><figcaption>結局：不能說的祕密</figcaption></figure>
+</main></body></html>
