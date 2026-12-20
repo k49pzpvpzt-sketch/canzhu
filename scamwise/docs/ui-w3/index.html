@@ -24,7 +24,7 @@ code{font-size:.9em;background:var(--surface);padding:1px 4px;border-radius:4px}
 .top p{margin:4px 0}
 </style></head><body><main>
 <div class="top"><p><b>識詐日常 SCAMWISE</b>｜UI 準則修改紀錄（含修改前後手機截圖）</p>
-<p><a href="../../">開啟 App</a>　·　<a href="https://github.com/k49pzpvpzt-sketch/canzhu/tree/main/scamwise/docs/ui-w3">GitHub 資料夾</a>　·　<a href="UI準則修改紀錄.md">UI準則修改紀錄.md</a></p></div>
+<p><a href="../../">開啟 App</a>　·　<a href="https://github.com/k49pzpvpzt-sketch/canzhu/tree/main/scamwise/docs/ui-w3">GitHub 資料夾</a>　·　<a href="UI準則修改紀錄.md">UI準則修改紀錄.md</a>　·　<a href="v1使用者測試計畫.md">v1使用者測試計畫.md</a></p></div>
 <h1 id="scamwise-3-ui">識詐日常 SCAMWISE：第 3 週 UI 準則修改紀錄</h1>
 <p>作品網址：https://k49pzpvpzt-sketch.github.io/canzhu/scamwise/</p>
 <p>依本週 UI 準則，在現有版本上修改 3 處。配色、版面和其他功能都不變。截圖為手機尺寸（390×844），左邊是修改前，右邊是修改後。</p>
@@ -512,6 +512,13 @@ code{font-size:.9em;background:var(--surface);padding:1px 4px;border-radius:4px}
 - [ ] 外觀切到深色，再切回「跟隨系統」，畫面顏色正確
 - [ ] 點首頁下方的 165 專線卡片，會跳出手機撥號畫面
 - [ ] 加到主畫面後，關掉網路再打開，仍然可以作答</p>
+<p><strong>任務 4（新增）：玩完一次劇情模式，並找到撥 165 的按鈕</strong>
+- [ ] 從首頁「自由練習」下方或「我的」頁找到「劇情模式：十二點前」
+- [ ] 知道要點手機畫面下方的選項往下走
+- [ ] 走到結局，說得出是哪一種結局
+- [ ] 在結局頁找到「撥打 165 反詐騙諮詢專線」
+- [ ] 用「回看我的選擇」回到某一刻重選</p>
+<p>完整的測試流程和放聲思考紀錄表見 <a href="v1使用者測試計畫.md">v1 使用者測試計畫</a>（本頁最後也有）。</p>
 <h2 id="lighthouse">二、Lighthouse 無障礙分數</h2>
 <p>方法：Lighthouse 12 使用者流程（User Flow），手機尺寸 390×844。依序測首頁、作答、答錯解析、今日完成、錯題複習、我的，共 6 個畫面；淺色和深色各一輪，另外用安心模式再測一輪。</p>
 <table>
@@ -917,4 +924,776 @@ code{font-size:.9em;background:var(--surface);padding:1px 4px;border-radius:4px}
 </tr>
 </tbody>
 </table>
+<h1 id="3-ui">劇情模式「十二點前」：第 3 週 UI 準則檢查與修改</h1>
+<p>劇情模式網址：https://k49pzpvpzt-sketch.github.io/canzhu/scamwise/story/ 。劇情文字完全沒改，只改外框、字級、間距和狀態提示。截圖是手機尺寸 390×844，左邊是修改前，右邊是修改後。</p>
+<p>修改後全流程（淺色、深色、安心模式）：</p>
+<figure><a href="story-light.jpg"><img alt="劇情模式淺色全流程" src="story-light.jpg" loading="lazy"></a><figcaption>劇情模式淺色全流程</figcaption></figure>
+<figure><a href="story-dark.jpg"><img alt="劇情模式深色全流程" src="story-dark.jpg" loading="lazy"></a><figcaption>劇情模式深色全流程</figcaption></figure>
+<figure><a href="story-care.jpg"><img alt="劇情模式安心模式全流程" src="story-care.jpg" loading="lazy"></a><figcaption>劇情模式安心模式全流程</figcaption></figure>
+<h2 id="ui">UI 規則逐條自評</h2>
+<table>
+<thead>
+<tr>
+<th>準則</th>
+<th>檢查結果</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>視覺層級：一頁一個實心主要按鈕</td>
+<td>開始頁只有「開始劇情」、結局頁只有「回看我的選擇」是實心橘色；撥 165、從頭再玩、回首頁是外框。劇情中的選項刻意做成同樣重量，不暗示哪個是對的</td>
+<td>合格</td>
+</tr>
+<tr>
+<td>間距：組內近、組間遠</td>
+<td>結局頁的標籤、標題、內文、建議框、結局紀錄、四顆按鈕都只隔 10～14px，看起來是一整團</td>
+<td><strong>不合格 → 修改 18</strong></td>
+</tr>
+<tr>
+<td>字級／行高（內文 18px、行高 1.7）</td>
+<td>敘述 15px、選項 15px、結局內文 16px，行高 1.55～1.6；「選擇下一步」13px</td>
+<td><strong>不合格 → 修改 17</strong></td>
+</tr>
+<tr>
+<td>60-30-10</td>
+<td>量測截圖：開始頁背景 61%、深藍與卡片 34%、橘 5.4%；結局頁背景 49%、深藍與卡片 45%、橘 5.1%（主要按鈕和目前分頁）；劇情中手機畫面是模擬內容，橘 0%</td>
+<td>合格</td>
+</tr>
+<tr>
+<td>文字對比 4.5:1</td>
+<td>自動掃描各畫面：購物 App 標題下的「我的訂單」有 90% 不透明度，實際對比 4.19:1</td>
+<td><strong>不合格 → 修改 20</strong></td>
+</tr>
+<tr>
+<td>不只靠顏色</td>
+<td>結局標籤有 ✕／!／✓ 和文字；未解鎖用虛線加「未解鎖」；目前分頁有底線；對話左右位置分出你和對方，通話中另有「你／林先生」標籤</td>
+<td>合格</td>
+</tr>
+<tr>
+<td>觸控目標 48px</td>
+<td>所有按鈕和連結掃描過，最小 48px（略過動畫、分頁、回看選擇）</td>
+<td>合格</td>
+</tr>
+<tr>
+<td>四種狀態：空白／載入／錯誤／成功</td>
+<td>成功（結局頁）有；但沒有空白狀態（還沒解鎖結局時什麼都不說）、沒有載入中（JavaScript 執行前手機框是空的）、存不了結局時沒有任何提示</td>
+<td><strong>不合格 → 修改 19</strong></td>
+</tr>
+<tr>
+<td>UX 文案（原因＋怎麼辦）</td>
+<td>每個選擇在回看頁都附原因；結局有「如果遇到相同情況」該怎麼做。缺錯誤文案（併入修改 19）</td>
+<td>修改 19 補上</td>
+</tr>
+<tr>
+<td>無暗黑模式（不用誘導設計）</td>
+<td>沒有倒數逼你選、沒有隱藏的取消、沒有預設勾選、沒有收集任何資料；劇情中的催促和倒數是詐騙手法的示範，回看時會說明</td>
+<td>合格</td>
+</tr>
+</tbody>
+</table>
+<h2 id="17">修改 17：劇情的字級與行高</h2>
+<p>【問題】違反「內文 18px、行高 1.7」。敘述文字 15px、選項按鈕 15px、結局內文 16px，行高只有 1.55～1.6；「選擇下一步」只有 13px。劇情的目標族群包含長輩，字太小。</p>
+<p>【修改】
+- 敘述文字改 18px，行高 1.7；時間地點改 15px。
+- 選項按鈕改 18px，安心模式 22px。
+- 開始頁和結局頁的內文改 18px，行高 1.7，安心模式 22px。
+- 「選擇下一步」改 15px；標題列小字改 13～14px。
+- 手機模擬畫面裡的對話泡泡從 15px 改 16px，安心模式 18px。</p>
+<p>【保留】劇情文字、手機模擬畫面的樣式和顏色、按鈕位置都不變。</p>
+<figure><a href="st-2b-font-choice.jpg"><img alt="選項字級修改前後" src="st-2b-font-choice.jpg" loading="lazy"></a><figcaption>選項字級修改前後</figcaption></figure>
+<figure><a href="st-2-font-care.jpg"><img alt="安心模式選項修改前後" src="st-2-font-care.jpg" loading="lazy"></a><figcaption>安心模式選項修改前後</figcaption></figure>
+<h2 id="18">修改 18：結局頁的間距（組內近、組間遠）</h2>
+<p>【問題】違反「組內近、組間遠」。結局標題、內文、建議框、結局紀錄、四顆按鈕之間都只隔 10～14px，分不出哪幾樣是同一組。</p>
+<p>【修改】
+- 結局說明（標籤、標題、內文）一組，組內 8～12px。
+- 建議框、結局紀錄各自上下隔 24px。
+- 按鈕群組上方隔 32px，按鈕之間 8px。開始頁的按鈕上方也是 24px。</p>
+<p>【保留】按鈕順序、顏色、文字都不變。</p>
+<figure><a href="st-3-end-spacing.jpg"><img alt="結局頁間距修改前後" src="st-3-end-spacing.jpg" loading="lazy"></a><figcaption>結局頁間距修改前後</figcaption></figure>
+<figure><a href="st-3b-end-buttons.jpg"><img alt="結局頁按鈕群組修改前後" src="st-3b-end-buttons.jpg" loading="lazy"></a><figcaption>結局頁按鈕群組修改前後</figcaption></figure>
+<figure><a href="st-3c-end-dark.jpg"><img alt="結局頁深色修改前後" src="st-3c-end-dark.jpg" loading="lazy"></a><figcaption>結局頁深色修改前後</figcaption></figure>
+<h2 id="19">修改 19：空白、載入中、錯誤三種狀態</h2>
+<p>【問題】違反「空白／載入／錯誤／成功四種狀態都要設計」和「錯誤文案要說原因與怎麼辦」。
+- 還沒解鎖結局時，開始頁什麼都不說（空白）。
+- 頁面載入時手機框整個是空的（載入）。
+- 瀏覽器擋住儲存時（例如無痕模式），結局紀錄默默存不起來，使用者不知道（錯誤）。</p>
+<p>【修改】
+- 空白：開始頁寫「還沒解鎖任何結局，共有三種結局等你找出來。」；已解鎖時寫「已解鎖 n / 3 個結局，換個選擇找出其他結局。」
+- 載入：手機框先顯示「正在載入劇情…」。關閉 JavaScript 時改成「劇情無法載入：瀏覽器關閉了 JavaScript。請到瀏覽器設定開啟 JavaScript 後重新整理。」
+- 錯誤：存不了結局時，結局頁出現提示「這次的結局沒有存起來：這台手機的瀏覽器擋住了儲存（常見於無痕模式）。可以繼續玩，但關掉頁面後，已解鎖的結局不會保留；改用一般模式開啟就能記住。」</p>
+<p>【保留】成功狀態（結局頁）的內容和劇情都不變。</p>
+<figure><a href="st-1-start-empty.jpg"><img alt="開始頁空白狀態修改前後" src="st-1-start-empty.jpg" loading="lazy"></a><figcaption>開始頁空白狀態修改前後</figcaption></figure>
+<figure><a href="st-4-loading.jpg"><img alt="載入中修改前後" src="st-4-loading.jpg" loading="lazy"></a><figcaption>載入中修改前後</figcaption></figure>
+<figure><a href="st-5-storage-error.jpg"><img alt="無法儲存修改前後" src="st-5-storage-error.jpg" loading="lazy"></a><figcaption>無法儲存修改前後</figcaption></figure>
+<h2 id="20-app">修改 20：購物 App 小字對比</h2>
+<p>【問題】違反「文字對比至少 4.5:1」。模擬購物 App 標題下的「我的訂單」設了 90% 不透明度，白字疊在 #B8561C 上實際只有 4.19:1。</p>
+<p>【修改】拿掉不透明度，改成純白字，對比 4.79:1。</p>
+<p>【保留】模擬畫面的顏色和版面都不變。</p>
+<figure><a href="st-6-shop-contrast.jpg"><img alt="購物 App 小字修改前後" src="st-6-shop-contrast.jpg" loading="lazy"></a><figcaption>購物 App 小字修改前後</figcaption></figure>
+<h2 id="_13">劇情模式發布前四項檢查</h2>
+<h3 id="_14">一、手機實測</h3>
+<p>劇情模式已加入 v1 使用者測試的核心任務 4，檢查點和放聲思考紀錄表見 <a href="v1使用者測試計畫.md">v1 使用者測試計畫</a>。</p>
+<h3 id="lighthouse_1">二、Lighthouse 無障礙</h3>
+<p>測 6 個畫面：開始、來電、通話、驗證碼簡訊、結局、回看選擇。淺色趣味、深色趣味、淺色安心模式各一輪。</p>
+<table>
+<thead>
+<tr>
+<th>畫面</th>
+<th>修改前（三輪）</th>
+<th>修改後（三輪）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>開始</td>
+<td>100 / 100 / 100</td>
+<td>100 / 100 / 100</td>
+</tr>
+<tr>
+<td>來電</td>
+<td>100 / 100 / 100</td>
+<td>100 / 100 / 100</td>
+</tr>
+<tr>
+<td>通話</td>
+<td>100 / 100 / 100</td>
+<td>100 / 100 / 100</td>
+</tr>
+<tr>
+<td>驗證碼簡訊</td>
+<td>100 / 100 / 100</td>
+<td>100 / 100 / 100</td>
+</tr>
+<tr>
+<td>結局</td>
+<td>100 / 100 / 100</td>
+<td>100 / 100 / 100</td>
+</tr>
+<tr>
+<td>回看選擇</td>
+<td>100 / 100 / 100</td>
+<td>100 / 100 / 100</td>
+</tr>
+</tbody>
+</table>
+<p>Lighthouse 原本就是滿分，但它不檢查半透明文字和字級，所以修改 17、20 是用自己的掃描找出來的。</p>
+<figure><a href="st-lh-light.jpg"><img alt="劇情模式 Lighthouse 修改前後" src="st-lh-light.jpg" loading="lazy"></a><figcaption>劇情模式 Lighthouse 修改前後</figcaption></figure>
+<p>完整報告：<a href="lighthouse/story-before-light.html">修改前 淺色</a>、<a href="lighthouse/story-after-light-fun.html">修改後 淺色</a>、<a href="lighthouse/story-after-dark-fun.html">修改後 深色</a>、<a href="lighthouse/story-after-light-care.html">修改後 安心模式</a></p>
+<h3 id="webaim">三、對比檢查（WebAIM 公式）</h3>
+<table>
+<thead>
+<tr>
+<th>畫面</th>
+<th>元素</th>
+<th>淺色（前景／背景）</th>
+<th>淺色對比</th>
+<th>深色（前景／背景）</th>
+<th>深色對比</th>
+<th>標準</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>外框</td>
+<td>敘述文字</td>
+<td>#1B2A3A / #F7F5F0</td>
+<td>13.40:1</td>
+<td>#E8EDF2 / #121A24</td>
+<td>14.87:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>外框</td>
+<td>時間地點</td>
+<td>#4F5B67 / #F7F5F0</td>
+<td>6.37:1</td>
+<td>#B8C3CF / #121A24</td>
+<td>9.80:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>外框</td>
+<td>標題列文字</td>
+<td>#FFFFFF / #1B2A3A</td>
+<td>14.59:1</td>
+<td>#FFFFFF / #0F1722</td>
+<td>18.01:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>外框</td>
+<td>標題列「第 n 個選擇」</td>
+<td>#C9D3DD / #1B2A3A</td>
+<td>9.62:1</td>
+<td>#C9D3DD / #0F1722</td>
+<td>11.87:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>開始／結局</td>
+<td>內文</td>
+<td>#1B2A3A / #FFFFFF</td>
+<td>14.59:1</td>
+<td>#E8EDF2 / #1B2633</td>
+<td>13.00:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>開始／結局</td>
+<td>說明文字</td>
+<td>#4F5B67 / #FFFFFF</td>
+<td>6.94:1</td>
+<td>#B8C3CF / #1B2633</td>
+<td>8.56:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>開始／結局</td>
+<td>主要按鈕（白字橘底）</td>
+<td>#FFFFFF / #B04A18</td>
+<td>5.47:1</td>
+<td>#FFFFFF / #B04A18</td>
+<td>5.47:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>結局</td>
+<td>目前分頁</td>
+<td>#B04A18 / #FFFFFF</td>
+<td>5.47:1</td>
+<td>#F2A06E / #1B2633</td>
+<td>7.31:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>結局</td>
+<td>✕ 被騙標籤</td>
+<td>#FFFFFF / #C0392B</td>
+<td>5.44:1</td>
+<td>#FFFFFF / #C0392B</td>
+<td>5.44:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>結局</td>
+<td>! 半路察覺標籤</td>
+<td>#FFFFFF / #8A5A00</td>
+<td>5.93:1</td>
+<td>#FFFFFF / #8A5A00</td>
+<td>5.93:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>結局</td>
+<td>✓ 及時識破標籤</td>
+<td>#FFFFFF / #2E7D57</td>
+<td>5.02:1</td>
+<td>#FFFFFF / #2E7D57</td>
+<td>5.02:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>結局</td>
+<td>建議框</td>
+<td>#1B2A3A / #EFEBE3</td>
+<td>12.28:1</td>
+<td>#E8EDF2 / #243142</td>
+<td>11.19:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>回看選擇</td>
+<td>「回到這一刻重選」連結</td>
+<td>#2F6690 / #FFFFFF</td>
+<td>6.13:1</td>
+<td>#8DB8E0 / #1B2633</td>
+<td>7.34:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>手機畫面</td>
+<td>選項按鈕</td>
+<td>#17211F / #F6F8F7</td>
+<td>15.46:1</td>
+<td>#17211F / #F6F8F7</td>
+<td>15.46:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>手機畫面</td>
+<td>「選擇下一步」</td>
+<td>#4F5D5A / #FFFFFF</td>
+<td>6.89:1</td>
+<td>#4F5D5A / #FFFFFF</td>
+<td>6.89:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>手機畫面</td>
+<td>對方訊息</td>
+<td>#17211F / #FFFFFF</td>
+<td>16.49:1</td>
+<td>#17211F / #FFFFFF</td>
+<td>16.49:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>手機畫面</td>
+<td>我的訊息</td>
+<td>#FFFFFF / #1F7A63</td>
+<td>5.22:1</td>
+<td>#FFFFFF / #1F7A63</td>
+<td>5.22:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>手機畫面</td>
+<td>通話中我的話</td>
+<td>#FFFFFF / #B04A18</td>
+<td>5.47:1</td>
+<td>#FFFFFF / #B04A18</td>
+<td>5.47:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>手機畫面</td>
+<td>購物 App 標題</td>
+<td>#FFFFFF / #B8561C</td>
+<td>4.79:1</td>
+<td>#FFFFFF / #B8561C</td>
+<td>4.79:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>手機畫面</td>
+<td>銀行 App 標題</td>
+<td>#FFFFFF / #2F6B4F</td>
+<td>6.29:1</td>
+<td>#FFFFFF / #2F6B4F</td>
+<td>6.29:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>手機畫面</td>
+<td>警告卡標題</td>
+<td>#B23A28 / #FFF1EE</td>
+<td>5.40:1</td>
+<td>#B23A28 / #FFF1EE</td>
+<td>5.40:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+<tr>
+<td>手機畫面</td>
+<td>簡訊橫幅</td>
+<td>#17211F / #FAFAFA</td>
+<td>15.80:1</td>
+<td>#17211F / #FAFAFA</td>
+<td>15.80:1</td>
+<td>4.5:1</td>
+<td>通過</td>
+</tr>
+</tbody>
+</table>
+<p>22 組全部通過。手機模擬畫面不跟著深色模式變，所以深色欄和淺色相同。</p>
+<h3 id="nielsen_1">四、Nielsen 十大原則自評（劇情模式）</h3>
+<table>
+<thead>
+<tr>
+<th>原則</th>
+<th>自評（一句話）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 系統狀態看得見</td>
+<td>上方顯示「第 n 個選擇」，敘述列寫出時間地點，載入時顯示「正在載入劇情…」。</td>
+</tr>
+<tr>
+<td>2. 貼近真實世界</td>
+<td>用來電、聊天、簡訊、購物和銀行 App 的手機畫面演出，台詞是真實詐騙常見說法。</td>
+</tr>
+<tr>
+<td>3. 使用者能控制、能離開</td>
+<td>隨時可按「‹ 首頁」離開；動畫可以「略過」；結局後能回到任一個選擇重選。</td>
+</tr>
+<tr>
+<td>4. 一致性與標準</td>
+<td>沿用 SCAMWISE 的配色、按鈕樣式、字級和安心模式設定。</td>
+</tr>
+<tr>
+<td>5. 預防錯誤</td>
+<td>劇情不會刪除任何紀錄，結局紀錄另外存，不影響原本的積分和徽章。</td>
+</tr>
+<tr>
+<td>6. 辨識而非回憶</td>
+<td>回看頁列出每一步選了什麼和原因，不用自己記。</td>
+</tr>
+<tr>
+<td>7. 彈性與效率</td>
+<td>趣味模式有動畫，安心模式直接顯示全部對話；可略過動畫。</td>
+</tr>
+<tr>
+<td>8. 美觀與簡約</td>
+<td>每頁只有一個橘色主要按鈕，其他是外框，橘色面積約 5%。</td>
+</tr>
+<tr>
+<td>9. 幫助使用者認出、診斷、修復錯誤</td>
+<td>存不了結局時說明原因（無痕模式）和解法（改用一般模式開啟）。</td>
+</tr>
+<tr>
+<td>10. 說明與文件</td>
+<td>每個結局附「如果遇到相同情況」該怎麼做，結局頁可直接撥 165。</td>
+</tr>
+</tbody>
+</table><h1 id="scamwisev1">識詐日常 SCAMWISE：v1 使用者測試計畫與放聲思考紀錄表</h1>
+<p>測試日期：12/27 之前完成第一輪
+網址：https://k49pzpvpzt-sketch.github.io/canzhu/scamwise/
+受測者：A 類（20～40 歲，常用手機）與 B 類（55 歲以上，或較少接觸 App）各至少 2 位
+指標：任務成功率、完成時間、SUS 滿意度問卷（10 題）</p>
+<h2 id="_1">測試流程</h2>
+<ol>
+<li>開場說明：「我們測的是 App，不是你。卡住或覺得怪都直接說，沒有對錯。」</li>
+<li>請受測者邊做邊說出想法（放聲思考），主持人只問「你現在在想什麼？」，不提示操作。</li>
+<li>依序做下面 4 個任務，每個任務計時，卡住超過 2 分鐘就記為未完成並進入下一題。</li>
+<li>做完填 SUS 問卷，最後問：「哪一個地方最讓你困惑？哪一個最有幫助？」</li>
+</ol>
+<h2 id="_2">核心任務與檢查點</h2>
+<p><strong>任務 1：第一次打開，完成今日 3 題</strong>
+- 成功條件：看到「今日挑戰完成！」成績卡
+- [ ] 看得懂兩種模式的差別，自己選了一種
+- [ ] 找得到「開始今日挑戰」，沒有被下方導覽列蓋住
+- [ ] 模擬訊息不用放大就看得清楚
+- [ ] 答完 3 題看到成績卡</p>
+<p><strong>任務 2：答錯後看懂原因，再去複習</strong>
+- 成功條件：能說出答錯的原因，並在「錯題」分頁再練一次
+- [ ] 看得到紅色叉、「答錯了」和一句原因
+- [ ] 知道黃色標記前面有「!」的地方是警訊
+- [ ] 找得到底部「錯題」分頁並按「再練一次」</p>
+<p><strong>任務 3：調成自己看得舒服的樣子</strong>
+- 成功條件：切到安心學習，並把文字調到「特大」
+- [ ] 找得到「我的」頁的練習模式、文字大小、外觀設定
+- [ ] 調完後每頁都沒有字被切掉或重疊</p>
+<p><strong>任務 4（新增）：玩完一次劇情模式，並找到撥 165 的按鈕</strong>
+- 成功條件：走到任一個結局，並指出結局頁的「撥打 165 反詐騙諮詢專線」按鈕（不用真的撥出）
+- [ ] 從首頁或「我的」頁找到「劇情模式：十二點前」入口
+- [ ] 知道要在手機畫面下方點選項才能往下走
+- [ ] 走到結局，說得出自己是「被騙」「半路察覺」還是「及時識破」
+- [ ] 找到「撥打 165 反詐騙諮詢專線」按鈕
+- [ ] （加分）用「回看我的選擇」回到某一刻重選，找到另一個結局
+- 觀察重點：受測者在「把驗證碼傳給他」和「簡訊說是設定約定帳號？」之間怎麼想、有沒有注意到簡訊內容和對方說法不一樣</p>
+<h2 id="_3">放聲思考紀錄表</h2>
+<p>每位受測者一份。「原話」盡量逐字記錄；「問題類型」填：找不到、看不懂、誤會、太小或太擠、其他。</p>
+<table>
+<thead>
+<tr>
+<th>受測者代號</th>
+<th>類型（A／B）</th>
+<th>任務</th>
+<th>成功？（是／否／協助後）</th>
+<th>完成時間（秒）</th>
+<th>卡住的畫面</th>
+<th>受測者原話</th>
+<th>問題類型</th>
+<th>嚴重度（1 輕～3 重）</th>
+<th>建議修改</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td></td>
+<td>1 完成今日 3 題</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P1</td>
+<td></td>
+<td>2 答錯後複習</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P1</td>
+<td></td>
+<td>3 調整設定</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P1</td>
+<td></td>
+<td>4 玩完劇情並找到 165</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P2</td>
+<td></td>
+<td>1 完成今日 3 題</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P2</td>
+<td></td>
+<td>2 答錯後複習</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P2</td>
+<td></td>
+<td>3 調整設定</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P2</td>
+<td></td>
+<td>4 玩完劇情並找到 165</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P3</td>
+<td></td>
+<td>1 完成今日 3 題</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P3</td>
+<td></td>
+<td>2 答錯後複習</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P3</td>
+<td></td>
+<td>3 調整設定</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P3</td>
+<td></td>
+<td>4 玩完劇情並找到 165</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P4</td>
+<td></td>
+<td>1 完成今日 3 題</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P4</td>
+<td></td>
+<td>2 答錯後複習</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P4</td>
+<td></td>
+<td>3 調整設定</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P4</td>
+<td></td>
+<td>4 玩完劇情並找到 165</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4">任務 4 劇情專用觀察欄</h2>
+<table>
+<thead>
+<tr>
+<th>受測者代號</th>
+<th>走到的結局</th>
+<th>選擇路線（例：接起來→怎麼取消→照著提供…）</th>
+<th>有沒有用「回看選擇」重選</th>
+<th>關鍵時刻的原話</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>P4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_4">結果彙整</h2>
+<table>
+<thead>
+<tr>
+<th>任務</th>
+<th>成功率</th>
+<th>平均完成時間</th>
+<th>最常見的問題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 完成今日 3 題</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2 答錯後複習</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3 調整設定</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4 玩完劇情並找到 165</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>SUS 平均分數：＿＿（68 分以上為平均水準）</p>
 </main></body></html>
